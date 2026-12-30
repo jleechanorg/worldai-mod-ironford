@@ -1,6 +1,6 @@
 # Plan — *The Toll of Ironford* (Original SRD 5.2.1 Act-1-Scale Mod)
 
-**Goal:** Deliver a rich, reactive, Act-1-scale tactical campaign (levels 1–5, ~14 encounters, multiple infiltration paths, companion arcs, and branching endings) using **100% original** names, story, maps, and art on top of **SRD 5.2.1 (CC-BY-4.0)**.
+**Goal:** Deliver a rich, reactive, Act-1-scale tactical campaign (levels 1–5, ~16 encounters, multiple infiltration paths, companion arcs, and branching endings) using **100% original** names, story, maps, and art on top of **SRD 5.2.1 (CC-BY-4.0)**.
 
 ## Premise
 
@@ -49,10 +49,10 @@ During the spring thaw, a river ferry wrecks below the cliffside mill town of **
 ## Production Milestones
 
 1. **M1 — Manifest & Schema (`v0.1.0`, done):** `mod.json`, `README.md`, `PLAN.md`, `LICENSE`.
-2. **M2 — Vertical Slice (`v0.2.0`):** Gravel Bend (`campaign.json`, `modules.json`, `encounters.json`, 3 playable SRD 5.2.1 encounters, Bramwell + Tamsin recruitment).
-3. **M3 — Town & Factions (`v0.3.0`):** Ironford hub, notice-board side contracts, Millers' Watch vs Brass Guild ledger branch.
-4. **M4 — Quarry Stockade (`v0.4.0`):** All 3 infiltration routes (talk / sneak / assault) + Maren & Oswin arcs.
-5. **M5 — Vault Finale (`v1.0.0`):** 3 Flood-Gate Vault encounters, rising-water arena triggers, all 3 endings + end-to-end automated playtest verification.
+2. **M2 — Vertical Slice (`v0.2.0`, data authored):** Gravel Bend (`campaign.json`, `modules.json`, `encounters.json`, 3 playable SRD 5.2.1 encounters, Bramwell + Tamsin recruitment).
+3. **M3 — Town & Factions (`v0.3.0`, data authored):** Ironford hub, notice-board side contracts, Millers' Watch vs Brass Guild ledger branch.
+4. **M4 — Quarry Stockade (`v0.4.0`, data authored):** All 3 infiltration routes (talk / sneak / assault) + Maren & Oswin arcs.
+5. **M5 — Vault Finale (`v1.0.0`, data authored; in-client playtest pending):** 3 Flood-Gate Vault encounters, rising-water arena triggers, all 3 endings + end-to-end automated playtest verification.
 
 ## Asset & Naming Rules
 
