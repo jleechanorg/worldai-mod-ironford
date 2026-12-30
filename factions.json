@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "file_type": "factions",
+  "standing_scale": {
+    "min": -100,
+    "max": 100,
+    "tiers": [
+      {"id": "hunted", "label": "Hunted", "min": -100, "max": -60, "effect": "Faction members attack on sight. Faction hubs are closed. Faction leaders refuse parley."},
+      {"id": "hostile", "label": "Hostile", "min": -59, "max": -20, "effect": "Negotiation checks are made with Disadvantage. Faction merchants refuse trade."},
+      {"id": "wary", "label": "Wary", "min": -19, "max": 19, "effect": "Default footing. Negotiation at listed DCs."},
+      {"id": "friendly", "label": "Friendly", "min": 20, "max": 59, "effect": "Negotiation checks are made with Advantage. Faction safe-houses offer a Long Rest."},
+      {"id": "sworn", "label": "Sworn", "min": 60, "max": 100, "effect": "Faction allies may join one encounter per module. Faction ending effects unlock their best outcome."}
+    ]
+  },
+  "factions": [
+    {
+      "id": "millers_watch",
+      "name": "The Town Militia & Reedbank Wardens",
+      "short_name": "The Militia",
+      "color": "#5b7f9a",
+      "summary": "Alder townsfolk, dam-keepers, and the druids of Reedbank, bound by one shared fact: if the upper weir goes, so does everyone below it. The Militia are millers and ferry-hands with spears. The Wardens are the grove's keepers, who have braced the weir with living root for longer than the town has had a name.",
+      "goals": [
+        "Keep the upper weir and Reedbank roots intact through the thaw.",
+        "Reopen the valley road and the mill bridge without paying the Barge Men toll.",
+        "Find out what the Bank of Ost is really paying for."
+      ],
+      "home_zone_ids": ["zone_ironford_market_mill", "zone_moss_hollow"],
+      "leaders": ["npc_reeve_corwen_ashby", "npc_dam_keeper_ottilie_fenn", "npc_elder_rhoswen_alder"],
+      "starting_standing": 10,
+      "relations": {"red_oar_crew": -40, "brass_guild": -10},
+      "triggers": [
+        {"id": "ft_watch_scavengers", "event": {"type": "flag_set", "flag": "scavengers_dealt_with"}, "delta": 5, "note": "Word reaches town that someone held Driftbank camp together."},
+        {"id": "ft_watch_bridge", "event": {"type": "flag_set", "flag": "mill_bridge_open"}, "delta": 10, "note": "The mill bridge is open again."},
+        {"id": "ft_watch_shoring", "event": {"type": "flag_set", "flag": "shoring_yard_secured"}, "delta": 10, "note": "The shoring yard braces survived the night."},
+        {"id": "ft_watch_hollow_truce", "event": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "delta": 15, "note": "The Wardens keep their roots."},
+        {"id": "ft_watch_hollow_cut", "event": {"type": "flag_set", "flag": "hollow_roots_cut"}, "delta": -30, "note": "The roots were cut. The Wardens hold the party responsible for not stopping it."},
+        {"id": "ft_watch_crypt", "event": {"type": "flag_set", "flag": "crypt_cleansed"}, "delta": 10, "note": "The drowned wardens rest."},
+        {"id": "ft_watch_ledger", "event": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "delta": 15, "note": "The reeve hears the ledger read aloud."},
+        {"id": "ft_watch_escort", "event": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "delta": 10, "note": "Sergeant Hartwell comes home."},
+        {"id": "ft_watch_truce", "event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 5, "note": "The charter is unpopular but it means grain."},
+        {"id": "ft_watch_braced", "event": {"type": "flag_set", "flag": "lower_sluice_braced"}, "delta": 10, "note": "Dam-keeper Fenn's gauges steady."},
+        {"id": "ft_watch_sealed", "event": {"type": "flag_set", "flag": "vault_sealed"}, "delta": 20, "note": "The gate is shut."},
+        {"id": "ft_watch_opened", "event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": -60, "note": "The lower bend floods."},
+        {"id": "ft_watch_chart_guild", "event": {"type": "flag_set", "flag": "key_chart_given_to_guild"}, "delta": -15, "note": "The Wardens learn the chart went to Crane."}
+      ],
+      "ending_effects": {
+        "ending_hold_the_weir": {"outcome": "best", "text": "The Militia holds Alder and the grove. The party is named Friends of the Weir and may claim a house on the upper stairs."},
+        "ending_share_the_quarry": {"outcome": "good", "text": "The Militia swallows the charter. The reeve shakes the party's hands in private and not in public."},
+        "ending_break_the_seal": {"outcome": "worst", "text": "The Militia names the party in the flood tally. The Reedbank Wardens do not name them at all; they simply stop speaking to them."}
+      }
+    },
+    {
+      "id": "red_oar_crew",
+      "name": "The Barge Men & Goblin War-Bands",
+      "short_name": "The Barge Men",
+      "color": "#9a4a3c",
+      "summary": "River raiders driven out of the flooded lowlands, and the goblin war-bands who came up the same drowned roads. They seized the limestone quarry for its walls and its dry galleries. They are hungry more than they are cruel, though the war-band captain Marrok Iron-Tusk is both.",
+      "goals": [
+        "Hold the quarry through the thaw and eat.",
+        "Collect tolls on every crossing the Militia cannot guard.",
+        "Keep the goblin war-bands fed enough that they keep following Barge Men orders."
+      ],
+      "home_zone_ids": ["zone_quarry_stockade"],
+      "leaders": ["npc_captain_idrenne_vosk", "npc_marrok_iron_tusk"],
+      "starting_standing": -20,
+      "relations": {"millers_watch": -40, "brass_guild": 0},
+      "triggers": [
+        {"id": "ft_oar_ford_bribed", "event": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "delta": 10, "note": "The scouts return fed and talking about strangers who paid."},
+        {"id": "ft_oar_bridge_cleared", "event": {"type": "encounter_cleared", "encounter_id": "enc_if_mill_bridge_extortion"}, "delta": -15, "note": "The toll crew was beaten off the bridge."},
+        {"id": "ft_oar_root_bank", "event": {"type": "encounter_cleared", "encounter_id": "enc_mh_root_bank_goblin_skirmish"}, "delta": -10, "note": "A war-band was cut up at the root-bank."},
+        {"id": "ft_oar_parley", "event": {"type": "flag_set", "flag": "quarry_route_parley"}, "delta": 15, "note": "The party came to the gate and talked."},
+        {"id": "ft_oar_assault", "event": {"type": "flag_set", "flag": "quarry_route_assault"}, "delta": -25, "note": "The party came over the wall."},
+        {"id": "ft_oar_captain_dead", "event": {"type": "flag_set", "flag": "war_band_captain_defeated"}, "delta": 10, "note": "Vosk never liked Marrok. The war-bands are another matter."},
+        {"id": "ft_oar_vosk_defeated", "event": {"type": "flag_set", "flag": "vosk_defeated"}, "delta": -40, "note": "The Barge Men are leaderless."},
+        {"id": "ft_oar_truce", "event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 30, "note": "A charter with a seal on it. Vosk has never had one before."},
+        {"id": "ft_oar_hartwell_spared", "event": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "delta": 15, "note": "Vosk does not forget whose hand stayed the rope."},
+        {"id": "ft_oar_opened", "event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": 10, "note": "Brass by the yard, and the Militia too busy drowning to argue."}
+      ],
+      "ending_effects": {
+        "ending_hold_the_weir": {"outcome": "bad", "text": "The Barge Men slip downriver at night with what it can carry. The war-bands scatter into the hills and become next winter's problem."},
+        "ending_share_the_quarry": {"outcome": "best", "text": "Captain Vosk signs her name on a charter for the first time in her life. The war-bands get a gallery of their own and a grain allowance, and Marrok's name is not spoken."},
+        "ending_break_the_seal": {"outcome": "good", "text": "The Barge Men load brass and counterweight chain onto rafts and rides the flood out of the valley richer than it came in. Vosk does not look back at the town."}
+      }
+    },
+    {
+      "id": "brass_guild",
+      "name": "The Bank of Ost",
+      "short_name": "The Bank",
+      "color": "#b58a3a",
+      "summary": "Visiting engineers and financiers from downriver, led in Alder by Factor Aldous Crane. The Bank holds a forty-year-old salvage charter to the vault and the money to make it real. It will clear the grove, bore the weir, and unseal the humming gate for salvage, whatever happens to the town below.",
+      "goals": [
+        "Unseal the brass flood-gate and strip it for salvage under the old charter.",
+        "Cut a bore road through Reedbank to reach the vault from above.",
+        "Keep the ferry wreck filed as an accident."
+      ],
+      "home_zone_ids": ["zone_ironford_market_mill"],
+      "leaders": ["npc_factor_aldous_crane", "npc_ninian_holloway"],
+      "starting_standing": 0,
+      "relations": {"millers_watch": -10, "red_oar_crew": 0},
+      "triggers": [
+        {"id": "ft_guild_saboteurs", "event": {"type": "flag_set", "flag": "saboteurs_captured"}, "delta": -20, "note": "Crane's people are in the reeve's cellar and talking."},
+        {"id": "ft_guild_timber_standoff", "event": {"type": "encounter_cleared", "encounter_id": "enc_mh_guild_timber_crew_standoff"}, "delta": -20, "note": "Foreman Stennet's crew was beaten at the hollow."},
+        {"id": "ft_guild_hollow_truce", "event": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "delta": -5, "note": "Crane calls the stand-down a delay, not a defeat."},
+        {"id": "ft_guild_roots_cut", "event": {"type": "flag_set", "flag": "hollow_roots_cut"}, "delta": 20, "note": "The bore road is open."},
+        {"id": "ft_guild_ledger_exposed", "event": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "delta": -40, "note": "The ledger is read aloud. Crane's charter is worth less than its wax."},
+        {"id": "ft_guild_ledger_sold", "event": {"type": "flag_set", "flag": "ledger_sold_to_guild"}, "delta": 25, "note": "The ledger is in Crane's stove."},
+        {"id": "ft_guild_chart", "event": {"type": "flag_set", "flag": "key_chart_given_to_guild"}, "delta": 25, "note": "Crane has the chart he hired Cedric to draw."},
+        {"id": "ft_guild_sealed", "event": {"type": "flag_set", "flag": "vault_sealed"}, "delta": -30, "note": "Forty years of charter, shut behind brass."},
+        {"id": "ft_guild_opened", "event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": 40, "note": "The salvage begins."}
+      ],
+      "ending_effects": {
+        "ending_hold_the_weir": {"outcome": "bad", "text": "Factor Crane leaves Alder under Militia escort with his charter in a tube and nothing to put it to. The Bank writes the valley off as a loss."},
+        "ending_share_the_quarry": {"outcome": "worst", "text": "The Bank disowns Crane by letter. Its agents are barred from Alder, and the salvage charter is nailed to the notice board for the town to read."},
+        "ending_break_the_seal": {"outcome": "best", "text": "The Bank strips the vault to its studs. Crane is made a senior factor and never sleeps a whole night again."}
+      }
+    }
+  ]
+}

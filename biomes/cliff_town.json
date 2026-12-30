@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "file_type": "biome",
+  "id": "cliff_town",
+  "name": "Cliff Town",
+  "themes": [],
+  "description": "A mill town climbing a river cliff in cobbled stairs and timber galleries. Market stalls, a mill race, and roads that leave the town as mud the moment they leave the stone.",
+  "palette": {"primary": "#7a6a55", "secondary": "#a89a82", "accent": "#b5552f", "water": "#4a6f7f", "shadow": "#2c2620", "highlight": "#e6dcc6"},
+  "terrain": {
+    "tiles": {
+      "cobble": "core.tiles.cobblestone",
+      "timber_deck": "core.tiles.timber_plank",
+      "packed_road": "core.tiles.packed_earth_road",
+      "mud": "core.tiles.mud_bank",
+      "mill_race": "core.tiles.deep_water",
+      "cliff_rock": "core.tiles.dark_stone"
+    },
+    "weights": {"cobble": 0.34, "timber_deck": 0.14, "packed_road": 0.18, "mud": 0.12, "mill_race": 0.06, "cliff_rock": 0.16},
+    "difficult_terrain": ["mud"],
+    "impassable": ["mill_race", "cliff_rock"]
+  },
+  "props": {
+    "density_per_100_tiles": 12,
+    "min_spacing_tiles": 1,
+    "set": [
+      {"asset_id": "core.props.market_stall", "weight": 0.20, "cover": "half", "on_terrain": ["cobble"]},
+      {"asset_id": "core.props.barrel", "weight": 0.25, "cover": "half", "on_terrain": ["cobble", "timber_deck"]},
+      {"asset_id": "core.props.crate_small", "weight": 0.20, "cover": "half", "on_terrain": ["cobble", "timber_deck", "packed_road"]},
+      {"asset_id": "core.props.cart", "weight": 0.15, "cover": "three_quarters", "on_terrain": ["packed_road", "cobble"]},
+      {"asset_id": "core.props.lantern_post", "weight": 0.12, "cover": "none", "on_terrain": ["cobble"]},
+      {"asset_id": "core.props.timber_stack", "weight": 0.08, "cover": "three_quarters", "on_terrain": ["packed_road", "mud"]}
+    ]
+  },
+  "cover_rules": {"half": ["core.props.market_stall", "core.props.barrel", "core.props.crate_small", "core.props.bridge_rail"], "three_quarters": ["core.props.cart", "core.props.timber_stack", "core.props.mill_wheel"], "full": ["building_wall", "cliff_rock"]},
+  "elevation_rules": {"levels": 4, "step_ft": 5, "max_slope_per_tile": 1, "cliff_edges": true, "high_ground_bias": 0.35, "high_ground_terrain": ["cobble", "timber_deck"], "low_ground_terrain": ["mill_race", "mud"]},
+  "water_rules": {"shallow_is_difficult_terrain": true, "deep_requires_swim": true, "current_direction": "south", "current_push_ft": 15, "flood_capable": false, "flood_fills_terrain": []},
+  "road_rules": {"enabled": true, "width_tiles": 3, "terrain": "packed_road", "connects_spawn_points": true, "curviness": 0.15, "avoid_terrain": ["mill_race", "cliff_rock"]},
+  "seed": {"default": 52118, "hash": "fnv1a32", "rng": "pcg32", "chunk_size_tiles": 16, "derivation": "fnv1a32(biome_id + ':' + zone_id + ':' + str(seed) + ':' + str(chunk_x) + ':' + str(chunk_y))"}
+}

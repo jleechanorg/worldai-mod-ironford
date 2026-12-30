@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "file_type": "modules",
+  "modules": [
+    {
+      "id": "mod_gravel_bend",
+      "name": "Driftbank",
+      "order": 1,
+      "milestone": "M2",
+      "act_id": "act_1_the_landing",
+      "zone_id": "zone_gravel_bend",
+      "biome_id": "river_gorge",
+      "level_range": {"min": 1, "max": 2},
+      "summary": "The wrecked ferry landing below Alder: a gravel bar, tangled willow banks, and a driftwood camp of survivors. The module teaches positioning, cover, elevation, resting, and the first two companions.",
+      "teaches": ["half and three-quarters cover", "difficult terrain in shallow water", "elevation and ranged advantage", "Short Rest at the driftwood camp", "negotiation as an alternative to combat"],
+      "encounters": ["enc_gb_ferry_wreck_scavengers", "enc_gb_flooded_ford_goblin_scouts", "enc_gb_sluice_drain_cave_ambush"],
+      "companions_available": ["comp_bramwell", "comp_tamsin"],
+      "unlock_condition": {"type": "flag_set", "flag": "ferry_wreck_survived"},
+      "completion_condition": {"type": "flag_set", "flag": "brass_hum_heard"},
+      "rest_sites": [{"spawn_point": "sp_camp_fire", "rest": "short", "condition": {"type": "flag_set", "flag": "scavengers_dealt_with"}}],
+      "exits": [{"to_module_id": "mod_ironford_market_mill", "via_portal_trigger": "trg_gb_portal_ironford_road"}]
+    },
+    {
+      "id": "mod_ironford_market_mill",
+      "name": "Alder Market & Mill",
+      "order": 2,
+      "milestone": "M3",
+      "act_id": "act_2_the_town_and_the_grove",
+      "zone_id": "zone_ironford_market_mill",
+      "biome_id": "cliff_town",
+      "level_range": {"min": 2, "max": 3},
+      "summary": "The cliffside town hub: Hilda's Tap tavern, Garrick Thorne's smithy, the dam-keeper's hall, the riverside Low-Water Shrine, and the notice board where the Militia posts contracts. The Bank of Ost keeps a counting-house on the upper stair. The Barge Men hold the mill bridge.",
+      "teaches": ["faction standing and tiers", "notice-board contracts", "buying and identifying gear", "Long Rest at Hilda's Tap"],
+      "encounters": ["enc_if_mill_bridge_extortion", "enc_if_timber_road_wolves", "enc_if_shoring_yard_saboteurs"],
+      "companions_available": ["comp_maren"],
+      "unlock_condition": {"type": "flag_set", "flag": "brass_hum_heard"},
+      "completion_condition": {"type": "flag_set", "flag": "quarry_road_open"},
+      "rest_sites": [{"spawn_point": "sp_copper_kettle_door", "rest": "long", "condition": null}],
+      "notice_board_contracts": [
+        {"id": "contract_mill_bridge", "title": "Clear the Mill Bridge", "posted_by": "npc_reeve_corwen_ashby", "encounter_id": "enc_if_mill_bridge_extortion", "reward_gold": 40, "completion_flag": "mill_bridge_open", "text": "The Barge Men toll on the mill bridge ends this week, one way or another. Reeve's purse pays for the other."},
+        {"id": "contract_timber_road", "title": "Wolves on the Timber Road", "posted_by": "npc_garrick_thorne", "encounter_id": "enc_if_timber_road_wolves", "reward_gold": 30, "completion_flag": null, "text": "A pack has moved down from the ridge with the thaw and taken two mules. The smithy needs that timber. Pelts are yours."},
+        {"id": "contract_shoring_yard", "title": "Watch the Shoring Yard", "posted_by": "npc_dam_keeper_ottilie_fenn", "encounter_id": "enc_if_shoring_yard_saboteurs", "reward_gold": 50, "completion_flag": "shoring_yard_secured", "text": "Someone loosened the yard braces two nights running. Sit up with them tonight. Bring a lantern and keep it shuttered."}
+      ],
+      "exits": [
+        {"to_module_id": "mod_moss_hollow", "via_portal_trigger": "trg_if_portal_hollow_path"},
+        {"to_module_id": "mod_quarry_stockade", "via_portal_trigger": "trg_if_portal_quarry_road"},
+        {"to_module_id": "mod_gravel_bend", "via_portal_trigger": "trg_if_portal_gravel_stairs"}
+      ]
+    },
+    {
+      "id": "mod_moss_hollow",
+      "name": "Reedbank",
+      "order": 3,
+      "milestone": "M3",
+      "act_id": "act_2_the_town_and_the_grove",
+      "zone_id": "zone_moss_hollow",
+      "biome_id": "moss_grove",
+      "level_range": {"min": 2, "max": 3},
+      "summary": "A riverside druid grove whose ancient root system braces the upper weir. The Bank of Ost wants to cut and bore straight through it. The Wardens fight to keep the weir alive while goblin scouts probe the banks. The old shrine crypt under the grove holds Cedric's hidden key-chart.",
+      "teaches": ["weir-protection objectives", "fighting on elevated roots over water", "standoffs that reward not drawing first", "wave encounters"],
+      "encounters": ["enc_mh_guild_timber_crew_standoff", "enc_mh_root_bank_goblin_skirmish", "enc_mh_shrine_crypt_skeletons"],
+      "companions_available": ["comp_oswin"],
+      "unlock_condition": {"type": "flag_set", "flag": "brass_hum_heard"},
+      "completion_condition": {"type": "flag_set", "flag": "key_chart_recovered"},
+      "rest_sites": [{"spawn_point": "sp_warden_ring", "rest": "long", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 0}}],
+      "exits": [
+        {"to_module_id": "mod_ironford_market_mill", "via_portal_trigger": "trg_mh_portal_town_path"},
+        {"to_module_id": "mod_quarry_stockade", "via_portal_trigger": "trg_mh_portal_quarry_bank"}
+      ]
+    },
+    {
+      "id": "mod_quarry_stockade",
+      "name": "The Timber Yard",
+      "order": 4,
+      "milestone": "M4",
+      "act_id": "act_3_the_stockade",
+      "zone_id": "zone_quarry_stockade",
+      "biome_id": "limestone_quarry",
+      "level_range": {"min": 3, "max": 4},
+      "summary": "A limestone pit and timber palisade held by the Barge Men and allied goblin war-bands. Three routes lead inside: parley at the outer gate, the drainage culvert under the east wall, or a direct assault on the terrace wall. All three converge on the war-band captain's gallery and the prisoner pen where the ferry escort is held.",
+      "teaches": ["choosing an infiltration route", "stealth with group checks", "assaulting elevated positions", "boss encounters with named lieutenants"],
+      "encounters": ["enc_qs_outer_gate_goblin_patrol", "enc_qs_culvert_guards", "enc_qs_terrace_archers", "enc_qs_war_band_captain"],
+      "companions_available": [],
+      "unlock_condition": {"type": "flag_set", "flag": "quarry_road_open"},
+      "completion_condition": {"type": "flag_set", "flag": "vault_entered"},
+      "rest_sites": [{"spawn_point": "sp_quarry_overlook", "rest": "short", "condition": null}],
+      "infiltration_routes": [
+        {
+          "id": "route_qs_parley",
+          "name": "Parley at the Outer Gate",
+          "approach": "talk",
+          "entry_spawn_point": "sp_outer_gate_approach",
+          "encounters": ["enc_qs_outer_gate_goblin_patrol"],
+          "requirements": {"any": [
+            {"type": "standing_at_least", "faction_id": "red_oar_crew", "value": -19},
+            {"type": "item_held", "item_id": "item_winter_charter"},
+            {"type": "flag_set", "flag": "ford_scouts_bribed"}
+          ]},
+          "flag_on_entry": "quarry_route_parley",
+          "summary": "Walk up to the gate with grain, a charter, or a reputation. Sergeant Brannoc sends for Quartermaster Dunmore, who sends for Captain Vosk. If the talk holds, the party enters the yard under truce and the terrace archers stand down. Marrok Iron-Tusk honours no truce."
+        },
+        {
+          "id": "route_qs_culvert",
+          "name": "The Drainage Culvert",
+          "approach": "sneak",
+          "entry_spawn_point": "sp_culvert_mouth",
+          "encounters": ["enc_qs_culvert_guards"],
+          "requirements": {"any": [
+            {"type": "item_held", "item_id": "item_culvert_grate_key"},
+            {"type": "skill_check", "ability": "Dexterity", "skill": "Thieves' Tools", "dc": 15},
+            {"type": "companion_in_party", "companion_id": "comp_tamsin"}
+          ]},
+          "flag_on_entry": "quarry_route_culvert",
+          "summary": "Wade the culvert under the east wall. A grate, two Barge Men pirates playing dice, a scout on the ledge, and rats. Slip past and the party surfaces in the lower gallery behind the prisoner pen."
+        },
+        {
+          "id": "route_qs_assault",
+          "name": "The Terrace Wall",
+          "approach": "fight",
+          "entry_spawn_point": "sp_terrace_foot",
+          "encounters": ["enc_qs_terrace_archers"],
+          "requirements": {"any": [
+            {"type": "flag_set", "flag": "quarry_road_open"}
+          ]},
+          "flag_on_entry": "quarry_route_assault",
+          "summary": "Climb the quarry terraces under goblin arrows while Barge Men pirates hold the top with the Bandit Captain Bryce Holm, if he survived the mill bridge. Costly, loud, and it brings every war-band in the pit to the captain's gallery."
+        }
+      ],
+      "exits": [
+        {"to_module_id": "mod_flood_gate_vault", "via_portal_trigger": "trg_qs_portal_lowest_gallery"},
+        {"to_module_id": "mod_ironford_market_mill", "via_portal_trigger": "trg_qs_portal_quarry_road"}
+      ]
+    },
+    {
+      "id": "mod_flood_gate_vault",
+      "name": "The Drain Works",
+      "order": 5,
+      "milestone": "M5",
+      "act_id": "act_4_the_toll",
+      "zone_id": "zone_flood_gate_vault",
+      "biome_id": "brass_vault",
+      "level_range": {"min": 4, "max": 5},
+      "summary": "Subterranean brass sluice chambers, counterweight shafts, and rising-water arenas beneath the old weir, home to the mind demons of the Hollow Choir and their master, The Choirman. The finale draws every faction leader into one chamber and asks the party who leaves with the gate.",
+      "teaches": ["rising-water hazards with timed escalation", "psychic and thunder damage", "using interactables mid-combat", "a finale with conditional faction waves"],
+      "encounters": ["enc_fv_counterweight_hall_choir", "enc_fv_rising_water_sluice", "enc_fv_hollow_cantor_finale"],
+      "companions_available": [],
+      "unlock_condition": {"type": "flag_set", "flag": "vault_entered"},
+      "completion_condition": {"type": "flag_set", "flag": "cantor_defeated"},
+      "rest_sites": [{"spawn_point": "sp_dry_gallery", "rest": "short", "condition": {"type": "flag_set", "flag": "counterweight_hall_cleared"}}],
+      "exits": [
+        {"to_module_id": "mod_quarry_stockade", "via_portal_trigger": "trg_fv_portal_quarry_shaft"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "file_type": "zone",
+  "id": "zone_gravel_bend",
+  "name": "Driftbank",
+  "module_id": "mod_gravel_bend",
+  "biome_id": "river_gorge",
+  "themes": [],
+  "grid": {"width": 48, "height": 40, "tile_ft": 5},
+  "seed_override": null,
+  "ambience": {"audio_asset_id": "core.audio.river_loop", "vfx_asset_ids": ["core.vfx.water_ripple", "core.vfx.fog_low"], "light": "overcast_day"},
+  "connected_zones": ["zone_ironford_market_mill"],
+  "spawn_points": [
+    {"id": "sp_landing_shallows", "x": 6, "y": 30, "kind": "party_entry"},
+    {"id": "sp_wreck_forecastle", "x": 12, "y": 26, "kind": "encounter"},
+    {"id": "sp_camp_fire", "x": 20, "y": 32, "kind": "rest"},
+    {"id": "sp_willow_bank_high", "x": 26, "y": 20, "kind": "point_of_interest"},
+    {"id": "sp_flooded_ford_west", "x": 30, "y": 14, "kind": "encounter"},
+    {"id": "sp_flooded_ford_east", "x": 40, "y": 12, "kind": "point_of_interest"},
+    {"id": "sp_drain_cave_mouth", "x": 8, "y": 8, "kind": "encounter"},
+    {"id": "sp_drain_cave_inner", "x": 4, "y": 4, "kind": "point_of_interest"},
+    {"id": "sp_ironford_stairs", "x": 44, "y": 34, "kind": "portal"}
+  ],
+  "structures": [],
+  "props": [
+    {"asset_id": "core.props.rowboat_wreck", "x": 11, "y": 27, "label": "The Willow Hen, broken-backed on the bar"},
+    {"asset_id": "core.props.campfire", "x": 20, "y": 32, "label": "Driftwood camp fire"},
+    {"asset_id": "core.props.tent_canvas", "x": 22, "y": 33, "label": "Sailcloth shelter"},
+    {"asset_id": "core.props.willow_tree", "x": 26, "y": 19, "label": "Old willow"},
+    {"asset_id": "core.props.boulder", "x": 34, "y": 13, "label": "Ford marker stone"},
+    {"asset_id": "core.props.iron_grate", "x": 4, "y": 4, "label": "Brass drain grate, warm to the touch"}
+  ],
+  "npcs": [
+    {"id": "npc_hesper_quill", "name": "Hesper Quill", "role": "ferry cook, now camp cook", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_camp_fire", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "hesper_01", "condition": null, "text": "There's broth if you can call it that. River water and the last of the onions. Sit down before you fall down."},
+      {"id": "hesper_02", "condition": {"type": "flag_set", "flag": "scavengers_dealt_with"}, "text": "Adley's lot took the salt pork. They left the onions. I'd have done it the other way round."},
+      {"id": "hesper_03", "condition": {"type": "flag_set", "flag": "brass_hum_heard"}, "text": "You've gone the colour the ferryman went. You heard it too. Don't tell me what it sounded like. I'd rather not know what I'm going to dream."}
+    ]},
+    {"id": "npc_dunstan_marrow", "name": "Dunstan Marrow", "role": "ferryman of the Willow Hen", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_camp_fire", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "dunstan_01", "condition": null, "text": "Forty years on this water. I know every rock between here and the weir. We didn't hit a rock. The rudder went."},
+      {"id": "dunstan_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "My rudder man? Pell? He's been with me three seasons. He was on the bank before we struck. I thought he'd jumped. I thought he was a coward. I'd give a lot to have been right."}
+    ]},
+    {"id": "npc_bramwell", "name": "Willem", "role": "river-guard sergeant", "faction_id": "millers_watch", "companion_id": "comp_bramwell", "stat_block": "Veteran", "at": "sp_wreck_forecastle", "portrait_asset_id": "core.portraits.human_fighter_02", "dialogue_beats": [
+      {"id": "bramwell_zone_01", "condition": {"type": "flag_unset", "flag": "scavengers_dealt_with"}, "text": "Get the ones on the gravel behind you. I've got the stair. I've had the stair for an hour. I can have it for one more."}
+    ]},
+    {"id": "npc_tamsin", "name": "Peg", "role": "ferry purser", "faction_id": null, "companion_id": "comp_tamsin", "stat_block": "Spy", "at": "sp_landing_shallows", "portrait_asset_id": "core.portraits.halfling_rogue_01", "dialogue_beats": [
+      {"id": "tamsin_zone_01", "condition": {"type": "flag_unset", "flag": "scavengers_dealt_with"}, "text": "If you're with Adley I'm not here. If you're not with Adley, I'm still not here until he's gone."}
+    ]},
+    {"id": "npc_rook_adley", "name": "Rook Adley", "role": "scavenger leader", "faction_id": null, "companion_id": null, "stat_block": "Thug", "at": "sp_wreck_forecastle", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+      {"id": "adley_01", "condition": null, "text": "Wreck's fair salvage. Survivors aren't. We haven't touched one. Ask them."}
+    ]},
+    {"id": "npc_goblin_scout_nib", "name": "Nib", "role": "goblin scout runner", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Goblin Minion", "at": "sp_flooded_ford_east", "portrait_asset_id": "core.portraits.goblin_set", "dialogue_beats": [
+      {"id": "nib_01", "condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "text": "You paid. Nib remembers who paid. Barge Men say marched the guards up to the pit alive. Nib saw. Nib counts good."},
+      {"id": "nib_02", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "Told Brannoc you paid fair. Brannoc don't listen to Nib. Brannoc listened this time."}
+    ]}
+  ],
+  "triggers": [
+    {"id": "trg_gb_encounter_wreck", "type": "encounter", "at": "sp_wreck_forecastle", "once": true, "conditions": [{"type": "flag_set", "flag": "ferry_wreck_survived"}, {"type": "flag_unset", "flag": "scavengers_dealt_with"}], "payload": {"encounter_id": "enc_gb_ferry_wreck_scavengers"}, "effects": []},
+    {"id": "trg_gb_talk_bramwell", "type": "talk", "at": "sp_wreck_forecastle", "once": true, "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}, {"type": "flag_unset", "flag": "bramwell_recruited"}], "payload": {"npc_id": "npc_bramwell"}, "effects": [{"type": "recruit_companion", "companion_id": "comp_bramwell"}, {"type": "set_flag", "flag": "bramwell_recruited"}, {"type": "advance_quest", "quest_id": "quest_bramwell_missing_escort", "stage_id": "stage_signet"}]},
+    {"id": "trg_gb_talk_tamsin", "type": "talk", "at": "sp_landing_shallows", "once": true, "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}, {"type": "flag_unset", "flag": "tamsin_recruited"}], "payload": {"npc_id": "npc_tamsin"}, "effects": [{"type": "recruit_companion", "companion_id": "comp_tamsin"}, {"type": "set_flag", "flag": "tamsin_recruited"}, {"type": "grant_item", "item_id": "item_water_stained_ledger"}, {"type": "advance_quest", "quest_id": "quest_tamsin_ledger", "stage_id": "stage_wash"}]},
+    {"id": "trg_gb_talk_hesper", "type": "talk", "at": "sp_camp_fire", "once": false, "conditions": [], "payload": {"npc_id": "npc_hesper_quill"}, "effects": []},
+    {"id": "trg_gb_talk_dunstan", "type": "talk", "at": "sp_camp_fire", "once": false, "conditions": [], "payload": {"npc_id": "npc_dunstan_marrow"}, "effects": []},
+    {"id": "trg_gb_talk_adley", "type": "talk", "at": "sp_wreck_forecastle", "once": false, "conditions": [{"type": "flag_unset", "flag": "scavengers_dealt_with"}], "payload": {"npc_id": "npc_rook_adley"}, "effects": []},
+    {"id": "trg_gb_talk_nib", "type": "talk", "at": "sp_flooded_ford_east", "once": false, "conditions": [{"type": "flag_set", "flag": "ford_scouts_bribed"}], "payload": {"npc_id": "npc_goblin_scout_nib"}, "effects": [{"type": "set_flag", "flag": "escort_location_known"}]},
+    {"id": "trg_gb_chest_purser_strongbox", "type": "chest", "at": "sp_wreck_forecastle", "once": true, "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}], "payload": {"loot_table_id": "loot_purser_strongbox", "locked": true, "key_item_id": null, "lock_dc": 12}, "effects": []},
+    {"id": "trg_gb_loot_camp_cache", "type": "loot", "at": "sp_willow_bank_high", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_camp_cache"}, "effects": []},
+    {"id": "trg_gb_encounter_ford", "type": "encounter", "at": "sp_flooded_ford_west", "once": true, "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}], "payload": {"encounter_id": "enc_gb_flooded_ford_goblin_scouts"}, "effects": []},
+    {"id": "trg_gb_ambush_drain_cave", "type": "ambush", "at": "sp_drain_cave_mouth", "once": true, "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}], "payload": {"encounter_id": "enc_gb_sluice_drain_cave_ambush", "perception_dc": 13}, "effects": []},
+    {"id": "trg_gb_door_drain_grate", "type": "door", "at": "sp_drain_cave_inner", "once": false, "conditions": [{"type": "encounter_cleared", "encounter_id": "enc_gb_sluice_drain_cave_ambush"}], "payload": {"target_spawn_point": "sp_drain_cave_inner", "locked": true, "key_item_id": null, "lock_dc": null, "sealed": true, "sealed_text": "The brass grate is set into the rock from the other side and hums under the hand. It cannot be opened from here. The way to whatever is behind it is through the quarry."}, "effects": [{"type": "set_flag", "flag": "brass_hum_heard"}]},
+    {"id": "trg_gb_portal_ironford_road", "type": "portal", "at": "sp_ironford_stairs", "once": false, "conditions": [{"type": "flag_set", "flag": "brass_hum_heard"}], "payload": {"target_zone_id": "zone_ironford_market_mill", "target_spawn_point": "sp_gravel_stairs_top"}, "effects": [{"type": "unlock_module", "module_id": "mod_ironford_market_mill"}]}
+  ]
+}

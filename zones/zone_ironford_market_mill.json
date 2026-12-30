@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "file_type": "zone",
+  "id": "zone_ironford_market_mill",
+  "name": "Alder Market & Mill",
+  "module_id": "mod_ironford_market_mill",
+  "biome_id": "cliff_town",
+  "themes": [],
+  "grid": {"width": 48, "height": 48, "tile_ft": 5},
+  "seed_override": null,
+  "ambience": {"audio_asset_id": "core.audio.town_day", "vfx_asset_ids": ["core.vfx.dust_motes", "core.vfx.lantern_glow"], "light": "clear_day"},
+  "connected_zones": ["zone_gravel_bend", "zone_moss_hollow", "zone_quarry_stockade"],
+  "spawn_points": [
+    {"id": "sp_gravel_stairs_top", "x": 4, "y": 44, "kind": "portal"},
+    {"id": "sp_market_square", "x": 20, "y": 30, "kind": "point_of_interest"},
+    {"id": "sp_copper_kettle_door", "x": 16, "y": 26, "kind": "rest"},
+    {"id": "sp_smithy_yard", "x": 28, "y": 28, "kind": "point_of_interest"},
+    {"id": "sp_dam_keepers_hall", "x": 22, "y": 18, "kind": "point_of_interest"},
+    {"id": "sp_shrine_steps", "x": 10, "y": 36, "kind": "point_of_interest"},
+    {"id": "sp_guild_counting_house", "x": 34, "y": 14, "kind": "point_of_interest"},
+    {"id": "sp_guild_strongroom", "x": 37, "y": 12, "kind": "point_of_interest"},
+    {"id": "sp_mill_bridge_west", "x": 30, "y": 40, "kind": "encounter"},
+    {"id": "sp_mill_bridge_east", "x": 42, "y": 40, "kind": "point_of_interest"},
+    {"id": "sp_timber_road_gate", "x": 44, "y": 24, "kind": "point_of_interest"},
+    {"id": "sp_timber_road_bend", "x": 46, "y": 10, "kind": "encounter"},
+    {"id": "sp_shoring_yard", "x": 14, "y": 10, "kind": "encounter"},
+    {"id": "sp_hollow_path_gate", "x": 4, "y": 6, "kind": "portal"},
+    {"id": "sp_quarry_road_gate", "x": 46, "y": 40, "kind": "portal"}
+  ],
+  "structures": [
+    {"id": "struct_if_shoring_braces", "name": "Shoring-yard brace stacks", "at": "sp_shoring_yard", "ac": 12, "hp": 15, "count": 4, "breach_rule": "Two destroyed stacks breach the structure."}
+  ],
+  "props": [
+    {"asset_id": "core.props.market_stall", "x": 19, "y": 30, "label": "Fishmonger's stall"},
+    {"asset_id": "core.props.market_stall", "x": 22, "y": 31, "label": "Rope-seller's stall"},
+    {"asset_id": "core.props.notice_board", "x": 20, "y": 28, "label": "Militia notice board"},
+    {"asset_id": "core.props.anvil", "x": 28, "y": 27, "label": "Garrick Thorne's anvil"},
+    {"asset_id": "core.props.mill_wheel", "x": 36, "y": 42, "label": "The Alder mill wheel"},
+    {"asset_id": "core.props.bridge_rail", "x": 36, "y": 39, "label": "Mill bridge rail"},
+    {"asset_id": "core.props.shrine_altar", "x": 10, "y": 35, "label": "Low-Water Shrine altar and bell"},
+    {"asset_id": "core.props.timber_stack", "x": 14, "y": 9, "label": "Shoring braces, stacked"},
+    {"asset_id": "core.props.lantern_post", "x": 16, "y": 25, "label": "Hilda's Tap lantern"}
+  ],
+  "npcs": [
+    {"id": "npc_reeve_corwen_ashby", "name": "Reeve Corwen Ashby", "role": "reeve of Alder, head of the Town Militia", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Veteran", "at": "sp_dam_keepers_hall", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "ashby_01", "condition": null, "text": "I have forty millers with spears, a bridge I can't cross, and a factor from downriver who pays for his ale in gold. Tell me which of those you're here about."},
+      {"id": "ashby_02", "condition": {"type": "flag_set", "flag": "mill_bridge_open"}, "text": "The bridge is open. I'll not ask how. The Militia purse is lighter by forty and I'd call it a bargain."},
+      {"id": "ashby_03", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "text": "You want to walk into Vosk's gate with paper instead of steel. Fine. Here is a draft charter. It is worth exactly what she thinks it is worth, so make her think."},
+      {"id": "ashby_04", "condition": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "text": "Read it again. The part with the initials. I want the whole hall to hear the initials."}
+    ]},
+    {"id": "npc_dam_keeper_ottilie_fenn", "name": "Dam-keeper Ottilie Fenn", "role": "keeper of the upper weir gauges", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Commoner", "at": "sp_dam_keepers_hall", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "fenn_01", "condition": null, "text": "The gauge on the lower sluice has moved a finger's width since the thaw began. It has not moved in forty years. I write it down every morning and I do not know who I am writing it down for."},
+      {"id": "fenn_02", "condition": {"type": "flag_set", "flag": "lower_sluice_braced"}, "text": "The gauge went back. Half a finger. I've never seen it go back. Tell your priestess the dam-keeper said thank you and meant it."},
+      {"id": "fenn_03", "condition": {"type": "flag_set", "flag": "weir_upper_damaged"}, "text": "Two fingers now. If you are going down there, go soon."}
+    ]},
+    {"id": "npc_garrick_thorne", "name": "Garrick Thorne", "role": "smith", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Commoner", "at": "sp_smithy_yard", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "garrick_01", "condition": null, "text": "If you've got iron, I'll buy it. If you've got coin, I'll sell. If you've got the wolves off my charcoal road I'll do either at a fair price."},
+      {"id": "garrick_02", "condition": {"type": "flag_set", "flag": "brace_pins_commissioned"}, "text": "Six pins for the priestess. Plain, square, forearm long. The charcoal's in. Give me till the bell."},
+      {"id": "garrick_03", "condition": {"type": "flag_set", "flag": "brass_hum_heard"}, "text": "My nails walk off the bench at night. Toward the river. I've started keeping them in a wooden box and I feel a fool about it."}
+    ]},
+    {"id": "npc_wendeline_pryce", "name": "Hilda Pryce", "role": "keeper of Hilda's Tap", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_copper_kettle_door", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "wendeline_01", "condition": null, "text": "Beds are two silver, the stew is one, and the Bank factor's tab is none of your business until you've paid your own."},
+      {"id": "wendeline_02", "condition": {"type": "flag_set", "flag": "tamsin_recruited"}, "text": "Ink-wash? I was a scrivener's girl before I was a tavern-keeper. Give me the ledger and an hour and a kettle, and stop looking at me like that."}
+    ]},
+    {"id": "npc_factor_aldous_crane", "name": "Factor Aldous Crane", "role": "Bank of Ost factor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Noble", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "crane_01", "condition": null, "text": "The Bank holds a charter to the vault that predates this reeve, his father, and the mill. I am not here to argue it. I am here to execute it, and I pay the people who help me do so."},
+      {"id": "crane_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "A ledger. Water-damaged, I'm told. I'd pay two hundred in gold to spare the town a misunderstanding."},
+      {"id": "crane_03", "condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "text": "Master Holloway acted without instruction. The Bank regrets it. The Bank regrets a great many things that it did not instruct."}
+    ]},
+    {"id": "npc_ninian_holloway", "name": "Ninian Holloway", "role": "Bank of Ost clerk and surveyor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Spy", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "holloway_01", "condition": null, "text": "I draw the maps. I keep the books. I do not decide what goes in them."},
+      {"id": "holloway_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "Three silver. He told me it was for a delay. A delay, so the crate would miss the quarry road patrol. I did not know what a loosened pin does to a rudder in spring water. I know now."}
+    ]},
+    {"id": "npc_sister_ysolt_brine", "name": "Sister Ysolt Brine", "role": "keeper of the Low-Water Shrine", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Priest", "at": "sp_shrine_steps", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "ysolt_01", "condition": null, "text": "The Keeper of Low Water asks one thing: that the river be let to fall. Someone under the gorge is asking it to rise. Both are praying. Only one of them is being answered."},
+      {"id": "ysolt_02", "condition": {"type": "flag_set", "flag": "maren_recruited"}, "text": "You've taken her. Good. I couldn't stop her and I'm glad she won't be alone. Bring her back with both hands."}
+    ]},
+    {"id": "npc_maren", "name": "Berta", "role": "mason-priestess", "faction_id": "millers_watch", "companion_id": "comp_maren", "stat_block": "Priest", "at": "sp_shrine_steps", "portrait_asset_id": "core.portraits.dwarf_cleric_03", "dialogue_beats": [
+      {"id": "maren_zone_01", "condition": {"type": "flag_unset", "flag": "maren_recruited"}, "text": "If you've come to pray, the bell is behind you. If you've come to help, the drawing is in front of you. Look at the crack."}
+    ]},
+    {"id": "npc_toll_taker_bryce_holm", "name": "Bryce Holm", "role": "Barge Men toll captain", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_mill_bridge_west", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+      {"id": "holm_01", "condition": {"type": "flag_unset", "flag": "mill_bridge_open"}, "text": "Silver a head. Tenth of goods. Horses count as goods. So do priests."}
+    ]},
+    {"id": "npc_notice_board", "name": "Militia Notice Board", "role": "notice board", "faction_id": "millers_watch", "companion_id": null, "stat_block": null, "at": "sp_market_square", "portrait_asset_id": null, "dialogue_beats": [
+      {"id": "board_01", "condition": null, "text": "Three contracts are nailed up under the Militia mill-wheel: the mill bridge, the timber road, and a night's watch at the shoring yard."}
+    ]}
+  ],
+  "triggers": [
+    {"id": "trg_if_talk_notice_board", "type": "talk", "at": "sp_market_square", "once": false, "conditions": [], "payload": {"npc_id": "npc_notice_board"}, "effects": []},
+    {"id": "trg_if_talk_ashby", "type": "talk", "at": "sp_dam_keepers_hall", "once": false, "conditions": [], "payload": {"npc_id": "npc_reeve_corwen_ashby"}, "effects": []},
+    {"id": "trg_if_talk_ashby_charter", "type": "talk", "at": "sp_dam_keepers_hall", "once": true, "conditions": [{"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, {"type": "flag_set", "flag": "mill_bridge_open"}], "payload": {"npc_id": "npc_reeve_corwen_ashby"}, "effects": [{"type": "grant_item", "item_id": "item_winter_charter"}]},
+    {"id": "trg_if_talk_ashby_road", "type": "talk", "at": "sp_dam_keepers_hall", "once": true, "conditions": [{"type": "flag_set", "flag": "mill_bridge_open"}, {"type": "flag_set", "flag": "shoring_yard_secured"}], "payload": {"npc_id": "npc_reeve_corwen_ashby"}, "effects": [{"type": "set_flag", "flag": "quarry_road_open"}, {"type": "unlock_module", "module_id": "mod_quarry_stockade"}]},
+    {"id": "trg_if_talk_fenn", "type": "talk", "at": "sp_dam_keepers_hall", "once": false, "conditions": [], "payload": {"npc_id": "npc_dam_keeper_ottilie_fenn"}, "effects": []},
+    {"id": "trg_if_talk_garrick", "type": "talk", "at": "sp_smithy_yard", "once": false, "conditions": [], "payload": {"npc_id": "npc_garrick_thorne"}, "effects": []},
+    {"id": "trg_if_talk_garrick_pins", "type": "talk", "at": "sp_smithy_yard", "once": true, "conditions": [{"type": "companion_in_party", "companion_id": "comp_maren"}, {"type": "flag_unset", "flag": "brace_pins_commissioned"}], "payload": {"npc_id": "npc_garrick_thorne"}, "effects": [{"type": "set_flag", "flag": "brace_pins_commissioned"}, {"type": "advance_quest", "quest_id": "quest_maren_brace", "stage_id": "stage_keystone"}]},
+    {"id": "trg_if_talk_garrick_pins_done", "type": "talk", "at": "sp_smithy_yard", "once": true, "conditions": [{"type": "flag_set", "flag": "brace_pins_commissioned"}, {"type": "encounter_cleared", "encounter_id": "enc_if_timber_road_wolves"}], "payload": {"npc_id": "npc_garrick_thorne"}, "effects": [{"type": "grant_item", "item_id": "item_brace_pins"}]},
+    {"id": "trg_if_talk_wendeline", "type": "talk", "at": "sp_copper_kettle_door", "once": false, "conditions": [], "payload": {"npc_id": "npc_wendeline_pryce"}, "effects": []},
+    {"id": "trg_if_talk_wendeline_inkwash", "type": "talk", "at": "sp_copper_kettle_door", "once": true, "conditions": [{"type": "item_held", "item_id": "item_water_stained_ledger"}, {"type": "flag_unset", "flag": "ledger_decoded"}], "payload": {"npc_id": "npc_wendeline_pryce"}, "effects": [{"type": "set_flag", "flag": "ledger_decoded"}, {"type": "advance_quest", "quest_id": "quest_tamsin_ledger", "stage_id": "stage_name"}]},
+    {"id": "trg_if_talk_crane", "type": "talk", "at": "sp_guild_counting_house", "once": false, "conditions": [{"type": "standing_at_least", "faction_id": "brass_guild", "value": -59}], "payload": {"npc_id": "npc_factor_aldous_crane"}, "effects": []},
+    {"id": "trg_if_talk_holloway", "type": "talk", "at": "sp_guild_counting_house", "once": false, "conditions": [{"type": "flag_unset", "flag": "saboteurs_captured"}], "payload": {"npc_id": "npc_ninian_holloway"}, "effects": []},
+    {"id": "trg_if_talk_ysolt", "type": "talk", "at": "sp_shrine_steps", "once": false, "conditions": [], "payload": {"npc_id": "npc_sister_ysolt_brine"}, "effects": []},
+    {"id": "trg_if_talk_maren", "type": "talk", "at": "sp_shrine_steps", "once": true, "conditions": [{"type": "flag_set", "flag": "brass_hum_heard"}, {"type": "flag_unset", "flag": "maren_recruited"}], "payload": {"npc_id": "npc_maren"}, "effects": [{"type": "recruit_companion", "companion_id": "comp_maren"}, {"type": "set_flag", "flag": "maren_recruited"}, {"type": "advance_quest", "quest_id": "quest_maren_brace", "stage_id": "stage_pins"}]},
+    {"id": "trg_if_talk_holm", "type": "talk", "at": "sp_mill_bridge_west", "once": false, "conditions": [{"type": "flag_unset", "flag": "mill_bridge_open"}], "payload": {"npc_id": "npc_toll_taker_bryce_holm"}, "effects": []},
+    {"id": "trg_if_encounter_mill_bridge", "type": "encounter", "at": "sp_mill_bridge_west", "once": true, "conditions": [{"type": "flag_unset", "flag": "mill_bridge_open"}], "payload": {"encounter_id": "enc_if_mill_bridge_extortion"}, "effects": []},
+    {"id": "trg_if_encounter_timber_road", "type": "encounter", "at": "sp_timber_road_bend", "once": true, "conditions": [], "payload": {"encounter_id": "enc_if_timber_road_wolves"}, "effects": []},
+    {"id": "trg_if_ambush_shoring_yard", "type": "ambush", "at": "sp_shoring_yard", "once": true, "conditions": [{"type": "flag_unset", "flag": "shoring_yard_secured"}, {"type": "flag_unset", "flag": "weir_upper_damaged"}], "payload": {"encounter_id": "enc_if_shoring_yard_saboteurs", "perception_dc": 12}, "effects": []},
+    {"id": "trg_if_weir_shoring_braces", "type": "weir_protection", "at": "sp_shoring_yard", "once": true, "conditions": [], "payload": {"encounter_id": "enc_if_shoring_yard_saboteurs", "structure_id": "struct_if_shoring_braces", "breach_flag": "weir_upper_damaged", "protected_flag": "shoring_yard_secured"}, "effects": []},
+    {"id": "trg_if_chest_kettle_cellar", "type": "chest", "at": "sp_copper_kettle_door", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_kettle_cellar", "locked": true, "key_item_id": null, "lock_dc": 13}, "effects": [{"type": "adjust_standing", "faction_id": "millers_watch", "delta": -5}]},
+    {"id": "trg_if_door_guild_strongroom", "type": "door", "at": "sp_guild_counting_house", "once": false, "conditions": [], "payload": {"target_spawn_point": "sp_guild_strongroom", "locked": true, "key_item_id": null, "lock_dc": 15}, "effects": []},
+    {"id": "trg_if_chest_guild_strongroom", "type": "chest", "at": "sp_guild_strongroom", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_guild_strongroom", "locked": true, "key_item_id": null, "lock_dc": 17}, "effects": [{"type": "grant_item", "item_id": "item_guild_salvage_charter"}, {"type": "adjust_standing", "faction_id": "brass_guild", "delta": -15}]},
+    {"id": "trg_if_loot_shrine_offerings", "type": "loot", "at": "sp_shrine_steps", "once": true, "conditions": [{"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}], "payload": {"loot_table_id": "loot_shrine_offerings"}, "effects": []},
+    {"id": "trg_if_portal_gravel_stairs", "type": "portal", "at": "sp_gravel_stairs_top", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_gravel_bend", "target_spawn_point": "sp_ironford_stairs"}, "effects": []},
+    {"id": "trg_if_portal_hollow_path", "type": "portal", "at": "sp_hollow_path_gate", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_moss_hollow", "target_spawn_point": "sp_town_path_entry"}, "effects": [{"type": "unlock_module", "module_id": "mod_moss_hollow"}]},
+    {"id": "trg_if_portal_quarry_road", "type": "portal", "at": "sp_quarry_road_gate", "once": false, "conditions": [{"type": "flag_set", "flag": "quarry_road_open"}], "payload": {"target_zone_id": "zone_quarry_stockade", "target_spawn_point": "sp_quarry_road_entry"}, "effects": [{"type": "unlock_module", "module_id": "mod_quarry_stockade"}]}
+  ]
+}

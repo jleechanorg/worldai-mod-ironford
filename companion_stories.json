@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "file_type": "companion_stories",
+  "speaker_rule": "Every speaker is a companion id, an npc id declared in a zone file, or the literal string player.",
+  "approval_rule": "Approval runs from -20 to 20. A companion at or below leave_threshold at the end of a module leaves the party and sets leave_flag if one is named.",
+  "companions": [
+    {
+      "id": "comp_bramwell",
+      "name": "Willem",
+      "full_name": "Willem Hale",
+      "species": "Human",
+      "class": "Fighter",
+      "subclass": "Champion",
+      "subclass_level": 3,
+      "background": "Soldier",
+      "starting_level": 1,
+      "npc_id": "npc_bramwell",
+      "recruit_zone_id": "zone_gravel_bend",
+      "recruit_spawn_point": "sp_wreck_forecastle",
+      "recruit_flag": "bramwell_recruited",
+      "portrait_asset_id": "core.portraits.human_fighter_02",
+      "build": {
+        "ability_scores": {"str": 16, "dex": 12, "con": 15, "int": 10, "wis": 13, "cha": 8},
+        "skills": ["Athletics", "Intimidation", "Perception", "Survival"],
+        "fighting_style": "Defense",
+        "equipment": ["Chain Mail", "Longsword", "Shield", "Spear", "Explorer's Pack"],
+        "spells": []
+      },
+      "voice": "Short sentences. Says what he will do, then does it. Swears only at himself.",
+      "wants": "To bring the ferry escort home, alive or named.",
+      "fears": "That he was asleep when the Willow Hen struck, and that this is why he lived.",
+      "recruitment_hook": {
+        "text": "Willem is holding the forecastle stair of the wreck with a broken spear and a dislocated shoulder. He will not leave until the survivors below him are clear. If the party helps him hold or clears the scavengers, he sets the shoulder himself against a post and asks where the party is going. If it is anywhere upriver, he is going too.",
+        "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}],
+        "refusal_text": "If refused, he goes upriver alone. The party finds him again at the mill bridge, bleeding, having tried to pay the toll with his sword. He asks again and does not mention the first time."
+      },
+      "personal_quest": {
+        "id": "quest_bramwell_missing_escort",
+        "title": "The Missing Escort",
+        "summary": "Sergeant Alys Hartwell and four river-guards were the Willow Hen's escort. Willem saw none of them die. He wants to know where they are.",
+        "stages": [
+          {"id": "stage_signet", "title": "The Forecastle", "zone_id": "zone_gravel_bend", "objective": "Search the forecastle after the scavengers are gone. Hartwell's signet is wedged in the planking where she was standing when the ferry struck.", "completion": {"type": "flag_set", "flag": "escort_signet_found"}, "beat_ids": ["beat_bramwell_signet"]},
+          {"id": "stage_word", "title": "Word from the River", "zone_id": "zone_ironford_market_mill", "objective": "Learn from the ford scouts, the mill bridge toll crew, or Hilda's Tap that the escort was marched up the quarry road alive.", "completion": {"type": "flag_set", "flag": "escort_location_known"}, "beat_ids": ["beat_bramwell_word"]},
+          {"id": "stage_pen", "title": "The Prisoner Pen", "zone_id": "zone_quarry_stockade", "objective": "Reach the prisoner pen in the war-band captain's gallery by any route and open it.", "completion": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "beat_ids": ["beat_bramwell_pen"]},
+          {"id": "stage_rope", "title": "The Rope", "zone_id": "zone_quarry_stockade", "objective": "Hartwell wants Captain Vosk hanged from the gate. Willem has to decide whether the sergeant he followed is right.", "completion": {"type": "any", "any": [{"type": "flag_set", "flag": "hartwell_spared_vosk"}, {"type": "flag_set", "flag": "vosk_defeated"}, {"type": "flag_set", "flag": "vault_entered"}]}, "beat_ids": ["beat_bramwell_rope"]}
+        ],
+        "resolutions": [
+          {"id": "res_bramwell_spared", "condition": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "text": "Willem talks Hartwell down. Vosk keeps her neck and remembers it. Willem is quieter after, and steadier.", "approval_delta": 4},
+          {"id": "res_bramwell_hanged", "condition": {"all": [{"type": "flag_set", "flag": "vosk_defeated"}, {"type": "flag_unset", "flag": "hartwell_spared_vosk"}]}, "text": "Vosk is dead by Hartwell's order or the party's hand. Willem carries the rope coiled on his pack to the vault and does not say why.", "approval_delta": -2},
+          {"id": "res_bramwell_unsettled", "condition": {"all": [{"type": "flag_unset", "flag": "hartwell_spared_vosk"}, {"type": "flag_unset", "flag": "vosk_defeated"}]}, "text": "The question is left on the quarry floor. Hartwell goes home. Willem goes down the shaft.", "approval_delta": 0}
+        ]
+      },
+      "dialogue_beats": [
+        {"id": "beat_bramwell_recruit", "where": {"zone_id": "zone_gravel_bend", "spawn_point": "sp_wreck_forecastle"}, "trigger": {"type": "flag_set", "flag": "scavengers_dealt_with"}, "lines": [
+          {"speaker": "comp_bramwell", "text": "Hold still a moment. I need the post."},
+          {"speaker": "comp_bramwell", "text": "There. Right, that's back in. Where are you going?"},
+          {"speaker": "player", "text": "Upriver. Alder.", "choice_id": "bramwell_recruit_yes"},
+          {"speaker": "comp_bramwell", "text": "Then I'm with you as far as the quarry road, and further if you'll have me. I had five river-guards on that ferry. I've counted the dead on this bank twice. None of them are here."}
+        ]},
+        {"id": "beat_bramwell_signet", "where": {"zone_id": "zone_gravel_bend", "spawn_point": "sp_wreck_forecastle"}, "trigger": {"type": "flag_set", "flag": "escort_signet_found"}, "lines": [
+          {"speaker": "comp_bramwell", "text": "That's Hartwell's. She'd have had to pull it off. Or someone did."},
+          {"speaker": "comp_bramwell", "text": "She was standing here. I was below with the horses. I'd have heard her go in the water. I didn't hear anything until the hull went."}
+        ]},
+        {"id": "beat_bramwell_word", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_copper_kettle_door"}, "trigger": {"type": "flag_set", "flag": "escort_location_known"}, "lines": [
+          {"speaker": "comp_bramwell", "text": "Alive and walking. Up the quarry road under Barge Men spears."},
+          {"speaker": "comp_bramwell", "text": "I'm not asking you to go tonight. I'm telling you I know where the road is."}
+        ]},
+        {"id": "beat_bramwell_pen", "where": {"zone_id": "zone_quarry_stockade", "spawn_point": "sp_prisoner_pen"}, "trigger": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "lines": [
+          {"speaker": "npc_sergeant_alys_hartwell", "text": "Hale. You took your time."},
+          {"speaker": "comp_bramwell", "text": "Yes, Sergeant."},
+          {"speaker": "npc_sergeant_alys_hartwell", "text": "Two of ours are in the spoil heap. Vosk gave the order. I want her on the gate by sundown."},
+          {"speaker": "comp_bramwell", "text": "I heard you, Sergeant."}
+        ]},
+        {"id": "beat_bramwell_rope", "where": {"zone_id": "zone_quarry_stockade", "spawn_point": "sp_outer_gate_yard"}, "trigger": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "lines": [
+          {"speaker": "comp_bramwell", "text": "She's right that Vosk gave the order. She's right about the spoil heap."},
+          {"speaker": "player", "text": "Then let her hang Vosk.", "choice_id": "bramwell_rope_hang"},
+          {"speaker": "player", "text": "A hanged captain means a hungry war-band with nobody to hold its leash.", "choice_id": "bramwell_rope_spare"},
+          {"speaker": "comp_bramwell", "text": "I know. I've been telling myself that for an hour. I needed somebody else to say it before I could say it to her.", "requires_choice_id": "bramwell_rope_spare", "effects": [{"type": "set_flag", "flag": "hartwell_spared_vosk"}]}
+        ]}
+      ],
+      "faction_reactions": {
+        "millers_watch": {"stance": "warm", "line": "The Militia are millers with spears. They'll hold a bridge if you give them a reason.", "approval_events": [{"event": {"type": "flag_set", "flag": "mill_bridge_open"}, "delta": 2}, {"event": {"type": "flag_set", "flag": "shoring_yard_secured"}, "delta": 2}]},
+        "red_oar_crew": {"stance": "cold", "line": "Vosk's people took my guards off a wreck at spear-point. I'll talk to her. I won't like it.", "approval_events": [{"event": {"type": "flag_set", "flag": "quarry_route_parley"}, "delta": -1}, {"event": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "delta": 5}, {"event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 1}]},
+        "brass_guild": {"stance": "wary", "line": "Crane pays well and asks nobody's name. Men like that are always somewhere else when the water comes.", "approval_events": [{"event": {"type": "flag_set", "flag": "ledger_sold_to_guild"}, "delta": -4}, {"event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": -8}]}
+      },
+      "approval": {"start": 0, "leave_threshold": -10, "leave_flag": null},
+      "banter": [
+        {"with": "comp_tamsin", "where": {"zone_id": "zone_ironford_market_mill"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "You counted the bodies twice. Did the number change?"},
+          {"speaker": "comp_bramwell", "text": "No."},
+          {"speaker": "comp_tamsin", "text": "Then why count twice?"},
+          {"speaker": "comp_bramwell", "text": "Because the first time I wanted it to."}
+        ]}
+      ]
+    },
+    {
+      "id": "comp_tamsin",
+      "name": "Peg",
+      "full_name": "Peg Reedcroft",
+      "species": "Halfling",
+      "class": "Rogue",
+      "subclass": "Thief",
+      "subclass_level": 3,
+      "background": "Criminal",
+      "starting_level": 1,
+      "npc_id": "npc_tamsin",
+      "recruit_zone_id": "zone_gravel_bend",
+      "recruit_spawn_point": "sp_landing_shallows",
+      "recruit_flag": "tamsin_recruited",
+      "portrait_asset_id": "core.portraits.halfling_rogue_01",
+      "build": {
+        "ability_scores": {"str": 8, "dex": 17, "con": 12, "int": 14, "wis": 12, "cha": 13},
+        "skills": ["Deception", "Insight", "Sleight of Hand", "Stealth"],
+        "expertise": ["Sleight of Hand", "Thieves' Tools"],
+        "equipment": ["Leather Armor", "Shortsword", "Dagger", "Dagger", "Shortbow", "Arrows", "Thieves' Tools", "Burglar's Pack"],
+        "spells": []
+      },
+      "voice": "Dry, quick, precise about money. Deflects with questions. Goes silent rather than lie to a friend.",
+      "wants": "To make the ledger cost someone who deserves it.",
+      "fears": "Being the sort of person who sells the ledger.",
+      "recruitment_hook": {
+        "text": "Peg is wedged in the capsized purser's cabin with the ferry's cargo ledger held above the water in both hands. She has been there for an hour because the scavengers would take it. She will come out for anyone who gets rid of them, and she will tell the party exactly what the ledger is worth before she tells them what is in it.",
+        "conditions": [{"type": "flag_set", "flag": "scavengers_dealt_with"}],
+        "refusal_text": "If refused, she goes to Alder alone and sets up in Hilda's Tap, where the party can still recruit her for the price of a hot meal and an honest answer about where they stand with the Bank."
+      },
+      "personal_quest": {
+        "id": "quest_tamsin_ledger",
+        "title": "The Purser's Ledger",
+        "summary": "Half the ledger is legible. The legible half says the Bank of Ost paid for a sealed crate of boring tools and counterweight chain to go upriver to the quarry. The other half, when washed, says who was paid to loosen the Willow Hen's rudder pins.",
+        "stages": [
+          {"id": "stage_wash", "title": "Ink-Wash", "zone_id": "zone_ironford_market_mill", "objective": "Have the ledger ink-washed at Hilda's Tap, or let Cedric read the surveyor's shorthand in the margins.", "completion": {"type": "flag_set", "flag": "ledger_decoded"}, "beat_ids": ["beat_tamsin_wash"]},
+          {"id": "stage_name", "title": "The Name", "zone_id": "zone_ironford_market_mill", "objective": "The washed entry names Ninian Holloway as the one who paid the rudder man. Confront Holloway at the Bank counting-house or take him at the shoring yard.", "completion": {"type": "any", "any": [{"type": "flag_set", "flag": "saboteurs_captured"}, {"type": "flag_set", "flag": "guild_ledger_exposed"}, {"type": "flag_set", "flag": "ledger_sold_to_guild"}]}, "beat_ids": ["beat_tamsin_name"]},
+          {"id": "stage_hall", "title": "The Dam-Keeper's Hall", "zone_id": "zone_ironford_market_mill", "objective": "Read the ledger aloud before Reeve Ashby in the dam-keeper's hall, or sell it to Factor Crane.", "completion": {"type": "any", "any": [{"type": "flag_set", "flag": "guild_ledger_exposed"}, {"type": "flag_set", "flag": "ledger_sold_to_guild"}]}, "beat_ids": ["beat_tamsin_hall"]}
+        ],
+        "resolutions": [
+          {"id": "res_tamsin_exposed", "condition": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "text": "The ledger is read aloud. Crane's charter is paper. Peg asks the reeve for a receipt and frames it.", "approval_delta": 6},
+          {"id": "res_tamsin_sold", "condition": {"type": "flag_set", "flag": "ledger_sold_to_guild"}, "text": "The ledger goes into Crane's stove. Peg takes her share of the gold, counts it twice, and is gone from Hilda's Tap by morning.", "approval_delta": -20}
+        ]
+      },
+      "dialogue_beats": [
+        {"id": "beat_tamsin_recruit", "where": {"zone_id": "zone_gravel_bend", "spawn_point": "sp_landing_shallows"}, "trigger": {"type": "flag_set", "flag": "scavengers_dealt_with"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "Are they gone? Properly gone, not round-the-bend gone?"},
+          {"speaker": "comp_tamsin", "text": "Good. Then this is the Willow Hen's cargo ledger. It is worth more than the cargo, which is at the bottom of the gorge, and more than me, which I'd like you to keep in mind."},
+          {"speaker": "player", "text": "What's in it?", "choice_id": "tamsin_recruit_ask"},
+          {"speaker": "comp_tamsin", "text": "Half of it says the Bank of Ost shipped boring tools to a quarry it doesn't own. The other half is blue. I'd like to find out what colour it was before the river got to it."}
+        ]},
+        {"id": "beat_tamsin_wash", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_copper_kettle_door"}, "trigger": {"type": "flag_set", "flag": "ledger_decoded"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "There. Three silver to Dunstan Marrow's rudder man, paid in advance, signed with an N and an H."},
+          {"speaker": "comp_tamsin", "text": "Eleven people drowned for three silver. I've been underpaid in my life but never like that."}
+        ]},
+        {"id": "beat_tamsin_name", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_guild_counting_house"}, "trigger": {"type": "flag_set", "flag": "ledger_decoded"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "Holloway. Ninian Holloway. He draws the Bank's maps and signs the Bank's bribes."},
+          {"speaker": "comp_tamsin", "text": "I want to see his face when he sees the page. That's all. I don't need him dead. I need him to know that I know."}
+        ]},
+        {"id": "beat_tamsin_hall", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_dam_keepers_hall"}, "trigger": {"type": "flag_set", "flag": "ledger_decoded"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "Crane offered me two hundred for it. In gold. Delivered."},
+          {"speaker": "player", "text": "Take it. We need the gold more than the town needs a reading.", "choice_id": "tamsin_hall_sell"},
+          {"speaker": "player", "text": "Read it to the reeve.", "choice_id": "tamsin_hall_read"},
+          {"speaker": "comp_tamsin", "text": "I'll read it. Loudly. And if Crane is in the room I'll read the page with his clerk's initials twice.", "requires_choice_id": "tamsin_hall_read", "effects": [{"type": "set_flag", "flag": "guild_ledger_exposed"}, {"type": "adjust_standing", "faction_id": "millers_watch", "delta": 10}]},
+          {"speaker": "comp_tamsin", "text": "Right. Then I'll take it to him myself. You don't need to come. You don't need to watch.", "requires_choice_id": "tamsin_hall_sell", "effects": [{"type": "set_flag", "flag": "ledger_sold_to_guild"}, {"type": "adjust_standing", "faction_id": "brass_guild", "delta": 10}]}
+        ]}
+      ],
+      "faction_reactions": {
+        "millers_watch": {"stance": "neutral", "line": "Honest people. Slow with a purse, which I respect, and slow with a decision, which I don't.", "approval_events": [{"event": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "delta": 3}]},
+        "red_oar_crew": {"stance": "practical", "line": "They're thieves with a quarry. I was a thief with a ferry. I'm not going to pretend there's a great distance.", "approval_events": [{"event": {"type": "flag_set", "flag": "quarry_route_culvert"}, "delta": 2}, {"event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 2}]},
+        "brass_guild": {"stance": "hostile", "line": "The Bank paid to sink the boat I was standing on. I'm going to be unreasonable about that for the rest of my life.", "approval_events": [{"event": {"type": "flag_set", "flag": "saboteurs_captured"}, "delta": 3}, {"event": {"type": "flag_set", "flag": "key_chart_given_to_guild"}, "delta": -5}, {"event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": -6}]}
+      },
+      "approval": {"start": 0, "leave_threshold": -10, "leave_flag": "ledger_sold_to_guild"},
+      "banter": [
+        {"with": "comp_oswin", "where": {"zone_id": "zone_moss_hollow"}, "lines": [
+          {"speaker": "comp_tamsin", "text": "You drew the gate for them and then hid the drawing. That's not conscience. That's a down payment."},
+          {"speaker": "comp_oswin", "text": "I was twenty-four and I wanted to be paid and I wanted to be right. I managed one of them."},
+          {"speaker": "comp_tamsin", "text": "Which?"},
+          {"speaker": "comp_oswin", "text": "Ask me when we've seen the gate."}
+        ]}
+      ]
+    },
+    {
+      "id": "comp_maren",
+      "name": "Berta",
+      "full_name": "Berta Stonebrook",
+      "species": "Dwarf",
+      "class": "Cleric",
+      "subclass": "Life Domain",
+      "subclass_level": 3,
+      "background": "Acolyte",
+      "starting_level": 2,
+      "npc_id": "npc_maren",
+      "recruit_zone_id": "zone_ironford_market_mill",
+      "recruit_spawn_point": "sp_shrine_steps",
+      "recruit_flag": "maren_recruited",
+      "portrait_asset_id": "core.portraits.dwarf_cleric_03",
+      "build": {
+        "ability_scores": {"str": 14, "dex": 10, "con": 15, "int": 12, "wis": 16, "cha": 11},
+        "skills": ["Insight", "Medicine", "Religion", "Athletics"],
+        "equipment": ["Chain Mail", "Shield", "Warhammer", "Mason's Tools", "Holy Symbol", "Priest's Pack"],
+        "spells": ["Guidance", "Sacred Flame", "Thaumaturgy", "Bless", "Cure Wounds", "Shield of Faith", "Guiding Bolt", "Healing Word", "Lesser Restoration", "Spiritual Weapon", "Aid"]
+      },
+      "voice": "Measures before she speaks. Talks about people the way masons talk about stone: load, crack, bearing. Laughs rarely and completely.",
+      "wants": "To brace the lower sluice before the thaw peaks, because somebody has to and the dam-keeper has no masons left.",
+      "fears": "Finishing the brace and finding out the gate was never the thing that needed holding.",
+      "recruitment_hook": {
+        "text": "Berta is on the Low-Water Shrine steps with a drawing of the lower sluice weighted down by a hammer, arguing with Sister Ysolt Brine about whether a priestess should be under the weir at all. She needs six brace-pins forged, a keystone cut to gauge, and four people who will stand in rising water while she sets them. She says this plainly and waits.",
+        "conditions": [{"type": "flag_set", "flag": "brass_hum_heard"}],
+        "refusal_text": "If refused, she goes to the weir alone with Sister Brine's blessing and no pins. The party can still find her at the shrine before the quarry road opens; she does not ask twice, but she does not refuse either."
+      },
+      "personal_quest": {
+        "id": "quest_maren_brace",
+        "title": "Brace the Lower Sluice",
+        "summary": "The lower sluice under the weir has a crack Berta can put her hand in. Six iron pins and a limestone keystone will hold it through the thaw. Getting them there means the smithy, the quarry, and the vault.",
+        "stages": [
+          {"id": "stage_pins", "title": "Six Pins", "zone_id": "zone_ironford_market_mill", "objective": "Commission six brace-pins from Garrick Thorne. He needs a day and the timber-road wolves gone so the charcoal gets through.", "completion": {"type": "flag_set", "flag": "brace_pins_commissioned"}, "beat_ids": ["beat_maren_pins"]},
+          {"id": "stage_keystone", "title": "A Stone to Gauge", "zone_id": "zone_quarry_stockade", "objective": "Obtain a dressed keystone from the quarry: bargain for it under truce, take it from the terrace armory, or have it cut by a freed prisoner who knows the gauge.", "completion": {"type": "flag_set", "flag": "keystone_obtained"}, "beat_ids": ["beat_maren_keystone"]},
+          {"id": "stage_set", "title": "Hands in the Water", "zone_id": "zone_flood_gate_vault", "objective": "Set the braces at the lower sluice during the rising-water fight. Two Utilize actions adjacent to the sluice while the party holds the choir off.", "completion": {"type": "flag_set", "flag": "lower_sluice_braced"}, "beat_ids": ["beat_maren_set"]}
+        ],
+        "resolutions": [
+          {"id": "res_maren_braced", "condition": {"type": "flag_set", "flag": "lower_sluice_braced"}, "text": "The braces hold. The water in the finale rises slower, and Dam-keeper Fenn's gauges steady for the first time since the thaw began.", "approval_delta": 6},
+          {"id": "res_maren_unbraced", "condition": {"all": [{"type": "flag_unset", "flag": "lower_sluice_braced"}, {"type": "flag_set", "flag": "cantor_defeated"}]}, "text": "The sluice goes unbraced. Berta survives the vault and goes back down alone the next week with the pins, because somebody has to.", "approval_delta": -2}
+        ]
+      },
+      "dialogue_beats": [
+        {"id": "beat_maren_recruit", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_shrine_steps"}, "trigger": {"type": "flag_set", "flag": "brass_hum_heard"}, "lines": [
+          {"speaker": "npc_sister_ysolt_brine", "text": "You are a priestess, Berta. The Keeper did not call you to drown under a weir."},
+          {"speaker": "comp_maren", "text": "The Keeper called me to keep the water low. The water is not low. I don't know what else the words are supposed to mean."},
+          {"speaker": "comp_maren", "text": "You heard the hum from the drain cave. Good. Then you already know this is not a flood. I need pins, a stone, and people who won't let go of a ladder when something sings at them."}
+        ]},
+        {"id": "beat_maren_pins", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_smithy_yard"}, "trigger": {"type": "flag_set", "flag": "brace_pins_commissioned"}, "lines": [
+          {"speaker": "npc_garrick_thorne", "text": "Six pins, forearm long, square section. I can do it if the charcoal comes down the timber road and nothing eats the carter."},
+          {"speaker": "comp_maren", "text": "Then we'll see to the road. Make them plain, Garrick. Nobody is going to look at them."}
+        ]},
+        {"id": "beat_maren_keystone", "where": {"zone_id": "zone_quarry_stockade", "spawn_point": "sp_outer_gate_yard"}, "trigger": {"type": "flag_set", "flag": "keystone_obtained"}, "lines": [
+          {"speaker": "comp_maren", "text": "That's the gauge. Whoever cut this knew the lower sluice. There were masons here before there were raiders."},
+          {"speaker": "comp_maren", "text": "It'll take two of us to carry it down the shaft. Three, if you want to arrive with hands."}
+        ]},
+        {"id": "beat_maren_set", "where": {"zone_id": "zone_flood_gate_vault", "spawn_point": "sp_sluice_arena_floor"}, "trigger": {"type": "flag_set", "flag": "lower_sluice_braced"}, "lines": [
+          {"speaker": "comp_maren", "text": "Last pin. Hold the ladder. Hold it."},
+          {"speaker": "comp_maren", "text": "There. Feel that? Nothing. That's what a weir is supposed to feel like."}
+        ]}
+      ],
+      "faction_reactions": {
+        "millers_watch": {"stance": "warm", "line": "Fenn has been reading those gauges alone for two years. The Militia are her hands. I'd like to be one of them.", "approval_events": [{"event": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "delta": 3}, {"event": {"type": "flag_set", "flag": "vault_sealed"}, "delta": 4}]},
+        "red_oar_crew": {"stance": "neutral", "line": "They're hungry and they're standing on the best stone in the valley. Feed them and they'll cut it for us.", "approval_events": [{"event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 3}, {"event": {"type": "flag_set", "flag": "quarry_route_assault"}, "delta": -2}]},
+        "brass_guild": {"stance": "cold", "line": "Crane wants to bore through living root to reach a gate he has never seen. That is not engineering. That is a man who has decided.", "approval_events": [{"event": {"type": "flag_set", "flag": "hollow_roots_cut"}, "delta": -5}, {"event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": -10}]}
+      },
+      "approval": {"start": 0, "leave_threshold": -10, "leave_flag": null},
+      "banter": [
+        {"with": "comp_bramwell", "where": {"zone_id": "zone_quarry_stockade"}, "lines": [
+          {"speaker": "comp_maren", "text": "You carry that rope like it weighs something."},
+          {"speaker": "comp_bramwell", "text": "It does."},
+          {"speaker": "comp_maren", "text": "Rope's a tool. It holds what you tie it to. Tie it to the ladder."}
+        ]}
+      ]
+    },
+    {
+      "id": "comp_oswin",
+      "name": "Cedric",
+      "full_name": "Cedric Vale",
+      "species": "Elf",
+      "class": "Wizard",
+      "subclass": "Evoker",
+      "subclass_level": 3,
+      "background": "Sage",
+      "starting_level": 2,
+      "npc_id": "npc_oswin",
+      "recruit_zone_id": "zone_moss_hollow",
+      "recruit_spawn_point": "sp_warden_ring",
+      "recruit_flag": "oswin_recruited",
+      "portrait_asset_id": "core.portraits.elf_wizard_02",
+      "build": {
+        "ability_scores": {"str": 8, "dex": 14, "con": 13, "int": 17, "wis": 12, "cha": 10},
+        "skills": ["Arcana", "History", "Investigation", "Nature"],
+        "equipment": ["Quarterstaff", "Dagger", "Spellbook", "Arcane Focus", "Scholar's Pack", "Cartographer's Tools"],
+        "spells": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Light", "Detect Magic", "Magic Missile", "Shield", "Comprehend Languages", "Feather Fall", "Misty Step", "Shatter", "Darkvision"]
+      },
+      "voice": "Careful and a little formal. Corrects himself mid-sentence. Describes places by their measurements before their names.",
+      "wants": "To be the one who closes the gate he once drew.",
+      "fears": "That Crane kept a copy.",
+      "recruitment_hook": {
+        "text": "Cedric has been living with the Reedbank Wardens for six years, drawing their roots and mending their fences. He surveyed the brass gate for the Bank when he was young and hid the key-chart in the shrine crypt when he realised what the Bank meant to do with it. He will join a party that has heard the hum, because the hum means someone is going to open the gate whether he helps or not.",
+        "conditions": [{"type": "flag_set", "flag": "brass_hum_heard"}],
+        "refusal_text": "If refused, he stays at Reedbank. The party can recover the key-chart without him, but without him the seal lever in the finale needs an Investigation check to find."
+      },
+      "personal_quest": {
+        "id": "quest_oswin_key_chart",
+        "title": "The Key-Chart",
+        "summary": "Cedric's survey of the brass gate shows the counterweights, the three sluice keys, and the seal lever. It is at the bottom of the shrine crypt cistern. The Bank wants it. The Wardens do not know it exists.",
+        "stages": [
+          {"id": "stage_crypt", "title": "The Cistern", "zone_id": "zone_moss_hollow", "objective": "Clear the shrine crypt of the drowned wardens and recover the oilskin from the cistern.", "completion": {"type": "flag_set", "flag": "key_chart_recovered"}, "beat_ids": ["beat_oswin_crypt"]},
+          {"id": "stage_margins", "title": "The Margins", "zone_id": "zone_ironford_market_mill", "objective": "Read the surveyor's shorthand in the margins of Peg's ledger. The two documents were written by the same office.", "completion": {"type": "flag_set", "flag": "ledger_decoded"}, "beat_ids": ["beat_oswin_margins"]},
+          {"id": "stage_choice", "title": "Who Holds the Chart", "zone_id": "zone_ironford_market_mill", "objective": "Factor Crane offers Cedric his old post and a Bank pension for the chart. Decide whether the chart goes to Crane or down the shaft with the party.", "completion": {"type": "any", "any": [{"type": "flag_set", "flag": "key_chart_given_to_guild"}, {"type": "flag_set", "flag": "vault_entered"}]}, "beat_ids": ["beat_oswin_choice"]},
+          {"id": "stage_lever", "title": "The Lever", "zone_id": "zone_flood_gate_vault", "objective": "Find the seal lever on the Choirman's dais and close the gate.", "completion": {"type": "any", "any": [{"type": "flag_set", "flag": "vault_sealed"}, {"type": "flag_set", "flag": "sluice_opened"}]}, "beat_ids": ["beat_oswin_lever"]}
+        ],
+        "resolutions": [
+          {"id": "res_oswin_sealed", "condition": {"type": "flag_set", "flag": "vault_sealed"}, "text": "Cedric pulls the lever he drew at twenty-four. He asks for the chart back afterwards and burns it in the hearth at Hilda's Tap, page by page, checking each one.", "approval_delta": 8},
+          {"id": "res_oswin_guild", "condition": {"type": "flag_set", "flag": "key_chart_given_to_guild"}, "text": "Crane has the chart. Cedric stays with the party but stops drawing. He says he has drawn enough.", "approval_delta": -8},
+          {"id": "res_oswin_opened", "condition": {"type": "flag_set", "flag": "sluice_opened"}, "text": "The gate opens. Cedric watches the water take the lower bend and does not speak until the party is out of the valley.", "approval_delta": -10}
+        ]
+      },
+      "dialogue_beats": [
+        {"id": "beat_oswin_recruit", "where": {"zone_id": "zone_moss_hollow", "spawn_point": "sp_warden_ring"}, "trigger": {"type": "flag_set", "flag": "brass_hum_heard"}, "lines": [
+          {"speaker": "comp_oswin", "text": "You've heard it. The hum. I can tell because you keep looking at your knife."},
+          {"speaker": "comp_oswin", "text": "I surveyed the gate for the Bank of Ost. Fourteen years ago, no, sixteen. I was very good and very young. I drew every counterweight. Then I understood what the chain was for and I hid the drawing where I thought nobody would ever go."},
+          {"speaker": "player", "text": "Where?", "choice_id": "oswin_recruit_where"},
+          {"speaker": "comp_oswin", "text": "The shrine crypt cistern. Under the wardens' dead. I'm not proud of that. I'm not proud of most of it. But I know where the lever is, and I would like to be the one who pulls it."}
+        ]},
+        {"id": "beat_oswin_crypt", "where": {"zone_id": "zone_moss_hollow", "spawn_point": "sp_crypt_cistern"}, "trigger": {"type": "flag_set", "flag": "key_chart_recovered"}, "lines": [
+          {"speaker": "comp_oswin", "text": "Oilskin held. Of course it did, I tarred it twice."},
+          {"speaker": "comp_oswin", "text": "There. Three keys, two counterweights, and the lever. And a note from someone I used to be, telling me not to let them have it. He was right. He usually was, before he was paid."}
+        ]},
+        {"id": "beat_oswin_margins", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_copper_kettle_door"}, "trigger": {"type": "flag_set", "flag": "ledger_decoded"}, "lines": [
+          {"speaker": "comp_oswin", "text": "That's Bank survey shorthand in the margins. Same office that trained me. Whoever kept this ledger was reporting to the counting-house, not to the ferry."},
+          {"speaker": "comp_tamsin", "text": "Dunstan Marrow can't read."},
+          {"speaker": "comp_oswin", "text": "No. But his rudder man could."}
+        ]},
+        {"id": "beat_oswin_choice", "where": {"zone_id": "zone_ironford_market_mill", "spawn_point": "sp_guild_counting_house"}, "trigger": {"type": "flag_set", "flag": "key_chart_recovered"}, "lines": [
+          {"speaker": "npc_factor_aldous_crane", "text": "Master Vale. Your old post is open. Your pension is not in question. All the Bank asks is the courtesy of its own survey."},
+          {"speaker": "comp_oswin", "text": "It was never the Bank's. I drew it. I hid it. The Bank paid for a gate it has never stood in front of."},
+          {"speaker": "player", "text": "Give him the chart. We need the Bank.", "choice_id": "oswin_choice_give"},
+          {"speaker": "player", "text": "The chart goes down the shaft with us.", "choice_id": "oswin_choice_keep"},
+          {"speaker": "comp_oswin", "text": "As you say. Factor, I'd like it recorded that I was asked.", "requires_choice_id": "oswin_choice_give", "effects": [{"type": "set_flag", "flag": "key_chart_given_to_guild"}, {"type": "adjust_standing", "faction_id": "brass_guild", "delta": 10}]},
+          {"speaker": "comp_oswin", "text": "Then I'll keep it under my shirt where I kept it the first time. Good day, Factor.", "requires_choice_id": "oswin_choice_keep", "effects": [{"type": "adjust_standing", "faction_id": "brass_guild", "delta": -10}]}
+        ]},
+        {"id": "beat_oswin_lever", "where": {"zone_id": "zone_flood_gate_vault", "spawn_point": "sp_cantor_dais"}, "trigger": {"type": "flag_set", "flag": "cantor_defeated"}, "lines": [
+          {"speaker": "comp_oswin", "text": "Second buttress from the left, hip height, behind the pipe. Just where I drew it."},
+          {"speaker": "comp_oswin", "text": "It's smaller than I remembered. Everything down here is."}
+        ]}
+      ],
+      "faction_reactions": {
+        "millers_watch": {"stance": "warm", "line": "The Wardens took me in when I had nothing to offer but neat handwriting. The Militia I know less well, but they're the Wardens' people and that is enough.", "approval_events": [{"event": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "delta": 4}, {"event": {"type": "flag_set", "flag": "hollow_roots_cut"}, "delta": -6}]},
+        "red_oar_crew": {"stance": "wary", "line": "Vosk's people are not the danger here. They're loud, which is a kind of honesty.", "approval_events": [{"event": {"type": "flag_set", "flag": "quarry_truce_signed"}, "delta": 2}]},
+        "brass_guild": {"stance": "hostile", "line": "I was the Bank's surveyor. I know precisely what Crane means when he says salvage.", "approval_events": [{"event": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "delta": 3}, {"event": {"type": "flag_set", "flag": "ledger_sold_to_guild"}, "delta": -3}, {"event": {"type": "flag_set", "flag": "sluice_opened"}, "delta": -10}]}
+      },
+      "approval": {"start": 0, "leave_threshold": -10, "leave_flag": null},
+      "banter": [
+        {"with": "comp_maren", "where": {"zone_id": "zone_flood_gate_vault"}, "lines": [
+          {"speaker": "comp_oswin", "text": "The counterweights are eleven feet long. I measured them."},
+          {"speaker": "comp_maren", "text": "And the crack in the lower sluice?"},
+          {"speaker": "comp_oswin", "text": "Wasn't there."},
+          {"speaker": "comp_maren", "text": "Then your drawing is sixteen years out of date and we'll trust my hands over it. No offence meant."},
+          {"speaker": "comp_oswin", "text": "None taken. I'd trust your hands over most things."}
+        ]}
+      ]
+    }
+  ]
+}

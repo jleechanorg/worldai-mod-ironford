@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "file_type": "biome",
+  "id": "river_gorge",
+  "name": "River Gorge",
+  "themes": [],
+  "description": "Gravel bars, willow scrub, and cold shallow water under gorge walls. Driftwood everywhere. The light is grey and comes from everywhere at once.",
+  "palette": {"primary": "#4f6b5a", "secondary": "#8a7f6a", "accent": "#c9a24a", "water": "#3a5f73", "shadow": "#232a2b", "highlight": "#d8d2bd"},
+  "terrain": {
+    "tiles": {
+      "gravel": "core.tiles.river_gravel",
+      "mud_bank": "core.tiles.mud_bank",
+      "shallow_water": "core.tiles.shallow_water",
+      "deep_water": "core.tiles.deep_water",
+      "willow_scrub": "core.tiles.moss_turf",
+      "scree": "core.tiles.scree"
+    },
+    "weights": {"gravel": 0.30, "mud_bank": 0.18, "shallow_water": 0.20, "deep_water": 0.10, "willow_scrub": 0.14, "scree": 0.08},
+    "difficult_terrain": ["mud_bank", "shallow_water", "willow_scrub"],
+    "impassable": ["deep_water"]
+  },
+  "props": {
+    "density_per_100_tiles": 9,
+    "min_spacing_tiles": 2,
+    "set": [
+      {"asset_id": "core.props.driftwood_pile", "weight": 0.40, "cover": "half", "on_terrain": ["gravel", "mud_bank"]},
+      {"asset_id": "core.props.willow_tree", "weight": 0.30, "cover": "half", "on_terrain": ["willow_scrub", "mud_bank"]},
+      {"asset_id": "core.props.boulder", "weight": 0.20, "cover": "three_quarters", "on_terrain": ["gravel", "scree", "shallow_water"]},
+      {"asset_id": "core.props.rowboat_wreck", "weight": 0.10, "cover": "three_quarters", "on_terrain": ["gravel", "shallow_water"]}
+    ]
+  },
+  "cover_rules": {"half": ["willow_scrub", "core.props.driftwood_pile", "core.props.willow_tree"], "three_quarters": ["core.props.boulder", "core.props.rowboat_wreck"], "full": ["gorge_wall"]},
+  "elevation_rules": {"levels": 3, "step_ft": 5, "max_slope_per_tile": 1, "cliff_edges": true, "high_ground_bias": 0.20, "high_ground_terrain": ["scree", "willow_scrub"], "low_ground_terrain": ["shallow_water", "deep_water", "mud_bank"]},
+  "water_rules": {"shallow_is_difficult_terrain": true, "deep_requires_swim": true, "current_direction": "east", "current_push_ft": 5, "flood_capable": true, "flood_fills_terrain": ["mud_bank", "gravel"]},
+  "road_rules": {"enabled": true, "width_tiles": 2, "terrain": "gravel", "connects_spawn_points": true, "curviness": 0.30, "avoid_terrain": ["deep_water"]},
+  "seed": {"default": 41067, "hash": "fnv1a32", "rng": "pcg32", "chunk_size_tiles": 16, "derivation": "fnv1a32(biome_id + ':' + zone_id + ':' + str(seed) + ':' + str(chunk_x) + ':' + str(chunk_y))"}
+}

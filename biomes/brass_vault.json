@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "file_type": "biome",
+  "id": "brass_vault",
+  "name": "Brass Vault",
+  "themes": ["mind_demon"],
+  "description": "Subterranean sluice chambers of riveted brass and dark stone. Counterweight chains hang in rows. Bronze pipes run along every wall and hum. Water stands in the low places and rises when the chains turn.",
+  "palette": {"primary": "#8a6a2e", "secondary": "#4a4038", "accent": "#e0c27a", "water": "#1f3a44", "shadow": "#120f0c", "highlight": "#f2e3b8"},
+  "terrain": {
+    "tiles": {
+      "brass_grate": "core.tiles.brass_grate",
+      "vault_stone": "core.tiles.dark_stone",
+      "standing_water": "core.tiles.shallow_water",
+      "deep_sump": "core.tiles.deep_water",
+      "brass_platform": "core.tiles.timber_plank"
+    },
+    "weights": {"brass_grate": 0.30, "vault_stone": 0.30, "standing_water": 0.18, "deep_sump": 0.07, "brass_platform": 0.15},
+    "difficult_terrain": ["standing_water"],
+    "impassable": ["deep_sump"]
+  },
+  "props": {
+    "density_per_100_tiles": 10,
+    "min_spacing_tiles": 2,
+    "set": [
+      {"asset_id": "core.props.counterweight_chain", "weight": 0.30, "cover": "half", "on_terrain": ["brass_grate", "vault_stone"]},
+      {"asset_id": "core.props.brass_pipe", "weight": 0.30, "cover": "full", "on_terrain": ["vault_stone"]},
+      {"asset_id": "core.props.brass_pillar", "weight": 0.25, "cover": "three_quarters", "on_terrain": ["brass_grate", "brass_platform"]},
+      {"asset_id": "core.props.bell_frame", "weight": 0.15, "cover": "half", "on_terrain": ["brass_platform"]}
+    ]
+  },
+  "cover_rules": {"half": ["core.props.counterweight_chain", "core.props.bell_frame", "brass_platform_lip"], "three_quarters": ["core.props.brass_pillar", "core.props.sluice_wheel"], "full": ["core.props.brass_pipe", "dais_pillar"]},
+  "elevation_rules": {"levels": 4, "step_ft": 5, "max_slope_per_tile": 1, "cliff_edges": true, "high_ground_bias": 0.30, "high_ground_terrain": ["brass_platform"], "low_ground_terrain": ["standing_water", "deep_sump", "brass_grate"]},
+  "water_rules": {"shallow_is_difficult_terrain": true, "deep_requires_swim": true, "current_direction": "none", "current_push_ft": 0, "flood_capable": true, "flood_fills_terrain": ["brass_grate", "vault_stone"], "rising_water_levels": 4},
+  "road_rules": {"enabled": false, "width_tiles": 0, "terrain": "brass_grate", "connects_spawn_points": false, "curviness": 0.0, "avoid_terrain": []},
+  "seed": {"default": 85451, "hash": "fnv1a32", "rng": "pcg32", "chunk_size_tiles": 16, "derivation": "fnv1a32(biome_id + ':' + zone_id + ':' + str(seed) + ':' + str(chunk_x) + ':' + str(chunk_y))"}
+}
