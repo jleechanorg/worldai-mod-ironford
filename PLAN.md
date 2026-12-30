@@ -13,9 +13,9 @@ During the spring thaw, a river ferry wrecks below the cliffside mill town of **
 3. **The Moss Hollow (Levels 2–3):** A threatened riverside druid grove whose ancient root-system braces the upper weir. The Brass Guild wants to cut and bore straight through the hollow; druids fight to keep the dam alive while goblin scouts probe the banks.
 4. **The Quarry Stockade (Levels 3–4):** Limestone pit and timber palisade held by the Red Oar Crew and allied **goblin war-bands** (SRD 5.2.1). Supports **three distinct approaches**: negotiate a truce/trade, sneak through the drainage culvert, or assault the terrace wall.
 5. **The Flood-Gate Vault (Levels 4–5):** Subterranean brass sluice chambers, counterweight shafts, and rising-water arenas housing **mind demons** led by **The Hollow Cantor**.
-   - **Original Look:** tall, angular fiends wearing cracked porcelain-and-brass masks, hollow tuning-fork crowns, and ringing bronze ribcages (no tentacle faces, no organic slime, no ships).
-   - **Original Lore:** entities sealed beneath the old weir that feed on echoed memories and broken oaths drifting downriver, whispering through bronze pipes to lure sleepers to open the sluice.
-   - **SRD 5.2.1 Abilities:** *Resonant Whisper* (psychic save / lure), *Bell-Crack Pulse* (AoE thunder-psychic wave), *Oath-Echo* (imposes disadvantage on a foe repeating its last target).
+   - **Original Look:** tall, angular fiends wearing cracked porcelain-and-brass masks, hollow tuning-fork crowns, and ringing bronze ribcages (smooth rigid plates, zero organic appendages, zero ships).
+   - **Original Lore:** entities sealed beneath the old weir that feed on remembered voices and broken oaths drifting downriver, whispering through bronze pipes to lure sleepers to open the sluice.
+   - **SRD 5.2.1 Abilities:** *Resonant Whisper* (psychic save / lure), *Bell-Crack Pulse* (AoE thunder-psychic wave), *Oath-Toll* (imposes disadvantage on a foe repeating its last target).
 
 ## Factions (3-Way Conflict)
 
