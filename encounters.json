@@ -1,0 +1,849 @@
+{
+  "schema_version": 1,
+  "file_type": "encounters",
+  "design_rules": {
+    "ruleset": "SRD 5.2.1",
+    "party_size": 4,
+    "xp_budget_per_character": {
+      "1": {"low": 50, "moderate": 75, "high": 100},
+      "2": {"low": 100, "moderate": 150, "high": 200},
+      "3": {"low": 150, "moderate": 225, "high": 400},
+      "4": {"low": 250, "moderate": 375, "high": 500},
+      "5": {"low": 500, "moderate": 750, "high": 1100}
+    },
+    "difficulty_rule": "xp_total is the sum of count times XP for every enemy in the core encounter and its core waves. Difficulty is read at party_level.min against the budget for a party of four: below the moderate budget is low, below the high budget is moderate, otherwise high. Conditional waves are excluded from xp_total and listed separately.",
+    "original_stat_block_rule": "A stat block of kind original borrows AC, Hit Points, Speed, saving throw proficiencies, and CR from an SRD 5.2.1 stat block named in srd_chassis. Every action is written in SRD terms: attack roll, saving throw ability and DC, SRD damage types, SRD conditions, SRD recharge notation. No non-SRD mechanic is introduced."
+  },
+  "stat_blocks": {
+    "Bandit": {"kind": "srd", "cr": "1/8", "xp": 25},
+    "Bandit Captain": {"kind": "srd", "cr": "2", "xp": 450},
+    "Thug": {"kind": "srd", "cr": "1/2", "xp": 100},
+    "Tough": {"kind": "srd", "cr": "1/2", "xp": 100},
+    "Pirate": {"kind": "srd", "cr": "1", "xp": 200},
+    "Scout": {"kind": "srd", "cr": "1/2", "xp": 100},
+    "Spy": {"kind": "srd", "cr": "1", "xp": 200},
+    "Veteran": {"kind": "srd", "cr": "3", "xp": 700},
+    "Commoner": {"kind": "srd", "cr": "0", "xp": 10},
+    "Mage Apprentice": {"kind": "srd", "cr": "2", "xp": 450},
+    "Druid": {"kind": "srd", "cr": "2", "xp": 450},
+    "Priest": {"kind": "srd", "cr": "2", "xp": 450},
+    "Noble": {"kind": "srd", "cr": "1/8", "xp": 25},
+    "Goblin Minion": {"kind": "srd", "cr": "1/8", "xp": 25},
+    "Goblin Warrior": {"kind": "srd", "cr": "1/4", "xp": 50},
+    "Goblin Boss": {"kind": "srd", "cr": "1", "xp": 200},
+    "Hobgoblin Warrior": {"kind": "srd", "cr": "1/2", "xp": 100},
+    "Hobgoblin Captain": {"kind": "srd", "cr": "3", "xp": 700},
+    "Worg": {"kind": "srd", "cr": "1/2", "xp": 100},
+    "Wolf": {"kind": "srd", "cr": "1/4", "xp": 50},
+    "Dire Wolf": {"kind": "srd", "cr": "1", "xp": 200},
+    "Giant Rat": {"kind": "srd", "cr": "1/8", "xp": 25},
+    "Swarm of Rats": {"kind": "srd", "cr": "1/4", "xp": 50},
+    "Stirge": {"kind": "srd", "cr": "1/8", "xp": 25},
+    "Skeleton": {"kind": "srd", "cr": "1/4", "xp": 50},
+    "Zombie": {"kind": "srd", "cr": "1/4", "xp": 50},
+    "Specter": {"kind": "srd", "cr": "1", "xp": 200},
+    "hollow_chorister": {
+      "kind": "original",
+      "name": "Hollow Chorister",
+      "theme": "mind_demon",
+      "srd_chassis": "Animated Armor",
+      "creature_type": "Fiend",
+      "size": "Medium",
+      "cr": "1",
+      "xp": 200,
+      "ability_scores": {"str": 14, "dex": 11, "con": 13, "int": 12, "wis": 14, "cha": 15},
+      "senses": "Blindsight 30 ft.; Passive Perception 12",
+      "languages": "Understands Common but speaks only in stolen voices",
+      "immunities": {"damage": ["Poison"], "conditions": ["Charmed", "Exhaustion", "Frightened", "Poisoned"]},
+      "resistances": ["Psychic"],
+      "vulnerabilities": ["Thunder"],
+      "visual": {"asset_id": "ironford.art.hollow_chorister_mask", "fallback_asset_id": "core.minis.animated_armor_brass_tint", "note": "Optional art candidate awaiting approval; fallback is a core pack key."},
+      "appearance": "A lesser fiend in the Cantor's image: a small cracked porcelain-and-brass mask with no mouth-slit, a short hollow tuning-fork crown, and a bronze ribcage of smooth rigid plates that rings one note when it moves.",
+      "traits": [
+        {"name": "Rigid Plates", "text": "The chorister's bronze body is entirely smooth rigid plate. It has no soft anatomy, does not eat, and does not sleep."},
+        {"name": "One Stolen Voice", "text": "The chorister can repeat any sentence it has heard in the last hour, in the speaker's voice."}
+      ],
+      "actions": [
+        {"name": "Chime Strike", "kind": "attack", "attack_bonus": 4, "reach_ft": 5, "damage": [{"dice": "1d8+2", "type": "Bludgeoning"}, {"dice": "1d4", "type": "Thunder"}], "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Bludgeoning damage plus 2 (1d4) Thunder damage."},
+        {"name": "Resonant Whisper", "kind": "save", "recharge": "5-6", "range_ft": 30, "save": {"ability": "Wisdom", "dc": 12}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "One creature within 30 feet that can hear the chorister makes a DC 12 Wisdom saving throw. Failure: 7 (2d6) Psychic damage, and the target has the Charmed condition until the end of the chorister's next turn. While Charmed this way, the target uses its movement on its turn to move toward the nearest sluice wheel, counterweight chain, or bronze pipe. Success: half damage only."}
+      ]
+    },
+    "brass_tollkeeper": {
+      "kind": "original",
+      "name": "Brass Tollkeeper",
+      "theme": "mind_demon",
+      "srd_chassis": "Gargoyle",
+      "creature_type": "Fiend",
+      "size": "Medium",
+      "cr": "2",
+      "xp": 450,
+      "ability_scores": {"str": 16, "dex": 10, "con": 16, "int": 10, "wis": 12, "cha": 12},
+      "senses": "Blindsight 30 ft.; Passive Perception 11",
+      "languages": "None",
+      "immunities": {"damage": ["Poison"], "conditions": ["Charmed", "Exhaustion", "Frightened", "Poisoned"]},
+      "resistances": ["Psychic"],
+      "vulnerabilities": ["Thunder"],
+      "visual": {"asset_id": "ironford.art.brass_tollkeeper_bell_shoulders", "fallback_asset_id": "core.minis.gargoyle_brass_tint", "note": "Optional art candidate awaiting approval; fallback is a core pack key."},
+      "appearance": "A broad, squat fiend plated in dull brass with bell-shaped shoulders and a mask with no features at all. Its ribcage is heavier and lower in pitch than the choir's. Smooth rigid plates only.",
+      "traits": [
+        {"name": "Rigid Plates", "text": "The Tollkeeper's body is entirely smooth rigid plate with no soft anatomy."},
+        {"name": "Counterweight Grip", "text": "In an encounter with a rising_water hazard, the Tollkeeper can take the Utilize action to turn a counterweight chain it is adjacent to, raising the water level by one step."}
+      ],
+      "actions": [
+        {"name": "Multiattack", "kind": "utility", "text": "The Tollkeeper makes two Bell-Fist attacks."},
+        {"name": "Bell-Fist", "kind": "attack", "attack_bonus": 5, "reach_ft": 5, "damage": [{"dice": "1d10+3", "type": "Bludgeoning"}], "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Bludgeoning damage."},
+        {"name": "Bell-Crack Pulse", "kind": "save", "recharge": "5-6", "emanation_ft": 15, "save": {"ability": "Constitution", "dc": 13}, "damage": [{"dice": "3d6", "type": "Thunder"}, {"dice": "1d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Tollkeeper strikes its own ribcage. Each creature in a 15-foot Emanation originating from the Tollkeeper, other than a mind demon, makes a DC 13 Constitution saving throw. Failure: 10 (3d6) Thunder damage plus 3 (1d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only. Unattended iron and brass objects in the area ring audibly."}
+      ]
+    },
+    "the_hollow_cantor": {
+      "kind": "original",
+      "name": "The Hollow Cantor",
+      "theme": "mind_demon",
+      "srd_chassis": "Helmed Horror",
+      "creature_type": "Fiend",
+      "size": "Large",
+      "cr": "4",
+      "xp": 1100,
+      "ability_scores": {"str": 18, "dex": 13, "con": 16, "int": 16, "wis": 16, "cha": 18},
+      "senses": "Blindsight 60 ft.; Passive Perception 13",
+      "languages": "Common, plus any language it has heard spoken in the vault",
+      "immunities": {"damage": ["Poison"], "conditions": ["Charmed", "Exhaustion", "Frightened", "Poisoned"]},
+      "resistances": ["Psychic"],
+      "vulnerabilities": [],
+      "speed_note": "Speed 30 ft. The Cantor does not fly; the chassis fly speed is not used.",
+      "appearance": "A tall, angular fiend. Its face is a cracked porcelain mask set in a brass frame, with no mouth-slit and two dark eye-holes. Above the mask rises a hollow tuning-fork crown of brass. Its chest is a ringing bronze ribcage of smooth rigid plates. Its hands are plated and jointed like gauntlets. Nothing on it is soft.",
+      "visual": {"asset_id": "ironford.art.hollow_cantor_mask_crown", "fallback_asset_id": "core.vfx.brass_resonance", "note": "The named art candidate is optional and awaiting approval; the fallback is a core pack key."},
+      "traits": [
+        {"name": "Rigid Plates", "text": "The Cantor's body is entirely smooth rigid plate with no soft anatomy."},
+        {"name": "Cracked Mask", "text": "If the Cantor takes 15 or more Thunder damage in a single turn, Resonant Whisper is spent and cannot recharge until the end of the Cantor's next turn."},
+        {"name": "Toll of the Deep", "text": "In an encounter with a rising_water hazard that has not been stopped, the water level rises by one step at the start of each of the Cantor's turns instead of on the hazard's own schedule."}
+      ],
+      "actions": [
+        {"name": "Multiattack", "kind": "utility", "text": "The Cantor makes two Crown-Tine attacks, or one Crown-Tine attack and uses Oath-Toll."},
+        {"name": "Crown-Tine", "kind": "attack", "attack_bonus": 6, "reach_ft": 10, "damage": [{"dice": "2d8+4", "type": "Slashing"}, {"dice": "1d6", "type": "Psychic"}], "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 13 (2d8 + 4) Slashing damage plus 3 (1d6) Psychic damage."},
+        {"name": "Resonant Whisper", "kind": "save", "recharge": "4-6", "range_ft": 60, "targets": 3, "save": {"ability": "Wisdom", "dc": 14}, "damage": [{"dice": "3d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "Up to three creatures within 60 feet that can hear the Cantor each make a DC 14 Wisdom saving throw. Failure: 10 (3d6) Psychic damage, and the target has the Charmed condition until the end of the Cantor's next turn. While Charmed this way, the target uses its movement on its turn to move toward the brass gate wheel. Success: half damage only."},
+        {"name": "Bell-Crack Pulse", "kind": "save", "recharge": "5-6", "emanation_ft": 20, "save": {"ability": "Constitution", "dc": 14}, "damage": [{"dice": "4d6", "type": "Thunder"}, {"dice": "2d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Cantor strikes its ribcage with both hands. Each creature in a 20-foot Emanation originating from the Cantor, other than a mind demon, makes a DC 14 Constitution saving throw. Failure: 14 (4d6) Thunder damage plus 7 (2d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only."},
+        {"name": "Oath-Toll", "kind": "save", "range_ft": 60, "save": {"ability": "Charisma", "dc": 14}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": [], "text": "The Cantor chooses one creature within 60 feet that attacked, cast a spell at, or otherwise targeted the same creature on each of its last two turns. The target makes a DC 14 Charisma saving throw. Failure: 7 (2d6) Psychic damage, and the target has Disadvantage on attack rolls and ability checks against the creature it targeted on its last turn until the end of the Cantor's next turn. Success: no effect."}
+      ],
+      "bonus_actions": [
+        {"name": "Toll the Choir", "kind": "utility", "text": "One Hollow Chorister within 30 feet of the Cantor regains its use of Resonant Whisper."}
+      ]
+    }
+  },
+  "loot_tables": [
+    {"id": "loot_wreck_salvage", "name": "Wreck Salvage", "gold": {"dice": "3d6"}, "entries": [
+      {"srd_item": "Shortsword", "qty": 1, "chance": 1.0},
+      {"srd_item": "Light Crossbow", "qty": 1, "chance": 1.0},
+      {"srd_item": "Bolts", "qty": 20, "chance": 1.0},
+      {"srd_item": "Leather Armor", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 0.5},
+      {"srd_item": "Rope, Hempen (50 feet)", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_goblin_scouts", "name": "Goblin Scout Packs", "gold": {"dice": "2d6"}, "entries": [
+      {"srd_item": "Shortbow", "qty": 1, "chance": 1.0},
+      {"srd_item": "Arrows", "qty": 20, "chance": 1.0},
+      {"srd_item": "Scimitar", "qty": 1, "chance": 0.5},
+      {"srd_item": "Rations", "qty": 4, "chance": 1.0}
+    ]},
+    {"id": "loot_drain_cave", "name": "Drain Cave Washings", "gold": {"dice": "4d6"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Lantern, Hooded", "qty": 1, "chance": 1.0},
+      {"srd_item": "Oil", "qty": 3, "chance": 1.0},
+      {"srd_item": "Ring of Swimming", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_toll_chest", "name": "Mill Bridge Toll Chest", "gold": {"dice": "8d6"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 2, "chance": 1.0},
+      {"srd_item": "Scale Mail", "qty": 1, "chance": 1.0},
+      {"srd_item": "Spear", "qty": 2, "chance": 1.0}
+    ]},
+    {"id": "loot_wolf_pelts", "name": "Wolf Pelts", "gold": {"dice": "0"}, "entries": [
+      {"srd_item": "Wolf Pelt (trade good)", "qty": 6, "chance": 1.0}
+    ]},
+    {"id": "loot_saboteur_cache", "name": "Saboteur Cache", "gold": {"dice": "6d6"}, "entries": [
+      {"srd_item": "Thieves' Tools", "qty": 1, "chance": 1.0},
+      {"srd_item": "Crowbar", "qty": 2, "chance": 1.0},
+      {"srd_item": "Spell Scroll", "variant": "Shatter (level 2)", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_timber_camp", "name": "Guild Timber Camp", "gold": {"dice": "5d6"}, "entries": [
+      {"srd_item": "Chain Shirt", "qty": 1, "chance": 1.0},
+      {"srd_item": "Longsword", "qty": 1, "chance": 1.0},
+      {"srd_item": "Healer's Kit", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_root_bank", "name": "War-Band Spoils", "gold": {"dice": "4d6"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Shield", "qty": 1, "chance": 1.0},
+      {"srd_item": "Javelin", "qty": 4, "chance": 1.0}
+    ]},
+    {"id": "loot_crypt", "name": "Weir-Warden Crypt", "gold": {"dice": "6d6"}, "entries": [
+      {"srd_item": "Cloak of Protection", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Greater Healing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Mace", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_gate_patrol", "name": "Gate Patrol Kit", "gold": {"dice": "3d6"}, "entries": [
+      {"srd_item": "Shortbow", "qty": 2, "chance": 1.0},
+      {"srd_item": "Arrows", "qty": 40, "chance": 1.0},
+      {"srd_item": "Rations", "qty": 6, "chance": 1.0}
+    ]},
+    {"id": "loot_culvert", "name": "Culvert Guard Post", "gold": {"dice": "5d6"}, "entries": [
+      {"srd_item": "Potion of Water Breathing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Grappling Hook", "qty": 1, "chance": 1.0},
+      {"srd_item": "Rope, Hempen (50 feet)", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_terrace", "name": "Terrace Armory", "gold": {"dice": "8d6"}, "entries": [
+      {"srd_item": "Light Crossbow", "qty": 2, "chance": 1.0},
+      {"srd_item": "Bolts", "qty": 40, "chance": 1.0},
+      {"srd_item": "Breastplate", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 2, "chance": 1.0}
+    ]},
+    {"id": "loot_captains_gallery", "name": "Captain's Gallery", "gold": {"dice": "12d6"}, "entries": [
+      {"srd_item": "Weapon, +1", "variant": "Greataxe", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Greater Healing", "qty": 2, "chance": 1.0},
+      {"srd_item": "Boots of Elvenkind", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_counterweight_hall", "name": "Counterweight Hall", "gold": {"dice": "10d6"}, "entries": [
+      {"srd_item": "Wand of Magic Missiles", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Greater Healing", "qty": 2, "chance": 1.0}
+    ]},
+    {"id": "loot_sluice_arena", "name": "Sluice Arena Drift", "gold": {"dice": "10d6"}, "entries": [
+      {"srd_item": "Potion of Water Breathing", "qty": 2, "chance": 1.0},
+      {"srd_item": "Armor, +1", "variant": "Chain Mail", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_cantor_dais", "name": "The Cantor's Dais", "gold": {"dice": "20d6"}, "entries": [
+      {"srd_item": "Bag of Holding", "qty": 1, "chance": 1.0},
+      {"srd_item": "Weapon, +1", "variant": "Longsword", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Greater Healing", "qty": 3, "chance": 1.0}
+    ]},
+    {"id": "loot_purser_strongbox", "name": "Purser's Strongbox", "gold": {"dice": "6d6"}, "entries": [
+      {"srd_item": "Dagger", "qty": 1, "chance": 1.0},
+      {"srd_item": "Ink", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_camp_cache", "name": "Driftwood Camp Cache", "gold": {"dice": "1d6"}, "entries": [
+      {"srd_item": "Rations", "qty": 6, "chance": 1.0},
+      {"srd_item": "Torch", "qty": 5, "chance": 1.0},
+      {"srd_item": "Healer's Kit", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_kettle_cellar", "name": "Copper Kettle Cellar", "gold": {"dice": "2d6"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Antitoxin", "qty": 2, "chance": 1.0}
+    ]},
+    {"id": "loot_guild_strongroom", "name": "Guild Strongroom", "gold": {"dice": "15d6"}, "entries": [
+      {"srd_item": "Spell Scroll", "variant": "Misty Step (level 2)", "qty": 1, "chance": 1.0},
+      {"srd_item": "Potion of Greater Healing", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_shrine_offerings", "name": "Low-Water Shrine Offerings", "gold": {"dice": "2d6"}, "entries": [
+      {"srd_item": "Holy Water (flask)", "qty": 2, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_warden_cache", "name": "Warden Cache", "gold": {"dice": "0"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 2, "chance": 1.0},
+      {"srd_item": "Spell Scroll", "variant": "Lesser Restoration (level 2)", "qty": 1, "chance": 1.0},
+      {"srd_item": "Herbalism Kit", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_cistern_drift", "name": "Cistern Drift", "gold": {"dice": "4d6"}, "entries": [
+      {"srd_item": "Potion of Water Breathing", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_quartermaster_store", "name": "Quartermaster's Store", "gold": {"dice": "8d6"}, "entries": [
+      {"srd_item": "Rations", "qty": 10, "chance": 1.0},
+      {"srd_item": "Potion of Healing", "qty": 2, "chance": 1.0},
+      {"srd_item": "Crowbar", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_pen_lockbox", "name": "Prisoner Pen Lockbox", "gold": {"dice": "3d6"}, "entries": [
+      {"srd_item": "Longsword", "qty": 1, "chance": 1.0},
+      {"srd_item": "Chain Shirt", "qty": 1, "chance": 1.0},
+      {"srd_item": "Shield", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_dry_gallery_cache", "name": "Dry Gallery Cache", "gold": {"dice": "6d6"}, "entries": [
+      {"srd_item": "Potion of Greater Healing", "qty": 1, "chance": 1.0},
+      {"srd_item": "Spell Scroll", "variant": "Shatter (level 2)", "qty": 1, "chance": 1.0}
+    ]},
+    {"id": "loot_pipe_bank_drift", "name": "Pipe Bank Drift", "gold": {"dice": "8d6"}, "entries": [
+      {"srd_item": "Potion of Healing", "qty": 2, "chance": 1.0}
+    ]}
+  ],
+  "encounters": [
+    {
+      "id": "enc_gb_ferry_wreck_scavengers",
+      "name": "Ferry Wreck Scavengers",
+      "module_id": "mod_gravel_bend",
+      "zone_id": "zone_gravel_bend",
+      "spawn_point": "sp_wreck_forecastle",
+      "party_level": {"min": 1, "max": 1},
+      "flags": {"negotiable": true, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["gravel_bar", "shallow_water", "wreck_timbers", "willow_scrub"],
+      "cover": ["half:driftwood_pile", "half:willow_scrub", "three_quarters:rowboat_wreck"],
+      "elevation": ["low:gravel_bar", "mid:wreck_forecastle"],
+      "map": {"width": 24, "height": 20, "biome_id": "river_gorge", "seed_offset": 101},
+      "setup": "Rook Adley's scavengers are stripping the Willow Hen while survivors are still coughing. Bramwell is holding the forecastle stair alone with a broken spear. Tamsin is hiding in the capsized purser's cabin with the ledger.",
+      "enemies": [
+        {"stat_block": "Bandit", "count": 4, "role": "scavenger", "placement": "wreck_timbers"},
+        {"stat_block": "Thug", "count": 1, "role": "leader", "placement": "wreck_forecastle", "npc_id": "npc_rook_adley"}
+      ],
+      "allies": [{"companion_id": "comp_bramwell", "placement": "wreck_forecastle", "joins_if": null}],
+      "waves": [],
+      "hazards": [{"type": "unstable_deck", "text": "The forecastle planks are rotten. A creature that ends its turn on a marked tile makes a DC 10 Dexterity saving throw or falls 10 feet to the gravel, taking 1d6 Bludgeoning damage and landing Prone."}],
+      "negotiation": {
+        "npc_id": "npc_rook_adley",
+        "opening": "Adley lowers his cudgel an inch. 'Nobody here wanted a fight. We want the cargo. You want your people. Those don't have to be the same thing.'",
+        "checks": [
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 12, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Tamsin knows what the cargo is worth and what it is not."}]},
+          {"skill": "Intimidation", "ability": "Charisma", "dc": 13, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_bramwell"}, "dc_delta": -2, "note": "Bramwell is bleeding and not leaving."}]}
+        ],
+        "success": {"text": "Adley takes the sodden cargo and leaves the survivors and the forecastle. He mentions, by way of goodbye, that the Red Oar Crew has been paying for news of the ferry.", "flags_set": ["scavengers_dealt_with"], "standing": [], "xp_awarded": true},
+        "failure": {"text": "'Then we do it the slow way.' Adley raises the cudgel.", "starts_combat": true}
+      },
+      "stealth": null,
+      "xp_total": 200,
+      "difficulty": "low",
+      "rewards": {"gold": 0, "loot_table_id": "loot_wreck_salvage", "items": ["item_escort_signet"], "flags_set": ["scavengers_dealt_with", "escort_signet_found"], "standing": [{"faction_id": "millers_watch", "delta": 0}]},
+      "notes": "Tutorial fight. The four bandits should be split two and two so the party learns cover and flanking on the gravel. Adley fights until two bandits drop, then offers to talk again if the party has not refused once already."
+    },
+    {
+      "id": "enc_gb_flooded_ford_goblin_scouts",
+      "name": "Flooded Ford Goblin Scouts",
+      "module_id": "mod_gravel_bend",
+      "zone_id": "zone_gravel_bend",
+      "spawn_point": "sp_flooded_ford_west",
+      "party_level": {"min": 1, "max": 2},
+      "flags": {"negotiable": true, "stealth": true, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["flooded_ford", "shallow_water", "deep_channel", "willow_scrub", "current"],
+      "cover": ["half:willow_scrub", "half:boulder"],
+      "elevation": ["low:ford", "mid:east_bank", "high:willow_bank"],
+      "map": {"width": 28, "height": 20, "biome_id": "river_gorge", "seed_offset": 102},
+      "setup": "A goblin scouting party from the quarry war-bands watches the ford from the east bank. Their runner, Nib, is the only one who has eaten today and the only one who wants to talk.",
+      "enemies": [
+        {"stat_block": "Goblin Warrior", "count": 5, "role": "scout", "placement": "east_bank"},
+        {"stat_block": "Goblin Minion", "count": 2, "role": "runner", "placement": "willow_bank", "npc_id": "npc_goblin_scout_nib"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{"type": "current", "text": "The ford's central channel is shallow water and difficult terrain. A creature that starts its turn in the deep channel is pushed 5 feet downstream unless it succeeds on a DC 10 Strength (Athletics) check."}],
+      "negotiation": {
+        "npc_id": "npc_goblin_scout_nib",
+        "opening": "Nib shouts across the water in cracked Common: 'You got grain? Crew says watch the river for grain. Crew don't say fight for it.'",
+        "checks": [
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 11, "modifiers": [{"condition": {"type": "item_held", "item_id": "item_escort_signet"}, "dc_delta": 2, "note": "Scouts recognise the river-guard mill-wheel and go quiet."}]},
+          {"skill": "Deception", "ability": "Charisma", "dc": 13, "modifiers": []}
+        ],
+        "success": {"text": "The scouts take two days of rations and a handful of coin and let the party cross. Nib says the escort from the ferry was marched up the quarry road alive.", "flags_set": ["ford_scouts_bribed", "escort_location_known"], "standing": [{"faction_id": "red_oar_crew", "delta": 0}], "xp_awarded": true},
+        "failure": {"text": "A shortbow creaks on the bank.", "starts_combat": true}
+      },
+      "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 11}, "route": "the willow bank upstream of the ford", "success": {"text": "The party crosses upstream unseen and keeps the scouts between itself and the quarry.", "flags_set": [], "xp_awarded": true}, "failure": {"text": "A minion on the willow bank sees movement and shrieks.", "starts_combat": true}},
+      "xp_total": 300,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_goblin_scouts", "items": [], "flags_set": ["escort_location_known"], "standing": [{"faction_id": "red_oar_crew", "delta": -5}]},
+      "notes": "Introduces elevation. The east bank gives the goblins high ground and the party has to cross difficult terrain to reach it, or go around through the willows."
+    },
+    {
+      "id": "enc_gb_sluice_drain_cave_ambush",
+      "name": "Sluice-Drain Cave Ambush",
+      "module_id": "mod_gravel_bend",
+      "zone_id": "zone_gravel_bend",
+      "spawn_point": "sp_drain_cave_mouth",
+      "party_level": {"min": 2, "max": 2},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": true, "boss": false},
+      "terrain_tags": ["cave", "wet_stone", "shallow_water", "darkness", "brass_drain_grate"],
+      "cover": ["half:stalagmite", "three_quarters:fallen_slab"],
+      "elevation": ["low:drain_pool", "mid:cave_floor", "high:ledge"],
+      "map": {"width": 22, "height": 22, "biome_id": "river_gorge", "seed_offset": 103},
+      "setup": "A drain cave at the foot of the gorge, where a brass grate the size of a door breathes warm air that hums. The things that nest in the warmth are hungry and the hum has made them bold.",
+      "enemies": [
+        {"stat_block": "Swarm of Rats", "count": 4, "role": "swarm", "placement": "drain_pool"},
+        {"stat_block": "Stirge", "count": 6, "role": "flier", "placement": "ledge"},
+        {"stat_block": "Giant Rat", "count": 4, "role": "skirmisher", "placement": "cave_floor"}
+      ],
+      "allies": [],
+      "waves": [{"wave": 2, "trigger": {"type": "round", "round": 3}, "enemies": [], "text": "The hum spikes. Every creature in the cave that can hear makes a DC 10 Wisdom saving throw or takes 1d4 Psychic damage. Iron objects slide one tile toward the grate. No additional enemies arrive; this wave is the first touch of the Hollow Choir."}],
+      "hazards": [{"type": "darkness", "text": "The cave is Dim Light within 20 feet of the mouth and Darkness beyond. The brass grate glows faintly and is Dim Light within 10 feet."}, {"type": "iron_pull", "text": "At the start of each round, loose iron objects slide 5 feet toward the grate. A creature holding a metal weapon that ends its turn adjacent to the grate makes a DC 10 Strength saving throw or drops the weapon."}],
+      "negotiation": null,
+      "stealth": null,
+      "ambush": {"perception_dc": 13, "surprised_text": "The stirges drop from the ledge before anyone has a light up."},
+      "xp_total": 450,
+      "difficulty": "low",
+      "rewards": {"gold": 0, "loot_table_id": "loot_drain_cave", "items": [], "flags_set": ["brass_hum_heard"], "standing": []},
+      "notes": "Ambush modifier makes the low budget bite. Ends Act 1. The grate cannot be opened from this side; the zone's weir and vault connect through the quarry."
+    },
+    {
+      "id": "enc_if_mill_bridge_extortion",
+      "name": "Mill-Bridge Extortion",
+      "module_id": "mod_ironford_market_mill",
+      "zone_id": "zone_ironford_market_mill",
+      "spawn_point": "sp_mill_bridge_west",
+      "party_level": {"min": 2, "max": 2},
+      "flags": {"negotiable": true, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["timber_bridge", "mill_race", "deep_water", "narrow"],
+      "cover": ["half:bridge_rail", "half:toll_cart", "three_quarters:mill_wheel_housing"],
+      "elevation": ["high:bridge_deck", "low:mill_race"],
+      "map": {"width": 30, "height": 14, "biome_id": "cliff_town", "seed_offset": 201},
+      "setup": "Bryce Holm's toll crew has chained the mill bridge and is charging a silver a head and a tenth of all goods. The mill wheel turns under the bridge and anyone who goes over the rail goes into it.",
+      "enemies": [
+        {"stat_block": "Bandit Captain", "count": 1, "role": "leader", "placement": "bridge_center", "npc_id": "npc_toll_taker_bryce_holm"},
+        {"stat_block": "Bandit", "count": 3, "role": "toll_taker", "placement": "bridge_deck"},
+        {"stat_block": "Thug", "count": 1, "role": "chain_man", "placement": "toll_cart"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{"type": "mill_race", "text": "A creature that falls from the bridge lands in the mill race, takes 2d6 Bludgeoning damage from the wheel, and is carried 15 feet downstream each round until it succeeds on a DC 12 Strength (Athletics) check."}],
+      "negotiation": {
+        "npc_id": "npc_toll_taker_bryce_holm",
+        "opening": "Holm does not get up from his cask. 'Toll's a silver. Or you tell me something I can sell to Vosk, and you walk.'",
+        "checks": [
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "dc_delta": -3, "note": "Holm has heard the scouts talk about strangers who paid fair."}]},
+          {"skill": "Intimidation", "ability": "Charisma", "dc": 15, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_bramwell"}, "dc_delta": -2, "note": "Holm knows the river-guard sergeant by sight."}]}
+        ],
+        "success": {"text": "Holm unchains the bridge for the party and, for a few coins more, confirms the ferry escort is penned at the quarry. He does not leave the bridge.", "flags_set": ["escort_location_known"], "standing": [{"faction_id": "red_oar_crew", "delta": 5}], "xp_awarded": true},
+        "failure": {"text": "'Slow way, then.' The chain-man drops the chain.", "starts_combat": true}
+      },
+      "stealth": null,
+      "xp_total": 625,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_toll_chest", "items": [], "flags_set": ["mill_bridge_open", "escort_location_known"], "standing": [{"faction_id": "millers_watch", "delta": 5}]},
+      "notes": "Narrow map. The bridge is three tiles wide. Shoving is the dominant tactic on both sides; the mill race is the lesson."
+    },
+    {
+      "id": "enc_if_timber_road_wolves",
+      "name": "Timber-Road Wolves",
+      "module_id": "mod_ironford_market_mill",
+      "zone_id": "zone_ironford_market_mill",
+      "spawn_point": "sp_timber_road_bend",
+      "party_level": {"min": 2, "max": 3},
+      "flags": {"negotiable": false, "stealth": true, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["forest_road", "timber_stacks", "steep_bank", "snowmelt_mud"],
+      "cover": ["half:timber_stack", "half:cart", "three_quarters:boulder"],
+      "elevation": ["low:road", "mid:bank", "high:ridge"],
+      "map": {"width": 30, "height": 20, "biome_id": "cliff_town", "seed_offset": 202},
+      "setup": "The thaw has pushed a pack down from the ridge. They have taken two mules and learned that the timber road means food. The dire wolves hunt from the high bank and the pack drives from below.",
+      "enemies": [
+        {"stat_block": "Wolf", "count": 6, "role": "pack", "placement": "road"},
+        {"stat_block": "Dire Wolf", "count": 2, "role": "hunter", "placement": "ridge"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{"type": "mud", "text": "Snowmelt mud along the road edge is difficult terrain. Wolves ignore it."}],
+      "negotiation": null,
+      "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 13}, "route": "the upper timber track along the ridge", "success": {"text": "The party reaches the smithy's timber stacks without drawing the pack and can take them from the high ground on its own terms.", "flags_set": [], "xp_awarded": false}, "failure": {"text": "A dire wolf on the ridge lifts its head.", "starts_combat": true}},
+      "xp_total": 700,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_wolf_pelts", "items": [], "flags_set": [], "standing": [{"faction_id": "millers_watch", "delta": 5}]},
+      "notes": "Pure combat with a stealth setup. Pack Tactics punishes isolated characters; the timber stacks are the answer."
+    },
+    {
+      "id": "enc_if_shoring_yard_saboteurs",
+      "name": "Shoring-Yard Saboteurs",
+      "module_id": "mod_ironford_market_mill",
+      "zone_id": "zone_ironford_market_mill",
+      "spawn_point": "sp_shoring_yard",
+      "party_level": {"min": 3, "max": 3},
+      "flags": {"negotiable": true, "stealth": true, "combat": true, "ambush": true, "boss": false},
+      "terrain_tags": ["timber_yard", "stacked_braces", "night", "lantern_light", "cliff_edge"],
+      "cover": ["half:brace_stack", "three_quarters:saw_pit", "full:yard_shed"],
+      "elevation": ["mid:yard", "high:brace_stack_top", "low:saw_pit"],
+      "map": {"width": 26, "height": 26, "biome_id": "cliff_town", "seed_offset": 203},
+      "setup": "Brass Guild agents come for the dam-keeper's shoring braces at the dark of the night. The spy Ninian Holloway directs from the shed; the apprentice engineer carries the tools; the toughs carry crowbars.",
+      "enemies": [
+        {"stat_block": "Spy", "count": 1, "role": "leader", "placement": "yard_shed", "npc_id": "npc_ninian_holloway"},
+        {"stat_block": "Mage Apprentice", "count": 1, "role": "engineer", "placement": "saw_pit"},
+        {"stat_block": "Tough", "count": 2, "role": "crowbar", "placement": "brace_stack"},
+        {"stat_block": "Thug", "count": 2, "role": "crowbar", "placement": "yard"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{"type": "darkness", "text": "The yard is Darkness except within 10 feet of a lit lantern. Shuttered lanterns can be opened as a Utilize action."}],
+      "negotiation": {
+        "npc_id": "npc_ninian_holloway",
+        "opening": "Holloway raises both hands when the lantern opens. 'I draw. I do not fight. Factor Crane told me the braces were Guild property. I can see now that he lied to me as well.'",
+        "checks": [
+          {"skill": "Insight", "ability": "Wisdom", "dc": 13, "modifiers": [{"condition": {"type": "flag_set", "flag": "ledger_decoded"}, "dc_delta": -3, "note": "The ledger names Holloway as the one who paid the ferry's rudder man."}]},
+          {"skill": "Intimidation", "ability": "Charisma", "dc": 14, "modifiers": []}
+        ],
+        "success": {"text": "Holloway orders the crew to drop the crowbars and surrenders to the Watch. Taken alive, the saboteurs are evidence.", "flags_set": ["saboteurs_captured", "shoring_yard_secured"], "standing": [{"faction_id": "brass_guild", "delta": -10}], "xp_awarded": true},
+        "failure": {"text": "The apprentice's hands start to glow.", "starts_combat": true}
+      },
+      "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 13}, "route": "the brace stacks, waiting with shuttered lanterns", "success": {"text": "The party is in position when the saboteurs arrive and acts first.", "flags_set": [], "xp_awarded": false}, "failure": {"text": "A lantern shutter squeaks and the toughs turn.", "starts_combat": true}},
+      "ambush": {"perception_dc": 12, "surprised_text": "The saboteurs have already pulled two braces before the first lantern opens."},
+      "weir_protection": {"structure_id": "struct_if_shoring_braces", "breach_flag": "weir_upper_damaged", "protected_flag": "shoring_yard_secured", "text": "Four brace-stacks are marked. Each has AC 12 and 15 Hit Points. If two are destroyed before the saboteurs are stopped, the shoring fails and weir_upper_damaged is set instead of shoring_yard_secured."},
+      "xp_total": 1050,
+      "difficulty": "moderate",
+      "rewards": {"gold": 50, "loot_table_id": "loot_saboteur_cache", "items": [], "flags_set": ["shoring_yard_secured"], "standing": [{"faction_id": "millers_watch", "delta": 5}, {"faction_id": "brass_guild", "delta": -10}]},
+      "notes": "The first protection objective. Killing everyone is a valid but worse outcome: dead saboteurs cannot testify, and the ledger alone is only half a case."
+    },
+    {
+      "id": "enc_mh_guild_timber_crew_standoff",
+      "name": "Guild Timber-Crew Standoff",
+      "module_id": "mod_moss_hollow",
+      "zone_id": "zone_moss_hollow",
+      "spawn_point": "sp_timber_crew_camp",
+      "party_level": {"min": 3, "max": 3},
+      "flags": {"negotiable": true, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["grove_edge", "felled_timber", "root_mass", "weir_crest", "moss"],
+      "cover": ["half:felled_log", "half:root_arch", "three_quarters:timber_sledge"],
+      "elevation": ["mid:grove_floor", "high:weir_crest", "low:root_hollow"],
+      "map": {"width": 28, "height": 24, "biome_id": "moss_grove", "seed_offset": 301},
+      "setup": "Foreman Jorah Stennet's crew has axes to the first weir root. Elder Rhoswen Alder stands on the root with her staff across it. Nobody has swung yet. The crew are hired labourers, and most of them know what the weir is.",
+      "enemies": [
+        {"stat_block": "Veteran", "count": 1, "role": "foreman", "placement": "root_mass", "npc_id": "npc_foreman_jorah_stennet"},
+        {"stat_block": "Thug", "count": 2, "role": "guild_guard", "placement": "timber_sledge"},
+        {"stat_block": "Tough", "count": 2, "role": "guild_guard", "placement": "grove_floor"},
+        {"stat_block": "Commoner", "count": 3, "role": "labourer", "placement": "felled_timber", "non_combatant": true}
+      ],
+      "allies": [{"npc_id": "npc_elder_rhoswen_alder", "stat_block": "Druid", "placement": "root_mass", "joins_if": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 0}}],
+      "waves": [],
+      "hazards": [],
+      "negotiation": {
+        "npc_id": "npc_foreman_jorah_stennet",
+        "opening": "Stennet does not lower the axe but he does stop. 'I have a charter and a crew that has not been paid since the ferry went down. Give me one of those two things and I walk.'",
+        "checks": [
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "dc_delta": -4, "note": "Stennet learns what his employer did at the shoring yard."}, {"condition": {"type": "companion_in_party", "companion_id": "comp_oswin"}, "dc_delta": -2, "note": "Oswin can show him where the weir would fail."}]},
+          {"skill": "Intimidation", "ability": "Charisma", "dc": 16, "modifiers": [{"condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "dc_delta": -3, "note": "The Wardens step out of the trees."}]}
+        ],
+        "success": {"text": "Stennet pulls his crew back to the town path. The labourers leave their axes. The roots stand.", "flags_set": ["hollow_truce_brokered", "quarry_road_open"], "standing": [{"faction_id": "millers_watch", "delta": 5}, {"faction_id": "brass_guild", "delta": -5}], "xp_awarded": true},
+        "failure": {"text": "Stennet swings. Not at the party. At the root.", "starts_combat": true}
+      },
+      "stealth": null,
+      "weir_protection": {"structure_id": "struct_mh_weir_root", "breach_flag": "hollow_roots_cut", "protected_flag": "hollow_truce_brokered", "text": "The first weir root has AC 14 and 30 Hit Points against Slashing damage only. Stennet attacks it on his turn unless engaged in melee. If it drops to 0, hollow_roots_cut and weir_upper_damaged are set."},
+      "xp_total": 1100,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_timber_camp", "items": [], "flags_set": ["quarry_road_open"], "standing": [{"faction_id": "brass_guild", "delta": -10}]},
+      "notes": "Fighting this one at level 3 is deliberately steep for the budget. The encounter is built to be talked down; combat is the failure branch and the labourers flee on round one."
+    },
+    {
+      "id": "enc_mh_root_bank_goblin_skirmish",
+      "name": "Root-Bank Goblin Skirmish",
+      "module_id": "mod_moss_hollow",
+      "zone_id": "zone_moss_hollow",
+      "spawn_point": "sp_root_bank_low",
+      "party_level": {"min": 3, "max": 3},
+      "flags": {"negotiable": false, "stealth": true, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["root_bank", "elevated_roots", "mud", "shallow_water", "moss"],
+      "cover": ["half:root_arch", "three_quarters:hollow_trunk"],
+      "elevation": ["low:mud_flat", "mid:root_bank", "high:root_crown"],
+      "map": {"width": 30, "height": 22, "biome_id": "moss_grove", "seed_offset": 302},
+      "setup": "A war-band under the goblin boss Skevv is probing the root bank for a way to the weir's grain stores. They have worgs and a hobgoblin drill-sergeant on loan from Marrok, and they are climbing the roots.",
+      "enemies": [
+        {"stat_block": "Goblin Warrior", "count": 8, "role": "skirmisher", "placement": "root_bank"},
+        {"stat_block": "Goblin Boss", "count": 1, "role": "leader", "placement": "root_crown", "npc_id": "npc_skevv"},
+        {"stat_block": "Worg", "count": 2, "role": "mount", "placement": "mud_flat"},
+        {"stat_block": "Hobgoblin Warrior", "count": 1, "role": "drill_sergeant", "placement": "root_bank"}
+      ],
+      "allies": [{"npc_id": "npc_warden_teague_brackenridge", "stat_block": "Scout", "placement": "root_crown", "joins_if": {"type": "flag_set", "flag": "hollow_truce_brokered"}}],
+      "waves": [],
+      "hazards": [{"type": "mud", "text": "The mud flat is difficult terrain. A creature knocked Prone in it must spend 10 feet of movement to stand."}],
+      "negotiation": null,
+      "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 14}, "route": "the hollow trunks along the high root crown", "success": {"text": "The party is above the war-band when it attacks and the worgs cannot reach the crown.", "flags_set": [], "xp_awarded": false}, "failure": {"text": "A worg catches the scent.", "starts_combat": true}},
+      "weir_protection": {"structure_id": "struct_mh_weir_root", "breach_flag": "weir_upper_damaged", "protected_flag": null, "text": "If three or more goblins reach the root crown and spend a turn hacking at the weir root, it takes 10 damage per goblin. At 0 Hit Points weir_upper_damaged is set."},
+      "xp_total": 900,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_root_bank", "items": [], "flags_set": [], "standing": [{"faction_id": "millers_watch", "delta": 5}, {"faction_id": "red_oar_crew", "delta": -5}]},
+      "notes": "Elevation lesson with mounts. Skevv flees at half Hit Points and reappears on the quarry terraces."
+    },
+    {
+      "id": "enc_mh_shrine_crypt_skeletons",
+      "name": "Shrine Crypt Skeletons",
+      "module_id": "mod_moss_hollow",
+      "zone_id": "zone_moss_hollow",
+      "spawn_point": "sp_shrine_crypt_door",
+      "party_level": {"min": 3, "max": 3},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["crypt", "flooded_floor", "cistern", "narrow_stairs", "darkness"],
+      "cover": ["half:sarcophagus", "three_quarters:cistern_wall", "full:pillar"],
+      "elevation": ["high:stairs", "mid:crypt_floor", "low:cistern"],
+      "map": {"width": 24, "height": 26, "biome_id": "moss_grove", "seed_offset": 303},
+      "setup": "The weir-wardens of forty years ago were buried under the grove shrine with their tools. The hum woke them. Oswin's key-chart is in an oilskin at the bottom of the cistern, exactly where he left it.",
+      "enemies": [
+        {"stat_block": "Skeleton", "count": 4, "role": "warden", "placement": "crypt_floor"},
+        {"stat_block": "Zombie", "count": 2, "role": "drowned", "placement": "cistern"},
+        {"stat_block": "Specter", "count": 1, "role": "first_warden", "placement": "cistern"}
+      ],
+      "allies": [],
+      "waves": [
+        {"wave": 2, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Skeleton", "count": 4, "role": "warden", "placement": "sarcophagus"}], "text": "Four more sarcophagus lids slide."},
+        {"wave": 3, "trigger": {"type": "enemies_below", "count": 3}, "enemies": [{"stat_block": "Specter", "count": 1, "role": "second_warden", "placement": "cistern"}], "text": "The second drowned warden rises from the cistern repeating a name none of the party knows."}
+      ],
+      "hazards": [{"type": "flooded_floor", "text": "The crypt floor is ankle-deep water and counts as difficult terrain for creatures without a swim speed. Lightning damage dealt to a creature standing in it also deals half that damage to every other creature in the water."}],
+      "negotiation": null,
+      "stealth": null,
+      "xp_total": 900,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_crypt", "items": ["item_key_chart"], "flags_set": ["crypt_cleansed", "key_chart_recovered"], "standing": [{"faction_id": "millers_watch", "delta": 5}]},
+      "notes": "Wave fight. The cistern is the objective and the specters guard it; the party has to go down into the low ground on purpose."
+    },
+    {
+      "id": "enc_qs_outer_gate_goblin_patrol",
+      "name": "Outer Gate Goblin Patrol",
+      "module_id": "mod_quarry_stockade",
+      "zone_id": "zone_quarry_stockade",
+      "spawn_point": "sp_outer_gate_approach",
+      "party_level": {"min": 3, "max": 4},
+      "flags": {"negotiable": true, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["palisade_gate", "quarry_road", "spoil_heaps", "open_ground"],
+      "cover": ["half:spoil_heap", "half:cart", "three_quarters:gate_post"],
+      "elevation": ["low:road", "high:gate_walk"],
+      "map": {"width": 30, "height": 22, "biome_id": "limestone_quarry", "seed_offset": 401},
+      "setup": "Sergeant Brannoc holds the outer gate with a goblin patrol and no instructions about strangers. Quartermaster Pell Dunmore can be sent for, and behind Dunmore is Captain Vosk.",
+      "enemies": [
+        {"stat_block": "Goblin Warrior", "count": 4, "role": "patrol", "placement": "gate_walk"},
+        {"stat_block": "Hobgoblin Warrior", "count": 1, "role": "gate_sergeant", "placement": "gate", "npc_id": "npc_gate_sergeant_brannoc"},
+        {"stat_block": "Goblin Minion", "count": 2, "role": "runner", "placement": "road"}
+      ],
+      "allies": [],
+      "waves": [{"wave": 2, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Goblin Warrior", "count": 4, "role": "reinforcement", "placement": "gate"}, {"stat_block": "Goblin Boss", "count": 1, "role": "reinforcement_leader", "placement": "gate"}], "text": "The gate opens from inside and more of the war-band pours out."}],
+      "hazards": [],
+      "negotiation": {
+        "npc_id": "npc_gate_sergeant_brannoc",
+        "opening": "Brannoc looks down from the gate walk. 'State business. If it is grain, say grain loud so the runners hear it.'",
+        "checks": [
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "item_held", "item_id": "item_winter_charter"}, "dc_delta": -5, "note": "A draft charter with the reeve's seal is the first paper Brannoc has seen in a year."}, {"condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "dc_delta": -2, "note": "Nib vouches from the gate walk."}]},
+          {"skill": "Deception", "ability": "Charisma", "dc": 16, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Tamsin has a purser's manner and a purser's ledger."}]}
+        ],
+        "success": {"text": "Brannoc sends a runner. Dunmore comes, then Vosk. The party enters the yard under truce. The terrace archers stand down. Marrok Iron-Tusk watches from the captain's gallery and does not stand down.", "flags_set": ["quarry_route_parley"], "standing": [{"faction_id": "red_oar_crew", "delta": 10}], "xp_awarded": true},
+        "failure": {"text": "Brannoc blows a horn.", "starts_combat": true}
+      },
+      "stealth": null,
+      "xp_total": 750,
+      "difficulty": "low",
+      "rewards": {"gold": 0, "loot_table_id": "loot_gate_patrol", "items": [], "flags_set": [], "standing": [{"faction_id": "red_oar_crew", "delta": -10}]},
+      "notes": "Parley route. If the party fights here, the parley route is closed and the assault route opens with the terrace already alert."
+    },
+    {
+      "id": "enc_qs_culvert_guards",
+      "name": "Culvert Guards",
+      "module_id": "mod_quarry_stockade",
+      "zone_id": "zone_quarry_stockade",
+      "spawn_point": "sp_culvert_grate",
+      "party_level": {"min": 3, "max": 4},
+      "flags": {"negotiable": false, "stealth": true, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["culvert", "waist_deep_water", "iron_grate", "narrow", "darkness"],
+      "cover": ["half:grate_pillar", "three_quarters:guard_ledge"],
+      "elevation": ["low:culvert_channel", "high:guard_ledge"],
+      "map": {"width": 32, "height": 12, "biome_id": "limestone_quarry", "seed_offset": 402},
+      "setup": "Two Red Oar pirates dice on the dry ledge above the grate, a scout watches the channel, and the rats watch everyone. The grate key hangs on a nail behind the dice game.",
+      "enemies": [
+        {"stat_block": "Pirate", "count": 2, "role": "guard", "placement": "guard_ledge"},
+        {"stat_block": "Scout", "count": 1, "role": "lookout", "placement": "guard_ledge"},
+        {"stat_block": "Tough", "count": 1, "role": "grate_man", "placement": "grate"},
+        {"stat_block": "Swarm of Rats", "count": 1, "role": "swarm", "placement": "culvert_channel"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{"type": "waist_deep_water", "text": "The culvert channel is difficult terrain. Ranged attacks made from within it have Disadvantage. The grate is locked: DC 15 Dexterity (Thieves' Tools) or the culvert grate key."}],
+      "negotiation": null,
+      "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 14}, "route": "the shadowed side of the channel under the ledge", "success": {"text": "The party reaches the grate, opens it, and surfaces in the lower gallery behind the prisoner pen with the guards still dicing.", "flags_set": ["quarry_route_culvert"], "xp_awarded": true}, "failure": {"text": "The scout drops a lantern into the water on purpose.", "starts_combat": true}},
+      "xp_total": 650,
+      "difficulty": "low",
+      "rewards": {"gold": 0, "loot_table_id": "loot_culvert", "items": ["item_culvert_grate_key"], "flags_set": ["quarry_route_culvert"], "standing": [{"faction_id": "red_oar_crew", "delta": -5}]},
+      "notes": "Stealth route. Low budget by design so a failed stealth check is a setback, not a wipe."
+    },
+    {
+      "id": "enc_qs_terrace_archers",
+      "name": "Terrace Archers",
+      "module_id": "mod_quarry_stockade",
+      "zone_id": "zone_quarry_stockade",
+      "spawn_point": "sp_terrace_foot",
+      "party_level": {"min": 4, "max": 4},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["quarry_terraces", "limestone_steps", "scaffold", "open_ground", "high_wall"],
+      "cover": ["half:quarry_block", "half:scaffold", "three_quarters:terrace_lip"],
+      "elevation": ["low:quarry_floor", "mid:first_terrace", "mid:second_terrace", "high:terrace_top"],
+      "map": {"width": 30, "height": 30, "biome_id": "limestone_quarry", "seed_offset": 403},
+      "setup": "Three terraces of cut limestone climb to the palisade. Goblin archers hold each lip, Red Oar pirates hold the top with Bryce Holm, and Skevv's survivors have joined them with a worg.",
+      "enemies": [
+        {"stat_block": "Goblin Warrior", "count": 8, "role": "archer", "placement": "terrace_lips"},
+        {"stat_block": "Pirate", "count": 2, "role": "wall_guard", "placement": "terrace_top"},
+        {"stat_block": "Tough", "count": 1, "role": "wall_guard", "placement": "terrace_top"},
+        {"stat_block": "Hobgoblin Warrior", "count": 1, "role": "terrace_sergeant", "placement": "second_terrace"},
+        {"stat_block": "Goblin Boss", "count": 1, "role": "leader", "placement": "terrace_top", "npc_id": "npc_skevv"},
+        {"stat_block": "Bandit Captain", "count": 1, "role": "wall_captain", "placement": "terrace_top", "npc_id": "npc_toll_taker_bryce_holm", "absent_if": {"type": "encounter_cleared", "encounter_id": "enc_if_mill_bridge_extortion"}},
+        {"stat_block": "Worg", "count": 1, "role": "mount", "placement": "first_terrace"}
+      ],
+      "allies": [{"npc_id": "npc_sergeant_alys_hartwell", "stat_block": "Veteran", "placement": "quarry_floor", "joins_if": {"type": "flag_set", "flag": "ferry_escort_rescued"}}],
+      "waves": [],
+      "hazards": [{"type": "scaffold", "text": "Scaffold sections have AC 10 and 10 Hit Points. A destroyed section drops every creature on it 10 feet to the terrace below for 1d6 Bludgeoning damage."}],
+      "negotiation": null,
+      "stealth": null,
+      "xp_total": 1750,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_terrace", "items": [], "flags_set": ["quarry_route_assault"], "standing": [{"faction_id": "red_oar_crew", "delta": -15}]},
+      "notes": "Assault route. Elevation is everything; the party climbs under fire and the scaffolds are a shortcut that can be shot out. If Holm was defeated at the mill bridge he is absent and his XP is not counted."
+    },
+    {
+      "id": "enc_qs_war_band_captain",
+      "name": "War-Band Captain's Gallery",
+      "module_id": "mod_quarry_stockade",
+      "zone_id": "zone_quarry_stockade",
+      "spawn_point": "sp_captains_gallery",
+      "party_level": {"min": 4, "max": 4},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": false, "boss": true},
+      "terrain_tags": ["gallery", "limestone_pillars", "grain_sacks", "prisoner_pen", "shaft_edge"],
+      "cover": ["half:grain_sack", "three_quarters:limestone_pillar", "full:pen_wall"],
+      "elevation": ["mid:gallery_floor", "high:captains_ledge", "low:shaft_edge"],
+      "map": {"width": 28, "height": 26, "biome_id": "limestone_quarry", "seed_offset": 404},
+      "setup": "Marrok Iron-Tusk has taken the deepest gallery for his war-band and the prisoner pen for his larder. Captain Vosk's authority stops at the gallery mouth. Marrok honours no truce and has been listening to the shaft at the back of the gallery for a week.",
+      "enemies": [
+        {"stat_block": "Hobgoblin Captain", "count": 1, "role": "boss", "placement": "captains_ledge", "npc_id": "npc_marrok_iron_tusk"},
+        {"stat_block": "Goblin Boss", "count": 1, "role": "lieutenant", "placement": "gallery_floor"},
+        {"stat_block": "Goblin Warrior", "count": 6, "role": "war_band", "placement": "gallery_floor"},
+        {"stat_block": "Worg", "count": 2, "role": "mount", "placement": "gallery_floor"},
+        {"stat_block": "Hobgoblin Warrior", "count": 2, "role": "bodyguard", "placement": "captains_ledge"}
+      ],
+      "allies": [{"npc_id": "npc_captain_idrenne_vosk", "stat_block": "Bandit Captain", "placement": "gallery_mouth", "joins_if": {"type": "flag_set", "flag": "quarry_route_parley"}}],
+      "waves": [],
+      "hazards": [{"type": "shaft_edge", "text": "The shaft at the back of the gallery drops 40 feet to the vault antechamber. A creature shoved off it takes 4d6 Bludgeoning damage and lands at sp_quarry_shaft_bottom in the vault."}],
+      "negotiation": null,
+      "stealth": null,
+      "boss": {"phases": [
+        {"at_hp_fraction": 1.0, "text": "Marrok fights from the ledge with his bodyguards while the war-band and worgs hold the floor."},
+        {"at_hp_fraction": 0.5, "text": "Marrok drops to the floor and goes for whichever party member is nearest the prisoner pen. The hum from the shaft is loud enough that every creature in the gallery hears it."}
+      ]},
+      "xp_total": 1600,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_captains_gallery", "items": ["item_brass_sluice_key"], "flags_set": ["war_band_captain_defeated", "ferry_escort_rescued"], "standing": [{"faction_id": "red_oar_crew", "delta": 5}, {"faction_id": "millers_watch", "delta": 10}]},
+      "notes": "All three routes converge here. The brass sluice key is on Marrok; he took it from the shaft. Freeing the pen is a Utilize action on the pen door (DC 13 Thieves' Tools or the key on Marrok's belt)."
+    },
+    {
+      "id": "enc_fv_counterweight_hall_choir",
+      "name": "Counterweight Hall Choir",
+      "module_id": "mod_flood_gate_vault",
+      "zone_id": "zone_flood_gate_vault",
+      "spawn_point": "sp_counterweight_hall",
+      "party_level": {"min": 4, "max": 5},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": true, "boss": false},
+      "terrain_tags": ["brass_hall", "counterweight_chains", "bronze_pipes", "grating", "dim_light"],
+      "cover": ["half:counterweight", "three_quarters:brass_pillar", "full:pipe_bank"],
+      "elevation": ["mid:hall_floor", "high:chain_gallery", "low:drain_grating"],
+      "map": {"width": 30, "height": 30, "biome_id": "brass_vault", "seed_offset": 501},
+      "setup": "A hall of hanging counterweights and bronze pipes. The Hollow Choir stands in a ring and sings in the voices of the drowned ferry passengers. A Brass Tollkeeper works the chains.",
+      "enemies": [
+        {"stat_block": "hollow_chorister", "count": 3, "role": "choir", "placement": "hall_floor"},
+        {"stat_block": "brass_tollkeeper", "count": 1, "role": "chain_warden", "placement": "chain_gallery"}
+      ],
+      "allies": [],
+      "waves": [{"wave": 2, "trigger": {"type": "round", "round": 3}, "enemies": [{"stat_block": "hollow_chorister", "count": 3, "role": "choir", "placement": "pipe_bank"}], "text": "Three more choristers step out of the pipe bank, each repeating a line the party said in the last hour."}],
+      "hazards": [{"type": "resonance", "text": "At the start of each round in which three or more choristers are alive, every creature in the hall other than a mind demon makes a DC 11 Wisdom saving throw or has Disadvantage on Concentration saving throws until the start of the next round."}],
+      "negotiation": null,
+      "stealth": null,
+      "ambush": {"perception_dc": 14, "surprised_text": "The choir has been standing still in the dark repeating the party's own words. Nobody notices until the first chorister moves."},
+      "xp_total": 1650,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_counterweight_hall", "items": [], "flags_set": ["counterweight_hall_cleared"], "standing": []},
+      "notes": "Introduces the choir and Resonant Whisper. The Thunder vulnerability is the reward for anyone who kept the Shatter scroll."
+    },
+    {
+      "id": "enc_fv_rising_water_sluice",
+      "name": "Rising-Water Sluice",
+      "module_id": "mod_flood_gate_vault",
+      "zone_id": "zone_flood_gate_vault",
+      "spawn_point": "sp_sluice_arena_floor",
+      "party_level": {"min": 4, "max": 5},
+      "flags": {"negotiable": false, "stealth": false, "combat": true, "ambush": false, "boss": false},
+      "terrain_tags": ["sluice_arena", "rising_water", "counterweight_wheel", "brass_platforms", "lower_sluice"],
+      "cover": ["half:brass_platform_lip", "three_quarters:wheel_housing"],
+      "elevation": ["low:arena_floor", "mid:brass_platforms", "high:wheel_dais"],
+      "map": {"width": 28, "height": 28, "biome_id": "brass_vault", "seed_offset": 502},
+      "setup": "The sluice arena fills from below. Two Tollkeepers turn the chains. A drowned warden's specter drifts above the water repeating the dam-keeper's gauge readings from forty years ago. The counterweight wheel on the dais drains the arena if someone can reach it and turn it for two turns.",
+      "enemies": [
+        {"stat_block": "brass_tollkeeper", "count": 2, "role": "chain_warden", "placement": "brass_platforms"},
+        {"stat_block": "hollow_chorister", "count": 4, "role": "choir", "placement": "arena_floor"},
+        {"stat_block": "Specter", "count": 1, "role": "drowned_warden", "placement": "wheel_dais"}
+      ],
+      "allies": [],
+      "waves": [],
+      "hazards": [{
+        "type": "rising_water",
+        "start_level": 0,
+        "rise_every_rounds": 2,
+        "rise_every_rounds_if_weir_damaged": 1,
+        "weir_damaged_flag": "weir_upper_damaged",
+        "slow_if_flag": "lower_sluice_braced",
+        "slow_rise_every_rounds": 3,
+        "levels": [
+          {"level": 0, "text": "Dry floor."},
+          {"level": 1, "text": "Shin-deep. The arena floor is difficult terrain."},
+          {"level": 2, "text": "Waist-deep. Ranged attacks from the floor have Disadvantage. Small creatures must swim."},
+          {"level": 3, "text": "Chest-deep. Every creature on the floor must swim. A creature that ends its turn on the floor without a swim speed makes a DC 12 Strength (Athletics) check or begins to drown per the SRD suffocation rules."},
+          {"level": 4, "text": "Over the platforms. Only the wheel dais is dry. Chorister Resonant Whisper now pulls toward the water."}
+        ],
+        "stop_condition": {"type": "interactable_used", "interactable_id": "int_fv_counterweight_wheel", "turns": 2},
+        "stop_flag": "sluice_arena_drained"
+      }],
+      "interactables": [{"id": "int_fv_counterweight_wheel", "at": "wheel_dais", "action": "Utilize", "turns_required": 2, "text": "Turning the wheel for two consecutive turns drains the arena one level per round and stops the rise."}],
+      "weir_protection": {"structure_id": "struct_fv_lower_sluice", "breach_flag": "weir_upper_damaged", "protected_flag": "lower_sluice_braced", "text": "If Maren is in the party and holds the brace-pins and the quarry keystone, she can spend two Utilize actions adjacent to the lower sluice to set the braces, setting lower_sluice_braced and slowing the rise for this encounter and the finale."},
+      "negotiation": null,
+      "stealth": null,
+      "xp_total": 1900,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_sluice_arena", "items": [], "flags_set": ["sluice_arena_drained"], "standing": []},
+      "notes": "The timed arena. Weir damage from earlier chapters makes the water rise every round. Maren's quest makes it rise every third round. Both can be true; the slower rate wins."
+    },
+    {
+      "id": "enc_fv_hollow_cantor_finale",
+      "name": "The Hollow Cantor",
+      "module_id": "mod_flood_gate_vault",
+      "zone_id": "zone_flood_gate_vault",
+      "spawn_point": "sp_brass_gate_antechamber",
+      "party_level": {"min": 5, "max": 5},
+      "flags": {"negotiable": true, "stealth": false, "combat": true, "ambush": false, "boss": true},
+      "terrain_tags": ["brass_gate", "cantor_dais", "rising_water", "bronze_pipes", "gate_wheel", "faction_standoff"],
+      "cover": ["half:pipe_bank", "three_quarters:gate_buttress", "full:dais_pillar"],
+      "elevation": ["low:antechamber_floor", "mid:gate_step", "high:cantor_dais"],
+      "map": {"width": 32, "height": 32, "biome_id": "brass_vault", "seed_offset": 503},
+      "setup": "The brass gate stands shut behind The Hollow Cantor on its dais. Every faction leader who still lives has followed the party down: Factor Crane for the salvage, Captain Vosk for the brass, Reeve Ashby for the town. The Cantor speaks to each in a voice they recognise and offers them the gate.",
+      "enemies": [
+        {"stat_block": "the_hollow_cantor", "count": 1, "role": "boss", "placement": "cantor_dais", "npc_id": "npc_the_hollow_cantor"},
+        {"stat_block": "brass_tollkeeper", "count": 2, "role": "chain_warden", "placement": "gate_step"},
+        {"stat_block": "hollow_chorister", "count": 6, "role": "choir", "placement": "pipe_bank"}
+      ],
+      "allies": [
+        {"npc_id": "npc_reeve_corwen_ashby", "stat_block": "Veteran", "placement": "antechamber_floor", "joins_if": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}},
+        {"npc_id": "npc_captain_idrenne_vosk", "stat_block": "Bandit Captain", "placement": "antechamber_floor", "joins_if": {"type": "flag_set", "flag": "quarry_truce_signed"}}
+      ],
+      "waves": [],
+      "conditional_waves": [
+        {"id": "cw_guild_turns", "condition": {"all": [{"type": "standing_at_most", "faction_id": "brass_guild", "value": -20}, {"type": "flag_unset", "flag": "saboteurs_captured"}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Mage Apprentice", "count": 1, "role": "guild_engineer", "placement": "antechamber_floor"}, {"stat_block": "Tough", "count": 2, "role": "guild_guard", "placement": "antechamber_floor"}], "xp": 650, "on_defeat_flags_set": [], "text": "Factor Crane accepts the Cantor's offer and his people turn on the party."},
+        {"id": "cw_vosk_turns", "condition": {"all": [{"type": "flag_unset", "flag": "quarry_truce_signed"}, {"type": "flag_unset", "flag": "vosk_defeated"}, {"type": "standing_at_most", "faction_id": "red_oar_crew", "value": -20}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Bandit Captain", "count": 1, "role": "red_oar_captain", "placement": "antechamber_floor", "npc_id": "npc_captain_idrenne_vosk"}, {"stat_block": "Pirate", "count": 2, "role": "red_oar", "placement": "antechamber_floor"}], "xp": 850, "on_defeat_flags_set": ["vosk_defeated"], "text": "Captain Vosk hears the Cantor name her drowned crew and goes for the gate wheel."}
+      ],
+      "hazards": [{
+        "type": "rising_water",
+        "start_level": 0,
+        "rise_every_rounds": 3,
+        "rise_every_rounds_if_weir_damaged": 2,
+        "weir_damaged_flag": "weir_upper_damaged",
+        "slow_if_flag": "lower_sluice_braced",
+        "slow_rise_every_rounds": 4,
+        "skip_if_flag": "sluice_arena_drained",
+        "levels": [
+          {"level": 0, "text": "Dry floor."},
+          {"level": 1, "text": "Shin-deep. The antechamber floor is difficult terrain."},
+          {"level": 2, "text": "Waist-deep. Ranged attacks from the floor have Disadvantage."},
+          {"level": 3, "text": "Chest-deep. Creatures on the floor must swim. The gate step and dais are dry."}
+        ],
+        "stop_condition": {"type": "flag_set", "flag": "cantor_defeated"},
+        "stop_flag": null
+      }],
+      "interactables": [
+        {"id": "int_fv_gate_wheel", "at": "gate_step", "action": "Utilize", "turns_required": 3, "requires_item_id": "item_brass_sluice_key", "flags_set": ["sluice_opened"], "ends_encounter": true, "text": "Three consecutive Utilize actions with the brass sluice key open the gate and set sluice_opened. Charmed creatures move toward this wheel."},
+        {"id": "int_fv_seal_lever", "at": "cantor_dais", "action": "Utilize", "turns_required": 1, "requires_flag": "cantor_defeated", "flags_set": ["vault_sealed"], "ends_encounter": false, "text": "Once the Cantor is down, one Utilize action on the dais lever seals the gate and sets vault_sealed. With Oswin's key-chart in the party the lever is found at once; without it, a DC 15 Intelligence (Investigation) check is needed first."}
+      ],
+      "negotiation": {
+        "npc_id": "npc_the_hollow_cantor",
+        "opening": "The Cantor speaks in the voice of someone each listener has lost. 'You have carried my toll this far. Open the gate and the river carries it the rest of the way. Refuse, and I will ask the others.'",
+        "checks": [
+          {"skill": "Insight", "ability": "Wisdom", "dc": 15, "modifiers": [{"condition": {"type": "flag_set", "flag": "crypt_cleansed"}, "dc_delta": -3, "note": "The party has already heard the drowned wardens repeat the Cantor's words."}]},
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 17, "modifiers": [{"condition": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "dc_delta": -3, "note": "Crane's leverage is gone and he knows it."}, {"condition": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "dc_delta": -3, "note": "Vosk owes the party a rope."}]}
+        ],
+        "success": {"text": "The faction leaders hold. No conditional wave fires. The Cantor stops speaking and strikes its ribcage.", "flags_set": [], "standing": [], "xp_awarded": false},
+        "failure": {"text": "Someone in the antechamber answers the Cantor in their own voice.", "starts_combat": true}
+      },
+      "stealth": null,
+      "boss": {"phases": [
+        {"at_hp_fraction": 1.0, "text": "The Cantor stays on the dais and uses Resonant Whisper and Oath-Toll while the Tollkeepers hold the gate step."},
+        {"at_hp_fraction": 0.66, "text": "The Cantor steps down. Bell-Crack Pulse enters its rotation. If the water has not been stopped it rises on the Cantor's turns."},
+        {"at_hp_fraction": 0.33, "text": "The Cantor's mask splits further. Toll the Choir every turn. Every chorister still alive repeats the same sentence at once."}
+      ]},
+      "xp_total": 3200,
+      "difficulty": "moderate",
+      "rewards": {"gold": 0, "loot_table_id": "loot_cantor_dais", "items": ["item_cantor_crown_shard"], "flags_set": ["cantor_defeated"], "standing": []},
+      "notes": "The finale. Conditional waves push it to high difficulty if the party has alienated a faction and not neutralised its leader. Opening the gate during the fight ends the encounter immediately with sluice_opened; the Cantor does not pursue."
+    }
+  ]
+}

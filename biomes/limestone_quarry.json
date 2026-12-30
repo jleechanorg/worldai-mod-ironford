@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "file_type": "biome",
+  "id": "limestone_quarry",
+  "name": "Limestone Quarry",
+  "themes": [],
+  "description": "Cut terraces of pale stone stepping down into a pit, with scaffolds, spoil heaps, and a timber palisade on the rim. Hard light, long shadows, and dust that gets into everything.",
+  "palette": {"primary": "#c9c2ad", "secondary": "#8c846f", "accent": "#9a4a3c", "water": "#5a7a7a", "shadow": "#3a362e", "highlight": "#f0ebdc"},
+  "terrain": {
+    "tiles": {
+      "quarry_floor": "core.tiles.limestone_floor",
+      "terrace_step": "core.tiles.limestone_step",
+      "scree": "core.tiles.scree",
+      "packed_road": "core.tiles.packed_earth_road",
+      "culvert_water": "core.tiles.shallow_water",
+      "gallery_dark": "core.tiles.dark_stone"
+    },
+    "weights": {"quarry_floor": 0.32, "terrace_step": 0.22, "scree": 0.14, "packed_road": 0.12, "culvert_water": 0.08, "gallery_dark": 0.12},
+    "difficult_terrain": ["scree", "culvert_water"],
+    "impassable": []
+  },
+  "props": {
+    "density_per_100_tiles": 8,
+    "min_spacing_tiles": 2,
+    "set": [
+      {"asset_id": "core.props.quarry_block", "weight": 0.35, "cover": "three_quarters", "on_terrain": ["quarry_floor", "terrace_step"]},
+      {"asset_id": "core.props.scaffold", "weight": 0.20, "cover": "half", "on_terrain": ["terrace_step"]},
+      {"asset_id": "core.props.spoil_heap", "weight": 0.20, "cover": "half", "on_terrain": ["scree", "packed_road"]},
+      {"asset_id": "core.props.timber_palisade", "weight": 0.10, "cover": "full", "on_terrain": ["packed_road", "quarry_floor"]},
+      {"asset_id": "core.props.grain_sack", "weight": 0.15, "cover": "half", "on_terrain": ["gallery_dark", "quarry_floor"]}
+    ]
+  },
+  "cover_rules": {"half": ["core.props.scaffold", "core.props.spoil_heap", "core.props.grain_sack", "core.props.crate_small"], "three_quarters": ["core.props.quarry_block", "terrace_lip"], "full": ["core.props.timber_palisade", "gallery_pillar"]},
+  "elevation_rules": {"levels": 5, "step_ft": 10, "max_slope_per_tile": 2, "cliff_edges": true, "high_ground_bias": 0.45, "high_ground_terrain": ["terrace_step", "packed_road"], "low_ground_terrain": ["quarry_floor", "culvert_water", "gallery_dark"]},
+  "water_rules": {"shallow_is_difficult_terrain": true, "deep_requires_swim": false, "current_direction": "north", "current_push_ft": 5, "flood_capable": false, "flood_fills_terrain": []},
+  "road_rules": {"enabled": true, "width_tiles": 2, "terrain": "packed_road", "connects_spawn_points": true, "curviness": 0.20, "avoid_terrain": ["culvert_water"]},
+  "seed": {"default": 74340, "hash": "fnv1a32", "rng": "pcg32", "chunk_size_tiles": 16, "derivation": "fnv1a32(biome_id + ':' + zone_id + ':' + str(seed) + ':' + str(chunk_x) + ':' + str(chunk_y))"}
+}

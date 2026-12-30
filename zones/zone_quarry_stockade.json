@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "file_type": "zone",
+  "id": "zone_quarry_stockade",
+  "name": "The Quarry Stockade",
+  "module_id": "mod_quarry_stockade",
+  "biome_id": "limestone_quarry",
+  "themes": [],
+  "grid": {"width": 56, "height": 56, "tile_ft": 5},
+  "seed_override": null,
+  "ambience": {"audio_asset_id": "core.audio.quarry_wind", "vfx_asset_ids": ["core.vfx.dust_motes"], "light": "hard_noon"},
+  "connected_zones": ["zone_ironford_market_mill", "zone_moss_hollow", "zone_flood_gate_vault"],
+  "spawn_points": [
+    {"id": "sp_quarry_road_entry", "x": 4, "y": 50, "kind": "portal"},
+    {"id": "sp_quarry_overlook", "x": 10, "y": 44, "kind": "rest"},
+    {"id": "sp_outer_gate_approach", "x": 20, "y": 46, "kind": "encounter"},
+    {"id": "sp_outer_gate_yard", "x": 26, "y": 38, "kind": "point_of_interest"},
+    {"id": "sp_culvert_mouth", "x": 52, "y": 44, "kind": "portal"},
+    {"id": "sp_culvert_grate", "x": 46, "y": 36, "kind": "encounter"},
+    {"id": "sp_lower_gallery", "x": 40, "y": 24, "kind": "point_of_interest"},
+    {"id": "sp_prisoner_pen", "x": 36, "y": 18, "kind": "point_of_interest"},
+    {"id": "sp_terrace_foot", "x": 14, "y": 30, "kind": "encounter"},
+    {"id": "sp_terrace_top", "x": 22, "y": 16, "kind": "point_of_interest"},
+    {"id": "sp_captains_gallery", "x": 30, "y": 10, "kind": "encounter"},
+    {"id": "sp_lowest_gallery_shaft", "x": 32, "y": 4, "kind": "portal"}
+  ],
+  "structures": [],
+  "props": [
+    {"asset_id": "core.props.timber_palisade", "x": 20, "y": 42, "label": "Outer gate palisade"},
+    {"asset_id": "core.props.spoil_heap", "x": 16, "y": 48, "label": "Spoil heap"},
+    {"asset_id": "core.props.iron_grate", "x": 46, "y": 36, "label": "Culvert grate"},
+    {"asset_id": "core.props.quarry_block", "x": 18, "y": 24, "label": "Dressed limestone blocks"},
+    {"asset_id": "core.props.scaffold", "x": 16, "y": 20, "label": "Terrace scaffold"},
+    {"asset_id": "core.props.grain_sack", "x": 30, "y": 12, "label": "War-band grain store"},
+    {"asset_id": "core.props.crate_small", "x": 26, "y": 37, "label": "Quartermaster's crates"}
+  ],
+  "npcs": [
+    {"id": "npc_captain_idrenne_vosk", "name": "Captain Idrenne Vosk", "role": "captain of the Red Oar Crew", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+      {"id": "vosk_01", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "You walked up to my gate with your hands open. Either you're very stupid or you've got something I want more than your heads. Show me which."},
+      {"id": "vosk_02", "condition": {"type": "item_held", "item_id": "item_winter_charter"}, "text": "A charter. With the reeve's wax on it. Half the quarry and a grain allowance until thaw. I've been offered worse by people who meant it less. Give me the pen."},
+      {"id": "vosk_03", "condition": {"type": "flag_set", "flag": "quarry_truce_signed"}, "text": "Marrok won't sign. Marrok won't be asked. The gallery at the back is his and the shaft behind it has been singing to him for a week. If you're going down there, I'll not stop you. I may even follow."},
+      {"id": "vosk_04", "condition": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "text": "Your sergeant wanted me on the gate. Your fighter talked her down. I don't know what that cost him. I know what it saved me."}
+    ]},
+    {"id": "npc_quartermaster_pell_dunmore", "name": "Pell Dunmore", "role": "Red Oar quartermaster", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Thug", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+      {"id": "dunmore_01", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "Grain in, stone out. That's the only trade this pit knows. You want a block cut to gauge, I've a mason in the pen who'll do it for his supper."}
+    ]},
+    {"id": "npc_gate_sergeant_brannoc", "name": "Brannoc", "role": "hobgoblin gate sergeant", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Hobgoblin Warrior", "at": "sp_outer_gate_approach", "portrait_asset_id": "core.portraits.hobgoblin_set", "dialogue_beats": [
+      {"id": "brannoc_01", "condition": {"type": "flag_unset", "flag": "quarry_route_parley"}, "text": "Stop there. State business loud. Runners hear, runners run, Dunmore comes. That is how the gate works."}
+    ]},
+    {"id": "npc_marrok_iron_tusk", "name": "Marrok Iron-Tusk", "role": "war-band captain", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Hobgoblin Captain", "at": "sp_captains_gallery", "portrait_asset_id": "core.portraits.hobgoblin_set", "dialogue_beats": [
+      {"id": "marrok_01", "condition": {"type": "flag_unset", "flag": "war_band_captain_defeated"}, "text": "Vosk signs papers. Marrok does not sign. The shaft speaks to Marrok at night in Marrok's mother's voice and tells him what is under the river. Vosk does not hear it. Vosk is not worthy. Come and take the key from Marrok's belt, if the river has not already promised it to you."}
+    ]},
+    {"id": "npc_sergeant_alys_hartwell", "name": "Sergeant Alys Hartwell", "role": "river-guard sergeant, prisoner", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Veteran", "at": "sp_prisoner_pen", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "hartwell_01", "condition": {"type": "flag_unset", "flag": "ferry_escort_rescued"}, "text": "Three of us left. Two in the spoil heap. If you've got a key, use it. If you've got a blade, give it to me and stand back."},
+      {"id": "hartwell_02", "condition": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "text": "Vosk gave the order. I want her on the gate by sundown. I don't care what paper she's signed since."}
+    ]},
+    {"id": "npc_prisoner_mason_corrin_ashe", "name": "Corrin Ashe", "role": "quarry mason, prisoner", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_prisoner_pen", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "corrin_01", "condition": {"type": "flag_set", "flag": "ferry_escort_rescued"}, "text": "I cut for the old dam-keeper before the raiders came. I know the lower sluice gauge by eye. Get me to a block and a chisel and I'll give you a keystone that fits."}
+    ]}
+  ],
+  "triggers": [
+    {"id": "trg_qs_talk_brannoc", "type": "talk", "at": "sp_outer_gate_approach", "once": false, "conditions": [{"type": "flag_unset", "flag": "quarry_route_parley"}, {"type": "flag_unset", "flag": "quarry_route_assault"}], "payload": {"npc_id": "npc_gate_sergeant_brannoc"}, "effects": []},
+    {"id": "trg_qs_encounter_outer_gate", "type": "encounter", "at": "sp_outer_gate_approach", "once": true, "conditions": [{"type": "flag_unset", "flag": "quarry_route_culvert"}, {"type": "flag_unset", "flag": "quarry_route_assault"}], "payload": {"encounter_id": "enc_qs_outer_gate_goblin_patrol"}, "effects": []},
+    {"id": "trg_qs_talk_vosk", "type": "talk", "at": "sp_outer_gate_yard", "once": false, "conditions": [{"type": "flag_set", "flag": "quarry_route_parley"}, {"type": "flag_unset", "flag": "vosk_defeated"}], "payload": {"npc_id": "npc_captain_idrenne_vosk"}, "effects": []},
+    {"id": "trg_qs_talk_vosk_charter", "type": "talk", "at": "sp_outer_gate_yard", "once": true, "conditions": [{"type": "flag_set", "flag": "quarry_route_parley"}, {"type": "item_held", "item_id": "item_winter_charter"}, {"type": "flag_unset", "flag": "vosk_defeated"}], "payload": {"npc_id": "npc_captain_idrenne_vosk"}, "effects": [{"type": "set_flag", "flag": "quarry_truce_signed"}, {"type": "adjust_standing", "faction_id": "red_oar_crew", "delta": 15}, {"type": "adjust_standing", "faction_id": "millers_watch", "delta": 5}]},
+    {"id": "trg_qs_talk_dunmore", "type": "talk", "at": "sp_outer_gate_yard", "once": false, "conditions": [{"type": "flag_set", "flag": "quarry_route_parley"}], "payload": {"npc_id": "npc_quartermaster_pell_dunmore"}, "effects": []},
+    {"id": "trg_qs_talk_dunmore_keystone", "type": "talk", "at": "sp_outer_gate_yard", "once": true, "conditions": [{"type": "flag_set", "flag": "quarry_route_parley"}, {"type": "flag_set", "flag": "brace_pins_commissioned"}, {"type": "flag_unset", "flag": "keystone_obtained"}], "payload": {"npc_id": "npc_quartermaster_pell_dunmore"}, "effects": [{"type": "grant_item", "item_id": "item_quarry_keystone"}, {"type": "set_flag", "flag": "keystone_obtained"}, {"type": "advance_quest", "quest_id": "quest_maren_brace", "stage_id": "stage_set"}]},
+    {"id": "trg_qs_chest_quartermaster", "type": "chest", "at": "sp_outer_gate_yard", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_quartermaster_store", "locked": true, "key_item_id": null, "lock_dc": 15}, "effects": [{"type": "grant_item", "item_id": "item_culvert_grate_key"}, {"type": "adjust_standing", "faction_id": "red_oar_crew", "delta": -5}]},
+    {"id": "trg_qs_encounter_culvert", "type": "encounter", "at": "sp_culvert_grate", "once": true, "conditions": [{"type": "flag_unset", "flag": "quarry_route_parley"}, {"type": "flag_unset", "flag": "quarry_route_assault"}], "payload": {"encounter_id": "enc_qs_culvert_guards"}, "effects": []},
+    {"id": "trg_qs_door_culvert_grate", "type": "door", "at": "sp_culvert_grate", "once": false, "conditions": [], "payload": {"target_spawn_point": "sp_lower_gallery", "locked": true, "key_item_id": "item_culvert_grate_key", "lock_dc": 15}, "effects": []},
+    {"id": "trg_qs_encounter_terrace", "type": "encounter", "at": "sp_terrace_foot", "once": true, "conditions": [{"type": "flag_unset", "flag": "quarry_route_parley"}, {"type": "flag_unset", "flag": "quarry_route_culvert"}], "payload": {"encounter_id": "enc_qs_terrace_archers"}, "effects": []},
+    {"id": "trg_qs_loot_terrace_armory", "type": "loot", "at": "sp_terrace_top", "once": true, "conditions": [{"type": "encounter_cleared", "encounter_id": "enc_qs_terrace_archers"}, {"type": "flag_unset", "flag": "keystone_obtained"}], "payload": {"loot_table_id": "loot_terrace"}, "effects": [{"type": "grant_item", "item_id": "item_quarry_keystone"}, {"type": "set_flag", "flag": "keystone_obtained"}]},
+    {"id": "trg_qs_door_prisoner_pen", "type": "door", "at": "sp_lower_gallery", "once": false, "conditions": [], "payload": {"target_spawn_point": "sp_prisoner_pen", "locked": true, "key_item_id": null, "lock_dc": 13}, "effects": []},
+    {"id": "trg_qs_talk_hartwell", "type": "talk", "at": "sp_prisoner_pen", "once": false, "conditions": [], "payload": {"npc_id": "npc_sergeant_alys_hartwell"}, "effects": []},
+    {"id": "trg_qs_talk_hartwell_rope", "type": "talk", "at": "sp_prisoner_pen", "once": true, "conditions": [{"type": "flag_set", "flag": "ferry_escort_rescued"}, {"type": "flag_set", "flag": "quarry_route_assault"}, {"type": "flag_unset", "flag": "hartwell_spared_vosk"}, {"type": "flag_unset", "flag": "quarry_truce_signed"}], "payload": {"npc_id": "npc_sergeant_alys_hartwell"}, "effects": [{"type": "set_flag", "flag": "vosk_defeated"}, {"type": "adjust_standing", "faction_id": "red_oar_crew", "delta": -30}, {"type": "adjust_standing", "faction_id": "millers_watch", "delta": 10}]},
+    {"id": "trg_qs_talk_corrin", "type": "talk", "at": "sp_prisoner_pen", "once": true, "conditions": [{"type": "flag_set", "flag": "ferry_escort_rescued"}, {"type": "flag_unset", "flag": "keystone_obtained"}], "payload": {"npc_id": "npc_prisoner_mason_corrin_ashe"}, "effects": [{"type": "grant_item", "item_id": "item_quarry_keystone"}, {"type": "set_flag", "flag": "keystone_obtained"}]},
+    {"id": "trg_qs_loot_pen_lockbox", "type": "loot", "at": "sp_prisoner_pen", "once": true, "conditions": [{"type": "flag_set", "flag": "ferry_escort_rescued"}], "payload": {"loot_table_id": "loot_pen_lockbox"}, "effects": []},
+    {"id": "trg_qs_talk_marrok", "type": "talk", "at": "sp_captains_gallery", "once": true, "conditions": [{"type": "flag_unset", "flag": "war_band_captain_defeated"}], "payload": {"npc_id": "npc_marrok_iron_tusk"}, "effects": []},
+    {"id": "trg_qs_encounter_captain", "type": "encounter", "at": "sp_captains_gallery", "once": true, "conditions": [{"type": "flag_unset", "flag": "war_band_captain_defeated"}], "payload": {"encounter_id": "enc_qs_war_band_captain"}, "effects": [{"type": "advance_quest", "quest_id": "quest_bramwell_missing_escort", "stage_id": "stage_rope"}]},
+    {"id": "trg_qs_portal_quarry_road", "type": "portal", "at": "sp_quarry_road_entry", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_ironford_market_mill", "target_spawn_point": "sp_quarry_road_gate"}, "effects": []},
+    {"id": "trg_qs_portal_hollow_bank", "type": "portal", "at": "sp_culvert_mouth", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_moss_hollow", "target_spawn_point": "sp_quarry_bank_exit"}, "effects": []},
+    {"id": "trg_qs_portal_lowest_gallery", "type": "portal", "at": "sp_lowest_gallery_shaft", "once": false, "conditions": [{"type": "flag_set", "flag": "war_band_captain_defeated"}], "payload": {"target_zone_id": "zone_flood_gate_vault", "target_spawn_point": "sp_quarry_shaft_bottom"}, "effects": [{"type": "set_flag", "flag": "vault_entered"}, {"type": "unlock_module", "module_id": "mod_flood_gate_vault"}]}
+  ]
+}

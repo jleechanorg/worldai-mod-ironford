@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "file_type": "zone",
+  "id": "zone_moss_hollow",
+  "name": "The Moss Hollow",
+  "module_id": "mod_moss_hollow",
+  "biome_id": "moss_grove",
+  "themes": [],
+  "grid": {"width": 48, "height": 48, "tile_ft": 5},
+  "seed_override": null,
+  "ambience": {"audio_asset_id": "core.audio.grove_birds", "vfx_asset_ids": ["core.vfx.fog_low", "core.vfx.dust_motes"], "light": "dappled_day"},
+  "connected_zones": ["zone_ironford_market_mill", "zone_quarry_stockade"],
+  "spawn_points": [
+    {"id": "sp_town_path_entry", "x": 4, "y": 40, "kind": "portal"},
+    {"id": "sp_warden_ring", "x": 16, "y": 30, "kind": "rest"},
+    {"id": "sp_timber_crew_camp", "x": 30, "y": 36, "kind": "encounter"},
+    {"id": "sp_weir_root_mass", "x": 36, "y": 30, "kind": "point_of_interest"},
+    {"id": "sp_root_bank_low", "x": 40, "y": 18, "kind": "encounter"},
+    {"id": "sp_root_bank_high", "x": 34, "y": 14, "kind": "point_of_interest"},
+    {"id": "sp_shrine_crypt_door", "x": 12, "y": 14, "kind": "encounter"},
+    {"id": "sp_crypt_cistern", "x": 8, "y": 6, "kind": "point_of_interest"},
+    {"id": "sp_quarry_bank_exit", "x": 46, "y": 8, "kind": "portal"}
+  ],
+  "structures": [
+    {"id": "struct_mh_weir_root", "name": "First weir root", "at": "sp_weir_root_mass", "ac": 14, "hp": 30, "count": 1, "breach_rule": "Takes damage from Slashing only. At 0 Hit Points the root is cut."}
+  ],
+  "props": [
+    {"asset_id": "core.props.standing_stone", "x": 16, "y": 29, "label": "Warden ring stone"},
+    {"asset_id": "core.props.oak_tree", "x": 18, "y": 32, "label": "Elder oak"},
+    {"asset_id": "core.props.root_arch", "x": 36, "y": 29, "label": "The first weir root, thick as a mill-shaft"},
+    {"asset_id": "core.props.hollow_trunk", "x": 34, "y": 15, "label": "Hollow trunk on the root crown"},
+    {"asset_id": "core.props.timber_stack", "x": 30, "y": 37, "label": "Guild timber sledge and felled logs"},
+    {"asset_id": "core.props.sarcophagus", "x": 10, "y": 10, "label": "Weir-warden sarcophagus"}
+  ],
+  "npcs": [
+    {"id": "npc_elder_rhoswen_alder", "name": "Elder Rhoswen Alder", "role": "elder of the Moss Hollow Wardens", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Druid", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "alder_01", "condition": null, "text": "The weir is not stone. It is root with stone in it. Cut the root and the stone is only stone, and stone falls."},
+      {"id": "alder_02", "condition": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "text": "Stennet's crew have gone back down the path with their axes on their shoulders instead of in my trees. I don't know what you said. I'm not sure I want to."},
+      {"id": "alder_03", "condition": {"type": "flag_set", "flag": "hollow_roots_cut"}, "text": "You were here. You were here and the root is cut. Go down to your gate. There is nothing left for you in this grove."}
+    ]},
+    {"id": "npc_warden_teague_brackenridge", "name": "Warden Teague Brackenridge", "role": "root-bank warden", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Scout", "at": "sp_root_bank_high", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "teague_01", "condition": null, "text": "War-band's been on the bank three nights. They want the grain store under the roots. They'll climb for it soon. I'd rather they climbed into arrows than into axes."},
+      {"id": "teague_02", "condition": {"type": "encounter_cleared", "encounter_id": "enc_mh_root_bank_goblin_skirmish"}, "text": "The boss ran. Skevv. He'll be on the quarry terraces by morning telling everyone there were twenty of you."}
+    ]},
+    {"id": "npc_foreman_jorah_stennet", "name": "Foreman Jorah Stennet", "role": "Brass Guild timber foreman", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Veteran", "at": "sp_timber_crew_camp", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "stennet_01", "condition": {"type": "flag_unset", "flag": "hollow_truce_brokered"}, "text": "I've got a charter in my coat and eight men who haven't eaten since the ferry went down with their wages on it. I don't like this any more than the old woman does. Liking doesn't come into it."},
+      {"id": "stennet_02", "condition": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "text": "Tell Crane I'll be at the Kettle when he wants to pay us. Tell him to bring coin, not a charter."}
+    ]},
+    {"id": "npc_oswin", "name": "Oswin", "role": "surveyor in exile", "faction_id": "millers_watch", "companion_id": "comp_oswin", "stat_block": "Mage Apprentice", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.elf_wizard_02", "dialogue_beats": [
+      {"id": "oswin_zone_01", "condition": {"type": "flag_unset", "flag": "oswin_recruited"}, "text": "You're from the ferry. You'll have heard the hum by now, or you'd not have come this far up. Sit. I have a confession and a map, and they're the same thing."}
+    ]},
+    {"id": "npc_skevv", "name": "Skevv", "role": "goblin war-band boss", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Goblin Boss", "at": "sp_root_bank_low", "portrait_asset_id": "core.portraits.goblin_set", "dialogue_beats": [
+      {"id": "skevv_01", "condition": null, "text": "Grain's under the roots. Roots are wood. Skevv has axes. Skevv don't see the problem."}
+    ]}
+  ],
+  "triggers": [
+    {"id": "trg_mh_talk_alder", "type": "talk", "at": "sp_warden_ring", "once": false, "conditions": [{"type": "flag_unset", "flag": "hollow_roots_cut"}], "payload": {"npc_id": "npc_elder_rhoswen_alder"}, "effects": []},
+    {"id": "trg_mh_talk_teague", "type": "talk", "at": "sp_root_bank_high", "once": false, "conditions": [], "payload": {"npc_id": "npc_warden_teague_brackenridge"}, "effects": []},
+    {"id": "trg_mh_talk_stennet", "type": "talk", "at": "sp_timber_crew_camp", "once": false, "conditions": [], "payload": {"npc_id": "npc_foreman_jorah_stennet"}, "effects": []},
+    {"id": "trg_mh_talk_oswin", "type": "talk", "at": "sp_warden_ring", "once": true, "conditions": [{"type": "flag_set", "flag": "brass_hum_heard"}, {"type": "flag_unset", "flag": "oswin_recruited"}], "payload": {"npc_id": "npc_oswin"}, "effects": [{"type": "recruit_companion", "companion_id": "comp_oswin"}, {"type": "set_flag", "flag": "oswin_recruited"}, {"type": "advance_quest", "quest_id": "quest_oswin_key_chart", "stage_id": "stage_crypt"}]},
+    {"id": "trg_mh_talk_skevv", "type": "talk", "at": "sp_root_bank_low", "once": false, "conditions": [{"type": "flag_unset", "flag": "quarry_truce_signed"}], "payload": {"npc_id": "npc_skevv"}, "effects": []},
+    {"id": "trg_mh_encounter_timber_standoff", "type": "encounter", "at": "sp_timber_crew_camp", "once": true, "conditions": [{"type": "flag_unset", "flag": "hollow_truce_brokered"}, {"type": "flag_unset", "flag": "hollow_roots_cut"}], "payload": {"encounter_id": "enc_mh_guild_timber_crew_standoff"}, "effects": []},
+    {"id": "trg_mh_weir_root_guild", "type": "weir_protection", "at": "sp_weir_root_mass", "once": true, "conditions": [], "payload": {"encounter_id": "enc_mh_guild_timber_crew_standoff", "structure_id": "struct_mh_weir_root", "breach_flag": "hollow_roots_cut", "protected_flag": "hollow_truce_brokered"}, "effects": [{"type": "set_flag", "flag": "quarry_road_open"}]},
+    {"id": "trg_mh_encounter_root_bank", "type": "encounter", "at": "sp_root_bank_low", "once": true, "conditions": [], "payload": {"encounter_id": "enc_mh_root_bank_goblin_skirmish"}, "effects": []},
+    {"id": "trg_mh_weir_root_goblins", "type": "weir_protection", "at": "sp_weir_root_mass", "once": true, "conditions": [], "payload": {"encounter_id": "enc_mh_root_bank_goblin_skirmish", "structure_id": "struct_mh_weir_root", "breach_flag": "weir_upper_damaged", "protected_flag": null}, "effects": []},
+    {"id": "trg_mh_door_crypt", "type": "door", "at": "sp_shrine_crypt_door", "once": false, "conditions": [], "payload": {"target_spawn_point": "sp_crypt_cistern", "locked": true, "key_item_id": null, "lock_dc": 14}, "effects": []},
+    {"id": "trg_mh_encounter_crypt", "type": "encounter", "at": "sp_shrine_crypt_door", "once": true, "conditions": [], "payload": {"encounter_id": "enc_mh_shrine_crypt_skeletons"}, "effects": []},
+    {"id": "trg_mh_loot_cistern", "type": "loot", "at": "sp_crypt_cistern", "once": true, "conditions": [{"type": "encounter_cleared", "encounter_id": "enc_mh_shrine_crypt_skeletons"}], "payload": {"loot_table_id": "loot_cistern_drift"}, "effects": [{"type": "advance_quest", "quest_id": "quest_oswin_key_chart", "stage_id": "stage_margins"}]},
+    {"id": "trg_mh_chest_warden_cache", "type": "chest", "at": "sp_warden_ring", "once": true, "conditions": [{"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}], "payload": {"loot_table_id": "loot_warden_cache", "locked": false, "key_item_id": null, "lock_dc": null}, "effects": []},
+    {"id": "trg_mh_portal_town_path", "type": "portal", "at": "sp_town_path_entry", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_ironford_market_mill", "target_spawn_point": "sp_hollow_path_gate"}, "effects": []},
+    {"id": "trg_mh_portal_quarry_bank", "type": "portal", "at": "sp_quarry_bank_exit", "once": false, "conditions": [{"type": "flag_set", "flag": "quarry_road_open"}], "payload": {"target_zone_id": "zone_quarry_stockade", "target_spawn_point": "sp_culvert_mouth"}, "effects": [{"type": "unlock_module", "module_id": "mod_quarry_stockade"}]}
+  ]
+}

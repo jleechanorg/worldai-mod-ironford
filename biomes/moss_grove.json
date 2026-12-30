@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "file_type": "biome",
+  "id": "moss_grove",
+  "name": "Moss Grove",
+  "themes": [],
+  "description": "An old riverside grove where the roots run thicker than the trunks and hold the weir together. Moss on everything, standing water in the low places, and light that comes through in coins.",
+  "palette": {"primary": "#3f5a3a", "secondary": "#6b7d4f", "accent": "#a8b86a", "water": "#2f4e4a", "shadow": "#1e2a1c", "highlight": "#cfd9a8"},
+  "terrain": {
+    "tiles": {
+      "moss": "core.tiles.moss_turf",
+      "root_mass": "core.tiles.root_mass",
+      "mud": "core.tiles.mud_bank",
+      "standing_water": "core.tiles.shallow_water",
+      "crypt_stone": "core.tiles.dark_stone"
+    },
+    "weights": {"moss": 0.40, "root_mass": 0.22, "mud": 0.16, "standing_water": 0.14, "crypt_stone": 0.08},
+    "difficult_terrain": ["mud", "standing_water", "root_mass"],
+    "impassable": []
+  },
+  "props": {
+    "density_per_100_tiles": 11,
+    "min_spacing_tiles": 2,
+    "set": [
+      {"asset_id": "core.props.oak_tree", "weight": 0.30, "cover": "three_quarters", "on_terrain": ["moss", "root_mass"]},
+      {"asset_id": "core.props.root_arch", "weight": 0.25, "cover": "half", "on_terrain": ["root_mass", "mud"]},
+      {"asset_id": "core.props.hollow_trunk", "weight": 0.15, "cover": "three_quarters", "on_terrain": ["moss", "root_mass"]},
+      {"asset_id": "core.props.standing_stone", "weight": 0.15, "cover": "half", "on_terrain": ["moss"]},
+      {"asset_id": "core.props.boulder", "weight": 0.15, "cover": "three_quarters", "on_terrain": ["mud", "standing_water", "crypt_stone"]}
+    ]
+  },
+  "cover_rules": {"half": ["core.props.root_arch", "core.props.standing_stone", "core.props.sarcophagus"], "three_quarters": ["core.props.oak_tree", "core.props.hollow_trunk", "core.props.boulder"], "full": ["crypt_pillar"]},
+  "elevation_rules": {"levels": 3, "step_ft": 5, "max_slope_per_tile": 1, "cliff_edges": false, "high_ground_bias": 0.25, "high_ground_terrain": ["root_mass"], "low_ground_terrain": ["mud", "standing_water"]},
+  "water_rules": {"shallow_is_difficult_terrain": true, "deep_requires_swim": false, "current_direction": "none", "current_push_ft": 0, "flood_capable": true, "flood_fills_terrain": ["mud", "moss"]},
+  "road_rules": {"enabled": true, "width_tiles": 1, "terrain": "moss", "connects_spawn_points": true, "curviness": 0.55, "avoid_terrain": ["standing_water"]},
+  "seed": {"default": 63229, "hash": "fnv1a32", "rng": "pcg32", "chunk_size_tiles": 16, "derivation": "fnv1a32(biome_id + ':' + zone_id + ':' + str(seed) + ':' + str(chunk_x) + ':' + str(chunk_y))"}
+}

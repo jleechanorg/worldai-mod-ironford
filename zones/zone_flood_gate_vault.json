@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "file_type": "zone",
+  "id": "zone_flood_gate_vault",
+  "name": "The Flood-Gate Vault",
+  "module_id": "mod_flood_gate_vault",
+  "biome_id": "brass_vault",
+  "themes": ["mind_demon"],
+  "grid": {"width": 48, "height": 56, "tile_ft": 5},
+  "seed_override": 770013,
+  "ambience": {"audio_asset_id": "core.audio.vault_hum", "vfx_asset_ids": ["core.vfx.brass_resonance", "core.vfx.water_ripple"], "light": "brass_glow_dim"},
+  "connected_zones": ["zone_quarry_stockade"],
+  "spawn_points": [
+    {"id": "sp_quarry_shaft_bottom", "x": 24, "y": 52, "kind": "portal"},
+    {"id": "sp_dry_gallery", "x": 14, "y": 46, "kind": "rest"},
+    {"id": "sp_counterweight_hall", "x": 24, "y": 38, "kind": "encounter"},
+    {"id": "sp_bronze_pipes", "x": 38, "y": 40, "kind": "point_of_interest"},
+    {"id": "sp_sluice_arena_floor", "x": 24, "y": 24, "kind": "encounter"},
+    {"id": "sp_sluice_arena_wheel", "x": 24, "y": 16, "kind": "point_of_interest"},
+    {"id": "sp_brass_gate_antechamber", "x": 24, "y": 10, "kind": "encounter"},
+    {"id": "sp_cantor_dais", "x": 24, "y": 4, "kind": "point_of_interest"}
+  ],
+  "structures": [
+    {"id": "struct_fv_lower_sluice", "name": "Lower sluice crack", "at": "sp_sluice_arena_floor", "ac": 15, "hp": 40, "count": 1, "breach_rule": "Bracing requires Maren, the brace-pins, and the keystone. The structure is not attacked by enemies; it fails only if the water reaches level 4 before it is braced."}
+  ],
+  "props": [
+    {"asset_id": "core.props.counterweight_chain", "x": 20, "y": 38, "label": "Counterweight chain, eleven feet of brass links"},
+    {"asset_id": "core.props.counterweight_chain", "x": 28, "y": 38, "label": "Counterweight chain"},
+    {"asset_id": "core.props.brass_pipe", "x": 38, "y": 40, "label": "Bronze pipe bank"},
+    {"asset_id": "core.props.sluice_wheel", "x": 24, "y": 16, "label": "Counterweight wheel"},
+    {"asset_id": "core.props.bell_frame", "x": 24, "y": 4, "label": "The Cantor's dais, hung with bell-frames"},
+    {"asset_id": "core.props.brass_pillar", "x": 18, "y": 10, "label": "Gate buttress"},
+    {"asset_id": "core.props.brass_pillar", "x": 30, "y": 10, "label": "Gate buttress"},
+    {"asset_id": "core.props.iron_grate", "x": 24, "y": 2, "label": "The brass flood-gate"}
+  ],
+  "npcs": [
+    {"id": "npc_drowned_wardens_echo", "name": "The Drowned Wardens' Echo", "role": "a voice in the bronze pipes", "faction_id": null, "companion_id": null, "stat_block": null, "at": "sp_bronze_pipes", "portrait_asset_id": null, "dialogue_beats": [
+      {"id": "echo_01", "condition": null, "text": "The pipes speak in a dam-keeper's voice forty years dead: a gauge reading, a date, a gauge reading, a date. Then, once, in a different voice: do not let them have this."},
+      {"id": "echo_02", "condition": {"type": "flag_set", "flag": "crypt_cleansed"}, "text": "The readings stop. The pipe says one word in a voice the party recognises from the crypt, and the word is the name none of them knew."}
+    ]},
+    {"id": "npc_the_hollow_cantor", "name": "The Hollow Cantor", "role": "arch mind demon of the vault", "faction_id": null, "companion_id": null, "stat_block": "the_hollow_cantor", "at": "sp_cantor_dais", "portrait_asset_id": null, "dialogue_beats": [
+      {"id": "cantor_01", "condition": {"type": "flag_unset", "flag": "cantor_defeated"}, "text": "It speaks without a mouth, in a voice each listener knows. 'You have carried my toll this far. Open the gate and the river carries it the rest of the way. Refuse, and I will ask the others.'"},
+      {"id": "cantor_02", "condition": {"type": "flag_set", "flag": "lower_sluice_braced"}, "text": "'The priestess has stopped my water. Stopped, not ended. Nothing down here is ended. Ask the wardens in the pipes.'"}
+    ]}
+  ],
+  "visiting_npcs": [
+    {"npc_id": "npc_factor_aldous_crane", "at": "sp_brass_gate_antechamber", "condition": {"type": "flag_unset", "flag": "guild_ledger_exposed"}, "note": "Crane follows the party down if his charter is still worth something."},
+    {"npc_id": "npc_captain_idrenne_vosk", "at": "sp_brass_gate_antechamber", "condition": {"type": "flag_unset", "flag": "vosk_defeated"}, "note": "Vosk follows if she is alive, as ally under truce or as a conditional wave."},
+    {"npc_id": "npc_reeve_corwen_ashby", "at": "sp_brass_gate_antechamber", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "note": "Ashby comes down with the Watch if the party has earned it."}
+  ],
+  "triggers": [
+    {"id": "trg_fv_chest_dry_gallery", "type": "chest", "at": "sp_dry_gallery", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_dry_gallery_cache", "locked": true, "key_item_id": null, "lock_dc": 14}, "effects": []},
+    {"id": "trg_fv_ambush_counterweight_hall", "type": "ambush", "at": "sp_counterweight_hall", "once": true, "conditions": [{"type": "flag_unset", "flag": "counterweight_hall_cleared"}], "payload": {"encounter_id": "enc_fv_counterweight_hall_choir", "perception_dc": 14}, "effects": []},
+    {"id": "trg_fv_talk_echo", "type": "talk", "at": "sp_bronze_pipes", "once": false, "conditions": [{"type": "flag_set", "flag": "counterweight_hall_cleared"}], "payload": {"npc_id": "npc_drowned_wardens_echo"}, "effects": []},
+    {"id": "trg_fv_loot_pipe_bank", "type": "loot", "at": "sp_bronze_pipes", "once": true, "conditions": [{"type": "flag_set", "flag": "counterweight_hall_cleared"}], "payload": {"loot_table_id": "loot_pipe_bank_drift"}, "effects": []},
+    {"id": "trg_fv_encounter_sluice_arena", "type": "encounter", "at": "sp_sluice_arena_floor", "once": true, "conditions": [{"type": "flag_set", "flag": "counterweight_hall_cleared"}], "payload": {"encounter_id": "enc_fv_rising_water_sluice"}, "effects": []},
+    {"id": "trg_fv_weir_lower_sluice", "type": "weir_protection", "at": "sp_sluice_arena_floor", "once": true, "conditions": [{"type": "companion_in_party", "companion_id": "comp_maren"}, {"type": "item_held", "item_id": "item_brace_pins"}, {"type": "item_held", "item_id": "item_quarry_keystone"}], "payload": {"encounter_id": "enc_fv_rising_water_sluice", "structure_id": "struct_fv_lower_sluice", "breach_flag": "weir_upper_damaged", "protected_flag": "lower_sluice_braced"}, "effects": []},
+    {"id": "trg_fv_door_antechamber", "type": "door", "at": "sp_sluice_arena_wheel", "once": false, "conditions": [{"type": "encounter_cleared", "encounter_id": "enc_fv_rising_water_sluice"}], "payload": {"target_spawn_point": "sp_brass_gate_antechamber", "locked": true, "key_item_id": "item_brass_sluice_key", "lock_dc": null}, "effects": []},
+    {"id": "trg_fv_talk_cantor", "type": "talk", "at": "sp_cantor_dais", "once": true, "conditions": [{"type": "flag_unset", "flag": "cantor_defeated"}], "payload": {"npc_id": "npc_the_hollow_cantor"}, "effects": []},
+    {"id": "trg_fv_encounter_finale", "type": "encounter", "at": "sp_brass_gate_antechamber", "once": true, "conditions": [{"type": "flag_unset", "flag": "cantor_defeated"}, {"type": "flag_unset", "flag": "sluice_opened"}], "payload": {"encounter_id": "enc_fv_hollow_cantor_finale"}, "effects": [{"type": "advance_quest", "quest_id": "quest_oswin_key_chart", "stage_id": "stage_lever"}]},
+    {"id": "trg_fv_portal_quarry_shaft", "type": "portal", "at": "sp_quarry_shaft_bottom", "once": false, "conditions": [], "payload": {"target_zone_id": "zone_quarry_stockade", "target_spawn_point": "sp_lowest_gallery_shaft"}, "effects": []}
+  ]
+}
