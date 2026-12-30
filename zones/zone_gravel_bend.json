@@ -2,7 +2,7 @@
   "schema_version": 1,
   "file_type": "zone",
   "id": "zone_gravel_bend",
-  "name": "The Gravel Bend",
+  "name": "Driftbank",
   "module_id": "mod_gravel_bend",
   "biome_id": "river_gorge",
   "themes": [],
@@ -40,17 +40,17 @@
       {"id": "dunstan_01", "condition": null, "text": "Forty years on this water. I know every rock between here and the weir. We didn't hit a rock. The rudder went."},
       {"id": "dunstan_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "My rudder man? Pell? He's been with me three seasons. He was on the bank before we struck. I thought he'd jumped. I thought he was a coward. I'd give a lot to have been right."}
     ]},
-    {"id": "npc_bramwell", "name": "Bramwell", "role": "river-guard sergeant", "faction_id": "millers_watch", "companion_id": "comp_bramwell", "stat_block": "Veteran", "at": "sp_wreck_forecastle", "portrait_asset_id": "core.portraits.human_fighter_02", "dialogue_beats": [
+    {"id": "npc_bramwell", "name": "Willem", "role": "river-guard sergeant", "faction_id": "millers_watch", "companion_id": "comp_bramwell", "stat_block": "Veteran", "at": "sp_wreck_forecastle", "portrait_asset_id": "core.portraits.human_fighter_02", "dialogue_beats": [
       {"id": "bramwell_zone_01", "condition": {"type": "flag_unset", "flag": "scavengers_dealt_with"}, "text": "Get the ones on the gravel behind you. I've got the stair. I've had the stair for an hour. I can have it for one more."}
     ]},
-    {"id": "npc_tamsin", "name": "Tamsin", "role": "ferry purser", "faction_id": null, "companion_id": "comp_tamsin", "stat_block": "Spy", "at": "sp_landing_shallows", "portrait_asset_id": "core.portraits.halfling_rogue_01", "dialogue_beats": [
+    {"id": "npc_tamsin", "name": "Peg", "role": "ferry purser", "faction_id": null, "companion_id": "comp_tamsin", "stat_block": "Spy", "at": "sp_landing_shallows", "portrait_asset_id": "core.portraits.halfling_rogue_01", "dialogue_beats": [
       {"id": "tamsin_zone_01", "condition": {"type": "flag_unset", "flag": "scavengers_dealt_with"}, "text": "If you're with Adley I'm not here. If you're not with Adley, I'm still not here until he's gone."}
     ]},
     {"id": "npc_rook_adley", "name": "Rook Adley", "role": "scavenger leader", "faction_id": null, "companion_id": null, "stat_block": "Thug", "at": "sp_wreck_forecastle", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
       {"id": "adley_01", "condition": null, "text": "Wreck's fair salvage. Survivors aren't. We haven't touched one. Ask them."}
     ]},
     {"id": "npc_goblin_scout_nib", "name": "Nib", "role": "goblin scout runner", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Goblin Minion", "at": "sp_flooded_ford_east", "portrait_asset_id": "core.portraits.goblin_set", "dialogue_beats": [
-      {"id": "nib_01", "condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "text": "You paid. Nib remembers who paid. Crew says marched the guards up to the pit alive. Nib saw. Nib counts good."},
+      {"id": "nib_01", "condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "text": "You paid. Nib remembers who paid. Barge Men say marched the guards up to the pit alive. Nib saw. Nib counts good."},
       {"id": "nib_02", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "Told Brannoc you paid fair. Brannoc don't listen to Nib. Brannoc listened this time."}
     ]}
   ],

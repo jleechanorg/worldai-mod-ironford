@@ -1,8 +1,8 @@
-# The Toll of Ironford — Free Community Mod (SRD 5.2.1)
+# Alder Weir — Free Community Mod (SRD 5.2.1)
 
 An original, open-source, Act-1-scale tactical RPG campaign for **WorldAI Battler**, built strictly on **SRD 5.2.1 (CC-BY-4.0)** mechanics with **100% original** characters, factions, story, maps, and art plans.
 
-A river ferry wrecks below the cliffside mill town of Ironford during the spring thaw. A buried brass flood-gate under the gorge begins to hum. Three factions race for the grove, the quarry, and the sluice. A party of four climbs from level 1 to level 5 across five hubs, sixteen tactical encounters, three infiltration routes, four companion arcs, and three endings.
+A river ferry wrecks below the cliffside mill town of Alder during the spring thaw. A buried brass flood-gate under the gorge begins to hum. Three factions race for the grove, the quarry, and the sluice. A party of four climbs from level 1 to level 5 across five hubs, sixteen tactical encounters, three infiltration routes, four companion arcs, and three endings.
 
 ## Quickstart
 
@@ -18,7 +18,7 @@ The validator needs only the Python 3 standard library. It must print `VALIDATIO
 ## Install
 
 1. Copy this folder into `mods/ironford/` of a compatible WorldAI Battler build.
-2. In the mod selection screen, enable `ironford-srd-act1`. The mod ships with `enabled_by_default: false` and does not load until you turn it on.
+2. In the mod selection screen, enable `ironford-srd-act1` (the mod id is an internal key and does not change with the display name). The mod ships with `enabled_by_default: false` and does not load until you turn it on.
 3. Start a new campaign and choose one of the three starting hooks from `campaign.json`.
 
 The mod is data-only. It contains no executable game code and no binary art or audio. Everything visual and audible is referenced by key into the core WorldAI Battler asset packs (see [`ASSETS.md`](./ASSETS.md)).
@@ -29,10 +29,10 @@ The mod is data-only. It contains no executable game code and no binary art or a
 |---|---|
 | `mod.json` | Mod manifest (`schema_version: 1`, `enabled_by_default: false`) |
 | `campaign.json` | Overview, SRD license metadata, factions, four acts, three endings, starting hooks, story flags, key items, antagonists |
-| `modules.json` | The five hub modules: Gravel Bend, Ironford Market & Mill, The Moss Hollow, The Quarry Stockade, The Flood-Gate Vault |
+| `modules.json` | The five hub modules: Driftbank, Alder Market & Mill, Reedbank, The Timber Yard, The Drain Works |
 | `encounters.json` | Sixteen tactical encounters, the SRD stat-block table, three original mind-demon stat blocks in SRD terms, loot tables |
-| `companion_stories.json` | Bramwell, Tamsin, Maren, Oswin: builds, recruitment, personal quests, dialogue beats, faction reactions, banter |
-| `factions.json` | The Millers' Watch & Moss Hollow Wardens, the Red Oar Crew & Goblin War-Bands, the Brass Guild: standings, triggers, ending effects |
+| `companion_stories.json` | Willem, Peg, Berta, Cedric: builds, recruitment, personal quests, dialogue beats, faction reactions, banter |
+| `factions.json` | The Town Militia & Reedbank Wardens, the Barge Men & Goblin War-Bands, the Bank of Ost: standings, triggers, ending effects |
 | `zones/*.json` | One data-driven zone per hub: grid, spawn points, NPCs, props, structures, and triggers (talk, chest, door, loot, portal, ambush, encounter, weir_protection) |
 | `biomes/*.json` | Five deterministic procedural biome configs: `river_gorge`, `cliff_town`, `moss_grove`, `limestone_quarry`, `brass_vault` |
 | `asset_licenses.json` | Asset-reuse manifest: core pack keys referenced, zero binaries committed, optional new-art candidates awaiting approval |
@@ -48,11 +48,11 @@ The mod is data-only. It contains no executable game code and no binary art or a
 - **Levels 1 to 5**, milestone leveling, party of four.
 - **Five hubs** with their own biomes and zone files.
 - **Sixteen encounters**, each tagged for terrain, cover, and elevation, and flagged as negotiable, stealth, combat, ambush, or boss. Fourteen can be resolved by fighting; seven can be talked down; six can be bypassed with stealth.
-- **Three infiltration routes** into The Quarry Stockade: parley at the gate, the drainage culvert, or the terrace wall.
+- **Three infiltration routes** into The Timber Yard: parley at the gate, the drainage culvert, or the terrace wall.
 - **Three endings**: Hold the Weir, Share the Quarry, Break the Seal, selected by story flags and faction standing.
 - **Four companions** with personal quests that cross the main plot: a missing escort, a water-stained ledger, a cracked sluice, a hidden key-chart.
 - **Rising-water arenas** in the vault whose pace depends on what the party protected earlier.
-- **Original mind demons**: The Hollow Cantor and its choir wear cracked porcelain-and-brass masks and hollow tuning-fork crowns over ringing bronze ribcages of smooth rigid plates. Their abilities are Resonant Whisper, Bell-Crack Pulse, and Oath-Toll, written entirely with SRD saving throws, damage types, and conditions.
+- **Original mind demons**: The Choirman and its choir wear cracked porcelain-and-brass masks and hollow tuning-fork crowns over ringing bronze ribcages of smooth rigid plates. Their abilities are Called Name, Shatter Note, and Broken Promise, written entirely with SRD saving throws, damage types, and conditions.
 
 ## Licensing and Attribution
 
@@ -77,9 +77,9 @@ Pull requests that break any of these rules will be declined. Run the validator 
 | Milestone | Version | Status |
 |---|---|---|
 | M1 — Manifest & Schema | 0.1.0 | Done |
-| M2 — Vertical Slice (Gravel Bend) | 0.2.0 | Data complete in this repository |
+| M2 — Vertical Slice (Driftbank) | 0.2.0 | Data complete in this repository |
 | M3 — Town & Factions | 0.3.0 | Data complete in this repository |
-| M4 — Quarry Stockade | 0.4.0 | Data complete in this repository |
+| M4 — Timber Yard | 0.4.0 | Data complete in this repository |
 | M5 — Vault Finale | 1.0.0 | Data complete in this repository; end-to-end automated playtest in the game client is pending |
 
 The `mod.json` version stays at `0.1.0` until the pack has been loaded and played through in a WorldAI Battler build. Nothing in this repository has yet been verified inside the game client; the validator proves the data is internally consistent, not that it is fun.

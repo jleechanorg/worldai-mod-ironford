@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate The Toll of Ironford mod pack.
+"""Validate the Alder Weir mod pack.
 
 Standard library only. Run from anywhere:
 
@@ -147,6 +147,24 @@ MIND_DEMON_BANNED_TERMS: List[str] = [
     "ship", "ships", "nautiloid", "hull", "hulls", "sail", "sails", "deck",
     "decks", "helm", "vessel", "vessels", "mast", "masts", "keel",
 ]
+
+# Retired display names from earlier drafts. They may survive only inside
+# internal ids (lowercase tokens such as comp_bramwell or zone_gravel_bend,
+# which are kept stable for save compatibility) and never in player-facing
+# text or documentation prose. Matched case-insensitively as whole words.
+RETIRED_DISPLAY_NAMES: List[str] = [
+    "the toll of ironford", "ironford", "gravel bend", "copper kettle",
+    "moss hollow", "quarry stockade", "flood-gate vault", "millers' watch",
+    "millers watch", "the watch", "red oar crew", "red oar", "brass guild",
+    "bramwell", "tamsin", "maren", "oswin", "hollow cantor", "cantor",
+    "resonant whisper", "bell-crack pulse", "oath-toll", "wendeline",
+]
+
+# A string that is only an internal token: lowercase, digits, and id
+# punctuation, no spaces. These are never shown to players.
+ID_LIKE_RE = re.compile(r"^[a-z0-9_.:/+-]+$")
+MD_CODE_RE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
+MD_URL_RE = re.compile(r"https?://\S+")
 
 # Placeholder and unfinished-work markers. Scanned in every content file.
 PLACEHOLDER_PATTERNS: List[str] = [
@@ -698,8 +716,8 @@ def check_campaign(mod: Mod, idx: Index) -> List[str]:
     cantor = next((a for a in camp.get("antagonists", []) if a.get("id") == "antag_hollow_cantor"), None)
     if cantor is None:
         errors.append(f"{w}: antagonist 'antag_hollow_cantor' is required")
-    elif set(cantor.get("abilities", [])) != {"Resonant Whisper", "Bell-Crack Pulse", "Oath-Toll"}:
-        errors.append(f"{w}: The Hollow Cantor must have exactly Resonant Whisper, Bell-Crack Pulse, and Oath-Toll")
+    elif set(cantor.get("abilities", [])) != {"Called Name", "Shatter Note", "Broken Promise"}:
+        errors.append(f"{w}: The Choirman must have exactly Called Name, Shatter Note, and Broken Promise")
     return errors
 
 
@@ -1237,7 +1255,7 @@ def check_encounters(mod: Mod, idx: Index) -> List[str]:
     names = set()
     for sb in original.values():
         names |= {a.get("name") for a in sb.get("actions", [])}
-    for ability in ("Resonant Whisper", "Bell-Crack Pulse", "Oath-Toll"):
+    for ability in ("Called Name", "Shatter Note", "Broken Promise"):
         if ability not in names:
             errors.append(f"{w}: no original stat block has the ability '{ability}'")
     for sid, sb in original.items():
@@ -1248,7 +1266,7 @@ def check_encounters(mod: Mod, idx: Index) -> List[str]:
         errors.append(f"{w}: the finale encounter 'enc_fv_hollow_cantor_finale' is required")
     else:
         if not any(en.get("stat_block") == "the_hollow_cantor" for en in finale.get("enemies", [])):
-            errors.append(f"{w}: the finale must field the_hollow_cantor")
+            errors.append(f"{w}: the finale must field the_hollow_cantor (The Choirman)")
         if not any(h.get("type") == "rising_water" for h in finale.get("hazards", [])):
             errors.append(f"{w}: the finale must have a rising_water hazard")
     return errors
@@ -1263,10 +1281,10 @@ def check_companions(mod: Mod, idx: Index) -> List[str]:
     companions = comp.get("companions", [])
     if len(companions) != 4:
         errors.append(f"{w}: exactly four companions are required")
-    expected = {("Bramwell", "Human", "Fighter"), ("Tamsin", "Halfling", "Rogue"), ("Maren", "Dwarf", "Cleric"), ("Oswin", "Elf", "Wizard")}
+    expected = {("Willem", "Human", "Fighter"), ("Peg", "Halfling", "Rogue"), ("Berta", "Dwarf", "Cleric"), ("Cedric", "Elf", "Wizard")}
     found = {(c.get("name"), c.get("species"), c.get("class")) for c in companions}
     if found != expected:
-        errors.append(f"{w}: companions must be Bramwell (Human Fighter), Tamsin (Halfling Rogue), Maren (Dwarf Cleric), Oswin (Elf Wizard)")
+        errors.append(f"{w}: companions must be Willem (Human Fighter), Peg (Halfling Rogue), Berta (Dwarf Cleric), Cedric (Elf Wizard)")
     speakers = set(idx.npcs) | set(idx.companions) | {"player"}
     for i, c in enumerate(companions):
         cw = f"{w}:companions[{i}]({c.get('id')})"
@@ -1895,6 +1913,24 @@ def check_hygiene(mod: Mod, idx: Index) -> List[str]:
             m = pat.search(text)
             if m:
                 errors.append(f"{rel}: contains placeholder marker '{m.group(0)}'")
+    # Retired display names: every non-id string in JSON, and markdown prose
+    # with code spans, fenced blocks, and URLs removed.
+    retired = [(term, word_regex(term)) for term in RETIRED_DISPLAY_NAMES]
+    for rel, data in mod.files.items():
+        for path, text in walk_strings(data):
+            if ID_LIKE_RE.match(text):
+                continue
+            for term, pat in retired:
+                if pat.search(text):
+                    errors.append(f"{rel}: retired display name '{term}' at {path}")
+    for rel in CONTENT_DOCS:
+        text = mod.raw.get(rel)
+        if text is None:
+            continue
+        prose = MD_URL_RE.sub(" ", MD_CODE_RE.sub(" ", text))
+        for term, pat in retired:
+            if pat.search(prose):
+                errors.append(f"{rel}: retired display name '{term}' in documentation prose")
     # Mind demon scope: any dict with theme == mind_demon, or 'mind_demon' in its
     # themes/tags, and everything nested under it. Also every encounter whose
     # enemies include an original (mind demon) stat block.
@@ -1931,7 +1967,7 @@ def check_docs(mod: Mod) -> List[str]:
         if not os.path.exists(os.path.join(mod.root, rel)):
             errors.append(f"{rel}: required documentation file is missing")
     readme = mod.raw.get("README.md", "")
-    for needle in ("SRD 5.2.1", "CC-BY-4.0", "MIT", "enabled_by_default"):
+    for needle in ("SRD 5.2.1", "CC-BY-4.0", "MIT", "enabled_by_default", "Alder Weir"):
         if needle not in readme:
             errors.append(f"README.md: must mention '{needle}'")
     api = mod.raw.get("API.md", "")

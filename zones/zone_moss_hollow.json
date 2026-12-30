@@ -2,7 +2,7 @@
   "schema_version": 1,
   "file_type": "zone",
   "id": "zone_moss_hollow",
-  "name": "The Moss Hollow",
+  "name": "Reedbank",
   "module_id": "mod_moss_hollow",
   "biome_id": "moss_grove",
   "themes": [],
@@ -29,11 +29,11 @@
     {"asset_id": "core.props.oak_tree", "x": 18, "y": 32, "label": "Elder oak"},
     {"asset_id": "core.props.root_arch", "x": 36, "y": 29, "label": "The first weir root, thick as a mill-shaft"},
     {"asset_id": "core.props.hollow_trunk", "x": 34, "y": 15, "label": "Hollow trunk on the root crown"},
-    {"asset_id": "core.props.timber_stack", "x": 30, "y": 37, "label": "Guild timber sledge and felled logs"},
+    {"asset_id": "core.props.timber_stack", "x": 30, "y": 37, "label": "Bank timber sledge and felled logs"},
     {"asset_id": "core.props.sarcophagus", "x": 10, "y": 10, "label": "Weir-warden sarcophagus"}
   ],
   "npcs": [
-    {"id": "npc_elder_rhoswen_alder", "name": "Elder Rhoswen Alder", "role": "elder of the Moss Hollow Wardens", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Druid", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+    {"id": "npc_elder_rhoswen_alder", "name": "Elder Rhoswen Marsh", "role": "elder of the Reedbank Wardens", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Druid", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
       {"id": "alder_01", "condition": null, "text": "The weir is not stone. It is root with stone in it. Cut the root and the stone is only stone, and stone falls."},
       {"id": "alder_02", "condition": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "text": "Stennet's crew have gone back down the path with their axes on their shoulders instead of in my trees. I don't know what you said. I'm not sure I want to."},
       {"id": "alder_03", "condition": {"type": "flag_set", "flag": "hollow_roots_cut"}, "text": "You were here. You were here and the root is cut. Go down to your gate. There is nothing left for you in this grove."}
@@ -42,11 +42,11 @@
       {"id": "teague_01", "condition": null, "text": "War-band's been on the bank three nights. They want the grain store under the roots. They'll climb for it soon. I'd rather they climbed into arrows than into axes."},
       {"id": "teague_02", "condition": {"type": "encounter_cleared", "encounter_id": "enc_mh_root_bank_goblin_skirmish"}, "text": "The boss ran. Skevv. He'll be on the quarry terraces by morning telling everyone there were twenty of you."}
     ]},
-    {"id": "npc_foreman_jorah_stennet", "name": "Foreman Jorah Stennet", "role": "Brass Guild timber foreman", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Veteran", "at": "sp_timber_crew_camp", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+    {"id": "npc_foreman_jorah_stennet", "name": "Foreman Jorah Stennet", "role": "Bank of Ost timber foreman", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Veteran", "at": "sp_timber_crew_camp", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
       {"id": "stennet_01", "condition": {"type": "flag_unset", "flag": "hollow_truce_brokered"}, "text": "I've got a charter in my coat and eight men who haven't eaten since the ferry went down with their wages on it. I don't like this any more than the old woman does. Liking doesn't come into it."},
       {"id": "stennet_02", "condition": {"type": "flag_set", "flag": "hollow_truce_brokered"}, "text": "Tell Crane I'll be at the Kettle when he wants to pay us. Tell him to bring coin, not a charter."}
     ]},
-    {"id": "npc_oswin", "name": "Oswin", "role": "surveyor in exile", "faction_id": "millers_watch", "companion_id": "comp_oswin", "stat_block": "Mage Apprentice", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.elf_wizard_02", "dialogue_beats": [
+    {"id": "npc_oswin", "name": "Cedric", "role": "surveyor in exile", "faction_id": "millers_watch", "companion_id": "comp_oswin", "stat_block": "Mage Apprentice", "at": "sp_warden_ring", "portrait_asset_id": "core.portraits.elf_wizard_02", "dialogue_beats": [
       {"id": "oswin_zone_01", "condition": {"type": "flag_unset", "flag": "oswin_recruited"}, "text": "You're from the ferry. You'll have heard the hum by now, or you'd not have come this far up. Sit. I have a confession and a map, and they're the same thing."}
     ]},
     {"id": "npc_skevv", "name": "Skevv", "role": "goblin war-band boss", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Goblin Boss", "at": "sp_root_bank_low", "portrait_asset_id": "core.portraits.goblin_set", "dialogue_beats": [

@@ -1,4 +1,4 @@
-"""Unit tests for The Toll of Ironford mod pack.
+"""Unit tests for the Alder Weir mod pack.
 
 Run with:  python3 -m unittest discover -s tests -v
 
@@ -131,7 +131,7 @@ class RepositoryPasses(unittest.TestCase):
     def test_mind_demons_have_named_abilities(self):
         cantor = self.idx.stat_blocks["the_hollow_cantor"]
         names = {a["name"] for a in cantor["actions"]}
-        self.assertTrue({"Resonant Whisper", "Bell-Crack Pulse", "Oath-Toll"} <= names)
+        self.assertTrue({"Called Name", "Shatter Note", "Broken Promise"} <= names)
         for sid in ("hollow_chorister", "brass_tollkeeper", "the_hollow_cantor"):
             self.assertEqual(self.idx.stat_blocks[sid]["theme"], "mind_demon")
             self.assertIn(self.idx.stat_blocks[sid]["srd_chassis"], vm.SRD_MONSTERS)
@@ -347,9 +347,40 @@ class GatesFire(unittest.TestCase):
         c = load(self.root, "campaign.json")
         for a in c["antagonists"]:
             if a["id"] == "antag_hollow_cantor":
-                a["abilities"] = ["Resonant Whisper"]
+                a["abilities"] = ["Called Name"]
         save(self.root, "campaign.json", c)
-        self.assertErrorMentions("campaign", "Oath-Toll")
+        self.assertErrorMentions("campaign", "Broken Promise")
+
+    def test_retired_display_name_in_json_fails(self):
+        c = load(self.root, "campaign.json")
+        c["overview"]["tone"] += " Welcome to " + "Iron" + "ford."
+        save(self.root, "campaign.json", c)
+        self.assertErrorMentions("hygiene", "retired display name")
+
+    def test_retired_companion_name_in_dialogue_fails(self):
+        cs = load(self.root, "companion_stories.json")
+        cs["companions"][0]["dialogue_beats"][0]["lines"][0]["text"] += " Call me " + "Bram" + "well."
+        save(self.root, "companion_stories.json", cs)
+        self.assertErrorMentions("hygiene", "retired display name")
+
+    def test_retired_name_in_doc_prose_fails(self):
+        with open(os.path.join(self.root, "README.md"), "a", encoding="utf-8") as fh:
+            fh.write("\nThe tavern used to be called the Copper " + "Kettle.\n")
+        self.assertErrorMentions("hygiene", "documentation prose")
+
+    def test_retired_name_inside_internal_id_is_allowed(self):
+        results = vm.run_all(self.root)
+        self.assertEqual(results["hygiene"], [])
+        self.assertIn("comp_bramwell", vm.Index(vm.Mod(self.root)).companions)
+
+    def test_new_display_names_present(self):
+        m = load(self.root, "mod.json")
+        self.assertEqual(m["name"], "Alder Weir")
+        self.assertEqual(m["id"], "ironford-srd-act1")
+        idx = vm.Index(vm.Mod(self.root))
+        self.assertEqual({c["name"] for c in idx.companions.values()}, {"Willem", "Peg", "Berta", "Cedric"})
+        self.assertEqual({idx.modules[m]["name"] for m in idx.modules}, {"Driftbank", "Alder Market & Mill", "Reedbank", "The Timber Yard", "The Drain Works"})
+        self.assertEqual(idx.stat_blocks["the_hollow_cantor"]["name"], "The Choirman")
 
     def test_missing_doc_fails(self):
         os.remove(os.path.join(self.root, "API.md"))

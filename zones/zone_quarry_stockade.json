@@ -2,7 +2,7 @@
   "schema_version": 1,
   "file_type": "zone",
   "id": "zone_quarry_stockade",
-  "name": "The Quarry Stockade",
+  "name": "The Timber Yard",
   "module_id": "mod_quarry_stockade",
   "biome_id": "limestone_quarry",
   "themes": [],
@@ -35,13 +35,13 @@
     {"asset_id": "core.props.crate_small", "x": 26, "y": 37, "label": "Quartermaster's crates"}
   ],
   "npcs": [
-    {"id": "npc_captain_idrenne_vosk", "name": "Captain Idrenne Vosk", "role": "captain of the Red Oar Crew", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+    {"id": "npc_captain_idrenne_vosk", "name": "Captain Idrenne Vosk", "role": "captain of the Barge Men", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
       {"id": "vosk_01", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "You walked up to my gate with your hands open. Either you're very stupid or you've got something I want more than your heads. Show me which."},
       {"id": "vosk_02", "condition": {"type": "item_held", "item_id": "item_winter_charter"}, "text": "A charter. With the reeve's wax on it. Half the quarry and a grain allowance until thaw. I've been offered worse by people who meant it less. Give me the pen."},
       {"id": "vosk_03", "condition": {"type": "flag_set", "flag": "quarry_truce_signed"}, "text": "Marrok won't sign. Marrok won't be asked. The gallery at the back is his and the shaft behind it has been singing to him for a week. If you're going down there, I'll not stop you. I may even follow."},
       {"id": "vosk_04", "condition": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "text": "Your sergeant wanted me on the gate. Your fighter talked her down. I don't know what that cost him. I know what it saved me."}
     ]},
-    {"id": "npc_quartermaster_pell_dunmore", "name": "Pell Dunmore", "role": "Red Oar quartermaster", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Thug", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+    {"id": "npc_quartermaster_pell_dunmore", "name": "Pell Dunmore", "role": "Barge Men quartermaster", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Thug", "at": "sp_outer_gate_yard", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
       {"id": "dunmore_01", "condition": {"type": "flag_set", "flag": "quarry_route_parley"}, "text": "Grain in, stone out. That's the only trade this pit knows. You want a block cut to gauge, I've a mason in the pen who'll do it for his supper."}
     ]},
     {"id": "npc_gate_sergeant_brannoc", "name": "Brannoc", "role": "hobgoblin gate sergeant", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Hobgoblin Warrior", "at": "sp_outer_gate_approach", "portrait_asset_id": "core.portraits.hobgoblin_set", "dialogue_beats": [

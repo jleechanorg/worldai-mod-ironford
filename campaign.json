@@ -3,7 +3,7 @@
   "file_type": "campaign",
   "id": "ironford_toll",
   "mod_id": "ironford-srd-act1",
-  "title": "The Toll of Ironford",
+  "title": "Alder Weir",
   "tagline": "A buried brass flood-gate hums beneath a thawing river. Three factions want it opened. The town downstream wants to live.",
   "scale": "act_1",
   "party": {
@@ -13,15 +13,15 @@
     "leveling": "milestone"
   },
   "overview": {
-    "premise": "During the spring thaw, the river ferry Willow Hen wrecks below the cliffside mill town of Ironford. The survivors crawl ashore at the Gravel Bend to find the valley changed: a brass flood-gate buried beneath the gorge is vibrating with a low bell-like hum that drags iron nails, coins, and blades downslope, and sleepers along the river wake from dreams of drowned voices. Three factions race to claim the druid grove, the limestone quarry, and the sluice before the meltwater snaps the upper dam.",
+    "premise": "During the spring thaw, the river ferry Willow Hen wrecks below the cliffside mill town of Alder. The survivors crawl ashore at Driftbank to find the valley changed: a brass flood-gate buried beneath the gorge is vibrating with a low bell-like hum that drags iron nails, coins, and blades downslope, and sleepers along the river wake from dreams of drowned voices. Three factions race to claim the druid grove, the limestone quarry, and the sluice before the meltwater snaps the upper dam.",
     "tone": "Grounded river-valley adventure. Mud, timber, cold water, and brass. Horror enters quietly through sound rather than gore.",
     "structure": "Four chapters, called acts in this file, that together form one Act-1-scale campaign for a party of four rising from level 1 to level 5 across five hub modules and sixteen tactical encounters.",
     "player_promise": [
       "Every hub can be resolved by more than one approach: talk, sneak, or fight.",
       "Faction standing is tracked on one shared scale and changes the finale and the ending.",
       "Four recruitable companions each carry a personal quest that intersects the main plot.",
-      "The Quarry Stockade offers three distinct infiltration routes with their own encounters.",
-      "The Flood-Gate Vault finale uses rising water as a timed tactical pressure."
+      "The Timber Yard offers three distinct infiltration routes with their own encounters.",
+      "The Drain Works finale uses rising water as a timed tactical pressure."
     ]
   },
   "license": {
@@ -56,7 +56,7 @@
     {
       "id": "hook_hired_escort",
       "title": "Hired Blade",
-      "summary": "The Brass Guild paid you in advance to see a sealed crate from the ferry to Ironford. The crate is at the bottom of the gorge now, and the Guild factor will want to know why.",
+      "summary": "The Bank of Ost paid you in advance to see a sealed crate from the ferry to Alder. The crate is at the bottom of the gorge now, and the Bank factor will want to know why.",
       "start_zone_id": "zone_gravel_bend",
       "start_spawn_point": "sp_landing_shallows",
       "flags_set": ["ferry_wreck_survived"],
@@ -65,7 +65,7 @@
     {
       "id": "hook_shrine_pilgrim",
       "title": "Pilgrim to the Low-Water Shrine",
-      "summary": "You came upriver to hear the Keeper's bell at the Ironford shrine on the first day of thaw. Instead you heard a different bell, deeper, from under the water, a moment before the ferry struck the rock.",
+      "summary": "You came upriver to hear the Keeper's bell at the Alder shrine on the first day of thaw. Instead you heard a different bell, deeper, from under the water, a moment before the ferry struck the rock.",
       "start_zone_id": "zone_gravel_bend",
       "start_spawn_point": "sp_landing_shallows",
       "flags_set": ["ferry_wreck_survived", "brass_hum_heard"],
@@ -79,7 +79,7 @@
       "order": 1,
       "modules": ["mod_gravel_bend"],
       "level_range": {"min": 1, "max": 2},
-      "goal": "Survive the wreck, secure the driftwood camp, meet Bramwell and Tamsin, and reach the Ironford road.",
+      "goal": "Survive the wreck, secure the driftwood camp, meet Willem and Peg, and reach the Alder road.",
       "key_beats": [
         "Scavengers pick over the wreck while survivors are still coughing up water.",
         "Goblin scouts in the flooded ford reveal that the war-bands are watching the river.",
@@ -93,21 +93,21 @@
       "order": 2,
       "modules": ["mod_ironford_market_mill", "mod_moss_hollow"],
       "level_range": {"min": 2, "max": 3},
-      "goal": "Learn who wants the gate opened, take sides or keep both, recruit Maren and Oswin, and protect the upper weir.",
+      "goal": "Learn who wants the gate opened, take sides or keep both, recruit Berta and Cedric, and protect the upper weir.",
       "key_beats": [
-        "The Red Oar Crew levies a toll on the mill bridge while the Brass Guild buys the town's silence.",
-        "Tamsin's ledger and Oswin's key-chart together prove the ferry wreck was no accident.",
-        "The Guild timber crew moves on the Moss Hollow roots that brace the upper weir."
+        "The Barge Men levy a toll on the mill bridge while the Bank of Ost buys the town's silence.",
+        "Peg's ledger and Cedric's key-chart together prove the ferry wreck was no accident.",
+        "The Bank timber crew moves on Reedbank roots that brace the upper weir."
       ],
       "exit_condition": {"type": "flag_set", "flag": "quarry_road_open"}
     },
     {
       "id": "act_3_the_stockade",
-      "title": "The Stockade",
+      "title": "The Timber Yard",
       "order": 3,
       "modules": ["mod_quarry_stockade"],
       "level_range": {"min": 3, "max": 4},
-      "goal": "Enter the Quarry Stockade by parley, culvert, or assault; free the ferry escort; settle with or break the Red Oar Crew.",
+      "goal": "Enter the Timber Yard by parley, culvert, or assault; free the ferry escort; settle with or break the Barge Men.",
       "key_beats": [
         "Captain Idrenne Vosk is willing to talk if the party arrives with grain or leverage.",
         "The war-band captain Marrok Iron-Tusk is not willing to talk at all.",
@@ -121,11 +121,11 @@
       "order": 4,
       "modules": ["mod_flood_gate_vault"],
       "level_range": {"min": 4, "max": 5},
-      "goal": "Descend into the Flood-Gate Vault, survive the choir and the rising water, face The Hollow Cantor, and decide the fate of the sluice.",
+      "goal": "Descend into the Drain Works, survive the choir and the rising water, face The Choirman, and decide the fate of the sluice.",
       "key_beats": [
-        "The counterweight hall rings with the choir's Resonant Whisper.",
-        "The rising-water sluice fight rewards Maren's braces and Oswin's chart.",
-        "The Hollow Cantor offers each faction leader what they came for, and the party decides who leaves with it."
+        "The counterweight hall rings with the choir's Called Name.",
+        "The rising-water sluice fight rewards Berta's braces and Cedric's chart.",
+        "The Choirman offers each faction leader what they came for, and the party decides who leaves with it."
       ],
       "exit_condition": {"type": "flag_set", "flag": "cantor_defeated"}
     }
@@ -135,7 +135,7 @@
       "id": "ending_share_the_quarry",
       "title": "Share the Quarry",
       "priority": 1,
-      "summary": "The Watch and the Red Oar Crew sign a winter charter over the quarry, the Guild ledger is read aloud in the dam-keeper's hall, and the vault is sealed with its brass still ringing faintly under the river.",
+      "summary": "The Militia and the Barge Men sign a winter charter over the quarry, the Bank ledger is read aloud in the dam-keeper's hall, and the vault is sealed with its brass still ringing faintly under the river.",
       "conditions": {
         "all": [
           {"type": "flag_set", "flag": "vault_sealed"},
@@ -144,11 +144,11 @@
         ]
       },
       "epilogue": [
-        "Grain goes up the quarry road under a Watch escort. Limestone comes down it under a Red Oar one. Nobody calls it friendship.",
-        "Factor Crane leaves Ironford on a hired barge before the reeve can finish reading the ledger. The Brass Guild sends a letter disowning him.",
+        "Grain goes up the quarry road under a Militia escort. Limestone comes down it under a Barge Men one. Nobody calls it friendship.",
+        "Factor Crane leaves Alder on a hired barge before the reeve can finish reading the ledger. The Bank of Ost sends a letter disowning him.",
         "The hum is quieter. Dam-keeper Fenn still checks the lower sluice every dawn, and every dawn it holds."
       ],
-      "act_2_setup": "The Red Oar Crew owes the town a debt and knows it. The Guild owes the town an answer and will not give one.",
+      "act_2_setup": "The Barge Men owe the town a debt and knows it. The Bank owes the town an answer and will not give one.",
       "standing_adjustments": [
         {"faction_id": "millers_watch", "delta": 20},
         {"faction_id": "red_oar_crew", "delta": 30},
@@ -159,7 +159,7 @@
       "id": "ending_hold_the_weir",
       "title": "Hold the Weir",
       "priority": 2,
-      "summary": "The vault is sealed, the upper dam is reinforced with quarry stone and Moss Hollow roots, and the valley road reopens under the Millers' Watch.",
+      "summary": "The vault is sealed, the upper dam is reinforced with quarry stone and Reedbank roots, and the valley road reopens under the Town Militia.",
       "conditions": {
         "all": [
           {"type": "flag_set", "flag": "vault_sealed"},
@@ -167,11 +167,11 @@
         ]
       },
       "epilogue": [
-        "Reeve Ashby posts a standing bounty for the Red Oar Crew and a standing invitation for anyone who can read a brass gauge.",
-        "The Moss Hollow Wardens plant willow along the Gravel Bend. By midsummer the wreck of the Willow Hen is a nesting bank.",
-        "The brass gate stays shut. Some nights the people of Ironford still dream of a bell, and wake, and check that their doors are locked from the inside."
+        "Reeve Ashby posts a standing bounty for the Barge Men and a standing invitation for anyone who can read a brass gauge.",
+        "The Reedbank Wardens plant willow along Driftbank. By midsummer the wreck of the Willow Hen is a nesting bank.",
+        "The brass gate stays shut. Some nights the people of Alder still dream of a bell, and wake, and check that their doors are locked from the inside."
       ],
-      "act_2_setup": "The town is safe and owes the party. The Guild has lost a factor and gained a grudge.",
+      "act_2_setup": "The town is safe and owes the party. The Bank has lost a factor and gained a grudge.",
       "standing_adjustments": [
         {"faction_id": "millers_watch", "delta": 30},
         {"faction_id": "red_oar_crew", "delta": -20},
@@ -182,15 +182,15 @@
       "id": "ending_break_the_seal",
       "title": "Break the Seal",
       "priority": 3,
-      "summary": "The sluice is opened for salvage or plunder. The lower bend floods, the Gravel Bend camp is lost, and the party leaves Ironford on a rising river with the brass still singing behind them.",
+      "summary": "The sluice is opened for salvage or plunder. The lower bend floods, Driftbank camp is lost, and the party leaves Alder on a rising river with the brass still singing behind them.",
       "conditions": {
         "all": [
           {"type": "flag_set", "flag": "sluice_opened"}
         ]
       },
       "epilogue": [
-        "The Flood-Gate Vault empties into the gorge in a single night. The counterweight chains are sold by the yard.",
-        "Ironford's lower stairs are underwater until autumn. The Copper Kettle moves its taproom to the second floor and never moves it back.",
+        "The Drain Works empties into the gorge in a single night. The counterweight chains are sold by the yard.",
+        "Alder's lower stairs are underwater until autumn. Hilda's Tap moves its taproom to the second floor and never moves it back.",
         "Whoever holds the brass holds a debt to something that is still counting. The toll has only been deferred."
       ],
       "act_2_setup": "The party departs downriver with salvage, a faction patron, and a hum that follows them in their sleep.",
@@ -203,75 +203,75 @@
   ],
   "fallback_ending_id": "ending_hold_the_weir",
   "level_milestones": [
-    {"level": 2, "condition": {"type": "flag_set", "flag": "brass_hum_heard"}, "note": "Awarded on leaving the Gravel Bend for the Ironford road."},
-    {"level": 3, "condition": {"type": "flag_set", "flag": "quarry_road_open"}, "note": "Awarded when the quarry road opens, by truce at the Moss Hollow or by clearing the Ironford contracts."},
-    {"level": 4, "condition": {"type": "flag_set", "flag": "vault_entered"}, "note": "Awarded on entering the Flood-Gate Vault from the quarry's lowest gallery."},
+    {"level": 2, "condition": {"type": "flag_set", "flag": "brass_hum_heard"}, "note": "Awarded on leaving Driftbank for the Alder road."},
+    {"level": 3, "condition": {"type": "flag_set", "flag": "quarry_road_open"}, "note": "Awarded when the quarry road opens, by truce at Reedbank or by clearing the Alder contracts."},
+    {"level": 4, "condition": {"type": "flag_set", "flag": "vault_entered"}, "note": "Awarded on entering the Drain Works from the quarry's lowest gallery."},
     {"level": 5, "condition": {"type": "flag_set", "flag": "counterweight_hall_cleared"}, "note": "Awarded after the counterweight hall choir is silenced."}
   ],
   "story_flags": [
-    {"id": "ferry_wreck_survived", "description": "The party survived the wreck of the Willow Hen and reached the Gravel Bend."},
+    {"id": "ferry_wreck_survived", "description": "The party survived the wreck of the Willow Hen and reached Driftbank."},
     {"id": "scavengers_dealt_with", "description": "The driftwood scavengers at the wreck were driven off, paid off, or recruited."},
     {"id": "ford_scouts_bribed", "description": "The goblin scouts at the flooded ford took grain or coin instead of blood."},
     {"id": "brass_hum_heard", "description": "The party has heard the brass hum from the sluice-drain cave and knows the vault is real."},
-    {"id": "bramwell_recruited", "description": "Bramwell has joined the party."},
-    {"id": "tamsin_recruited", "description": "Tamsin has joined the party."},
-    {"id": "maren_recruited", "description": "Maren has joined the party."},
-    {"id": "oswin_recruited", "description": "Oswin has joined the party."},
+    {"id": "bramwell_recruited", "description": "Willem has joined the party."},
+    {"id": "tamsin_recruited", "description": "Peg has joined the party."},
+    {"id": "maren_recruited", "description": "Berta has joined the party."},
+    {"id": "oswin_recruited", "description": "Cedric has joined the party."},
     {"id": "escort_signet_found", "description": "Sergeant Hartwell's signet was recovered from the wreck."},
-    {"id": "escort_location_known", "description": "The party knows the ferry escort is held at the Quarry Stockade."},
-    {"id": "ferry_escort_rescued", "description": "Sergeant Alys Hartwell and the surviving escort were freed from the stockade pen."},
-    {"id": "hartwell_spared_vosk", "description": "Bramwell persuaded Hartwell not to hang Captain Vosk."},
+    {"id": "escort_location_known", "description": "The party knows the ferry escort is held at the Timber Yard."},
+    {"id": "ferry_escort_rescued", "description": "Sergeant Alys Hartwell and the surviving escort were freed from the timber-yard pen."},
+    {"id": "hartwell_spared_vosk", "description": "Willem persuaded Hartwell not to hang Captain Vosk."},
     {"id": "ledger_decoded", "description": "The water-stained ledger has been ink-washed and read."},
-    {"id": "ledger_sold_to_guild", "description": "The ledger was sold to Factor Crane. Tamsin leaves the party."},
+    {"id": "ledger_sold_to_guild", "description": "The ledger was sold to Factor Crane. Peg leaves the party."},
     {"id": "guild_ledger_exposed", "description": "The ledger was read before Reeve Ashby and the dam-keeper's hall."},
-    {"id": "mill_bridge_open", "description": "The Red Oar toll on the mill bridge has ended, by payment, parley, or force."},
-    {"id": "saboteurs_captured", "description": "The Guild saboteurs at the shoring yard were taken alive."},
+    {"id": "mill_bridge_open", "description": "The Barge Men toll on the mill bridge has ended, by payment, parley, or force."},
+    {"id": "saboteurs_captured", "description": "The Bank saboteurs at the shoring yard were taken alive."},
     {"id": "shoring_yard_secured", "description": "The shoring yard's timber braces survived the saboteur attack."},
-    {"id": "hollow_truce_brokered", "description": "The Guild timber crew stood down from the Moss Hollow without cutting the roots."},
-    {"id": "hollow_roots_cut", "description": "The Guild timber crew cut into the weir roots. The upper weir is weakened."},
+    {"id": "hollow_truce_brokered", "description": "The Bank timber crew stood down from Reedbank without cutting the roots."},
+    {"id": "hollow_roots_cut", "description": "The Bank timber crew cut into the weir roots. The upper weir is weakened."},
     {"id": "weir_upper_damaged", "description": "The upper weir took structural damage. Rising water in the vault is faster."},
     {"id": "crypt_cleansed", "description": "The shrine crypt's drowned wardens were laid to rest."},
-    {"id": "key_chart_recovered", "description": "Oswin's key-chart was recovered from the crypt cistern."},
+    {"id": "key_chart_recovered", "description": "Cedric's key-chart was recovered from the crypt cistern."},
     {"id": "key_chart_given_to_guild", "description": "The key-chart was handed to Factor Crane."},
-    {"id": "quarry_road_open", "description": "The quarry road is open to the party. Gate to the Stockade act."},
-    {"id": "quarry_route_parley", "description": "The party entered the stockade by parley at the outer gate."},
-    {"id": "quarry_route_culvert", "description": "The party entered the stockade through the drainage culvert."},
-    {"id": "quarry_route_assault", "description": "The party entered the stockade over the terrace wall."},
-    {"id": "quarry_truce_signed", "description": "Captain Vosk and the Watch signed the winter charter."},
+    {"id": "quarry_road_open", "description": "The quarry road is open to the party. Gate to the Timber Yard act."},
+    {"id": "quarry_route_parley", "description": "The party entered the timber yard by parley at the outer gate."},
+    {"id": "quarry_route_culvert", "description": "The party entered the timber yard through the drainage culvert."},
+    {"id": "quarry_route_assault", "description": "The party entered the timber yard over the terrace wall."},
+    {"id": "quarry_truce_signed", "description": "Captain Vosk and the Militia signed the winter charter."},
     {"id": "war_band_captain_defeated", "description": "Marrok Iron-Tusk is dead or broken."},
     {"id": "vosk_defeated", "description": "Captain Idrenne Vosk was defeated in combat."},
-    {"id": "brace_pins_commissioned", "description": "Garrick Thorne is forging Maren's brace-pins."},
+    {"id": "brace_pins_commissioned", "description": "Garrick Thorne is forging Berta's brace-pins."},
     {"id": "keystone_obtained", "description": "A quarry-cut keystone for the lower sluice is in the party's hands."},
-    {"id": "lower_sluice_braced", "description": "Maren set the braces on the lower sluice. Rising water in the finale is slower."},
-    {"id": "vault_entered", "description": "The party descended from the quarry's lowest gallery into the Flood-Gate Vault."},
+    {"id": "lower_sluice_braced", "description": "Berta set the braces on the lower sluice. Rising water in the finale is slower."},
+    {"id": "vault_entered", "description": "The party descended from the quarry's lowest gallery into the Drain Works."},
     {"id": "counterweight_hall_cleared", "description": "The counterweight hall choir has been silenced."},
     {"id": "sluice_arena_drained", "description": "The rising-water sluice chamber was drained by the counterweight wheel."},
-    {"id": "cantor_defeated", "description": "The Hollow Cantor's mask is cracked through and its crown is silent."},
+    {"id": "cantor_defeated", "description": "The Choirman's mask is cracked through and its crown is silent."},
     {"id": "vault_sealed", "description": "The party chose to seal the brass gate."},
     {"id": "sluice_opened", "description": "The party chose to open the brass gate."}
   ],
   "key_items": [
     {"id": "item_water_stained_ledger", "name": "Water-Stained Ledger", "description": "The Willow Hen's cargo ledger, bound in oilcloth that failed. Half the entries are legible. The other half bleed blue.", "owner_companion_id": "comp_tamsin"},
-    {"id": "item_key_chart", "name": "Oswin's Key-Chart", "description": "A surveyor's sheet showing the brass gate's counterweights, three sluice keys, and a note in a younger hand: Do not let them have this.", "owner_companion_id": "comp_oswin"},
-    {"id": "item_brace_pins", "name": "Weir Brace-Pins", "description": "Six iron pins as long as a forearm, forged by Garrick Thorne to Maren's drawing.", "owner_companion_id": "comp_maren"},
-    {"id": "item_escort_signet", "name": "Hartwell's Signet", "description": "A river-guard signet ring with the Ironford mill-wheel. Found in the Willow Hen's forecastle.", "owner_companion_id": "comp_bramwell"},
+    {"id": "item_key_chart", "name": "Cedric's Key-Chart", "description": "A surveyor's sheet showing the brass gate's counterweights, three sluice keys, and a note in a younger hand: Do not let them have this.", "owner_companion_id": "comp_oswin"},
+    {"id": "item_brace_pins", "name": "Weir Brace-Pins", "description": "Six iron pins as long as a forearm, forged by Garrick Thorne to Berta's drawing.", "owner_companion_id": "comp_maren"},
+    {"id": "item_escort_signet", "name": "Hartwell's Signet", "description": "A river-guard signet ring with the Alder mill-wheel. Found in the Willow Hen's forecastle.", "owner_companion_id": "comp_bramwell"},
     {"id": "item_quarry_keystone", "name": "Quarry Keystone", "description": "A dressed limestone block cut to the lower sluice's gauge. Heavy enough to need two people.", "owner_companion_id": null},
-    {"id": "item_culvert_grate_key", "name": "Culvert Grate Key", "description": "A long iron key with a bent bow, kept by the Red Oar quartermaster.", "owner_companion_id": null},
+    {"id": "item_culvert_grate_key", "name": "Culvert Grate Key", "description": "A long iron key with a bent bow, kept by the Barge Men quartermaster.", "owner_companion_id": null},
     {"id": "item_brass_sluice_key", "name": "Brass Sluice Key", "description": "One of three keys to the brass gate. It is warm to the touch and hums when held near iron.", "owner_companion_id": null},
-    {"id": "item_guild_salvage_charter", "name": "Guild Salvage Charter", "description": "A charter granting the Brass Guild salvage rights to the vault, signed by a reeve who has been dead for forty years.", "owner_companion_id": null},
-    {"id": "item_winter_charter", "name": "Winter Charter", "description": "A draft agreement sharing the quarry between the Millers' Watch and the Red Oar Crew until the next thaw.", "owner_companion_id": null},
-    {"id": "item_cantor_crown_shard", "name": "Shard of the Cantor's Crown", "description": "A tine of hollow brass from The Hollow Cantor's tuning-fork crown. It no longer rings. It does not need to.", "owner_companion_id": null}
+    {"id": "item_guild_salvage_charter", "name": "Bank Salvage Charter", "description": "A charter granting the Bank of Ost salvage rights to the vault, signed by a reeve who has been dead for forty years.", "owner_companion_id": null},
+    {"id": "item_winter_charter", "name": "Winter Charter", "description": "A draft agreement sharing the quarry between the Town Militia and the Barge Men until the next thaw.", "owner_companion_id": null},
+    {"id": "item_cantor_crown_shard", "name": "Shard of the Choirman's Crown", "description": "A tine of hollow brass from The Choirman's tuning-fork crown. It no longer rings. It does not need to.", "owner_companion_id": null}
   ],
   "antagonists": [
     {
       "id": "antag_hollow_cantor",
-      "name": "The Hollow Cantor",
+      "name": "The Choirman",
       "theme": "mind_demon",
       "kind": "arch mind demon",
       "stat_block_id": "the_hollow_cantor",
       "appearance": "A tall, angular fiend. Its face is a cracked porcelain mask set in a brass frame, with no mouth-slit and two dark eye-holes. Above the mask rises a hollow tuning-fork crown of brass. Its chest is a ringing bronze ribcage of smooth rigid plates that chime when it moves. Its hands are plated and jointed like a gauntlet. It has nothing soft anywhere on it.",
-      "lore": "Sealed beneath the old weir by the first dam-keepers of Ironford, the Cantor and its choir feed on remembered voices and broken oaths drifting downriver. They whisper through the vault's bronze pipes to lure sleepers to open the sluice. The hum heard across the valley is the choir tuning itself to the thaw.",
-      "abilities": ["Resonant Whisper", "Bell-Crack Pulse", "Oath-Toll"],
+      "lore": "Sealed beneath the old weir by the first dam-keepers of Alder, the Choirman and its choir feed on remembered voices and broken oaths drifting downriver. They whisper through the vault's bronze pipes to lure sleepers to open the sluice. The hum heard across the valley is the choir tuning itself to the thaw.",
+      "abilities": ["Called Name", "Shatter Note", "Broken Promise"],
       "wants": "To have the sluice opened by a living hand so that the river carries its voice downstream.",
       "offers": "To each faction leader in the finale it offers exactly what they came for: salvage, grain, or safety. The price is always the same."
     },
@@ -281,9 +281,9 @@
       "theme": "mind_demon",
       "kind": "mind demon choir",
       "stat_block_id": "hollow_chorister",
-      "appearance": "Lesser fiends in the Cantor's image: smaller porcelain-and-brass masks, shorter crowns, and bronze ribcages that ring in a single note each. Smooth rigid plates only.",
+      "appearance": "Lesser fiends in the Choirman's image: smaller porcelain-and-brass masks, shorter crowns, and bronze ribcages that ring in a single note each. Smooth rigid plates only.",
       "lore": "Each chorister holds one stolen voice and repeats it. Together they make the hum.",
-      "abilities": ["Resonant Whisper"],
+      "abilities": ["Called Name"],
       "wants": "To be heard.",
       "offers": "Nothing."
     },
@@ -294,8 +294,8 @@
       "kind": "mind demon warden",
       "stat_block_id": "brass_tollkeeper",
       "appearance": "Broad, squat fiends plated in dull brass with bell-shaped shoulders and a mask with no features at all. Their ribcages are heavier and lower in pitch than the choir's.",
-      "lore": "The Tollkeepers collect what the Cantor is owed. They stand at the counterweight chains and strike them.",
-      "abilities": ["Bell-Crack Pulse"],
+      "lore": "The Tollkeepers collect what the Choirman is owed. They stand at the counterweight chains and strike them.",
+      "abilities": ["Shatter Note"],
       "wants": "To keep the chains turning.",
       "offers": "Nothing."
     }

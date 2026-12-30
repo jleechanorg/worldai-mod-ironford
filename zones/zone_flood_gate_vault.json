@@ -2,7 +2,7 @@
   "schema_version": 1,
   "file_type": "zone",
   "id": "zone_flood_gate_vault",
-  "name": "The Flood-Gate Vault",
+  "name": "The Drain Works",
   "module_id": "mod_flood_gate_vault",
   "biome_id": "brass_vault",
   "themes": ["mind_demon"],
@@ -21,14 +21,14 @@
     {"id": "sp_cantor_dais", "x": 24, "y": 4, "kind": "point_of_interest"}
   ],
   "structures": [
-    {"id": "struct_fv_lower_sluice", "name": "Lower sluice crack", "at": "sp_sluice_arena_floor", "ac": 15, "hp": 40, "count": 1, "breach_rule": "Bracing requires Maren, the brace-pins, and the keystone. The structure is not attacked by enemies; it fails only if the water reaches level 4 before it is braced."}
+    {"id": "struct_fv_lower_sluice", "name": "Lower sluice crack", "at": "sp_sluice_arena_floor", "ac": 15, "hp": 40, "count": 1, "breach_rule": "Bracing requires Berta, the brace-pins, and the keystone. The structure is not attacked by enemies; it fails only if the water reaches level 4 before it is braced."}
   ],
   "props": [
     {"asset_id": "core.props.counterweight_chain", "x": 20, "y": 38, "label": "Counterweight chain, eleven feet of brass links"},
     {"asset_id": "core.props.counterweight_chain", "x": 28, "y": 38, "label": "Counterweight chain"},
     {"asset_id": "core.props.brass_pipe", "x": 38, "y": 40, "label": "Bronze pipe bank"},
     {"asset_id": "core.props.sluice_wheel", "x": 24, "y": 16, "label": "Counterweight wheel"},
-    {"asset_id": "core.props.bell_frame", "x": 24, "y": 4, "label": "The Cantor's dais, hung with bell-frames"},
+    {"asset_id": "core.props.bell_frame", "x": 24, "y": 4, "label": "The Choirman's dais, hung with bell-frames"},
     {"asset_id": "core.props.brass_pillar", "x": 18, "y": 10, "label": "Gate buttress"},
     {"asset_id": "core.props.brass_pillar", "x": 30, "y": 10, "label": "Gate buttress"},
     {"asset_id": "core.props.iron_grate", "x": 24, "y": 2, "label": "The brass flood-gate"}
@@ -38,7 +38,7 @@
       {"id": "echo_01", "condition": null, "text": "The pipes speak in a dam-keeper's voice forty years dead: a gauge reading, a date, a gauge reading, a date. Then, once, in a different voice: do not let them have this."},
       {"id": "echo_02", "condition": {"type": "flag_set", "flag": "crypt_cleansed"}, "text": "The readings stop. The pipe says one word in a voice the party recognises from the crypt, and the word is the name none of them knew."}
     ]},
-    {"id": "npc_the_hollow_cantor", "name": "The Hollow Cantor", "role": "arch mind demon of the vault", "faction_id": null, "companion_id": null, "stat_block": "the_hollow_cantor", "at": "sp_cantor_dais", "portrait_asset_id": null, "dialogue_beats": [
+    {"id": "npc_the_hollow_cantor", "name": "The Choirman", "role": "arch mind demon of the vault", "faction_id": null, "companion_id": null, "stat_block": "the_hollow_cantor", "at": "sp_cantor_dais", "portrait_asset_id": null, "dialogue_beats": [
       {"id": "cantor_01", "condition": {"type": "flag_unset", "flag": "cantor_defeated"}, "text": "It speaks without a mouth, in a voice each listener knows. 'You have carried my toll this far. Open the gate and the river carries it the rest of the way. Refuse, and I will ask the others.'"},
       {"id": "cantor_02", "condition": {"type": "flag_set", "flag": "lower_sluice_braced"}, "text": "'The priestess has stopped my water. Stopped, not ended. Nothing down here is ended. Ask the wardens in the pipes.'"}
     ]}
@@ -46,7 +46,7 @@
   "visiting_npcs": [
     {"npc_id": "npc_factor_aldous_crane", "at": "sp_brass_gate_antechamber", "condition": {"type": "flag_unset", "flag": "guild_ledger_exposed"}, "note": "Crane follows the party down if his charter is still worth something."},
     {"npc_id": "npc_captain_idrenne_vosk", "at": "sp_brass_gate_antechamber", "condition": {"type": "flag_unset", "flag": "vosk_defeated"}, "note": "Vosk follows if she is alive, as ally under truce or as a conditional wave."},
-    {"npc_id": "npc_reeve_corwen_ashby", "at": "sp_brass_gate_antechamber", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "note": "Ashby comes down with the Watch if the party has earned it."}
+    {"npc_id": "npc_reeve_corwen_ashby", "at": "sp_brass_gate_antechamber", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "note": "Ashby comes down with the Militia if the party has earned it."}
   ],
   "triggers": [
     {"id": "trg_fv_chest_dry_gallery", "type": "chest", "at": "sp_dry_gallery", "once": true, "conditions": [], "payload": {"loot_table_id": "loot_dry_gallery_cache", "locked": true, "key_item_id": null, "lock_dc": 14}, "effects": []},

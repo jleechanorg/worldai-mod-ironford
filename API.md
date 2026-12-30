@@ -1,4 +1,4 @@
-# API — Schema Reference for The Toll of Ironford
+# API — Schema Reference for Alder Weir
 
 This document describes every file the mod ships, field by field, plus the three contracts that tie them together: the **trigger contract**, the **deterministic seed contract**, and **asset-ID referencing**. Everything here is enforced by `scripts/validate_mod.py`; where the validator is stricter than the prose, the validator wins.
 
@@ -8,6 +8,7 @@ This document describes every file the mod ships, field by field, plus the three
 - Ids are lowercase letters, digits, `_`, `.`, and `-`. Ids are unique across the whole mod (spawn points are unique within their zone; quest stages within their quest).
 - Prefixes used by convention: `act_`, `mod_`, `zone_`, `enc_`, `comp_`, `npc_`, `sp_`, `trg_`, `struct_`, `loot_`, `item_`, `quest_`, `stage_`, `beat_`, `route_`, `contract_`, `ft_`, `cw_`, `int_`, `antag_`, `ending_`, `hook_`, `res_`.
 - Nullable fields must still be present with the value `null`.
+- **Internal ids are stable across display renames.** The mod id `ironford-srd-act1`, the repository name, and ids such as `zone_gravel_bend`, `comp_bramwell`, `millers_watch`, `red_oar_crew`, `brass_guild`, and `the_hollow_cantor` were fixed before the player-facing names were finalised and are kept unchanged so that saves, mod lists, and cross-references do not break. Player-facing names live in `name`, `title`, and text fields and are the only place a rename happens. The validator's hygiene gate rejects any retired display name that appears outside an id-like token.
 - A **condition** and an **effect** are small typed objects defined in the Trigger Contract below and reused everywhere.
 
 ## `mod.json`
@@ -43,7 +44,7 @@ This document describes every file the mod ships, field by field, plus the three
 | `level_milestones[]` | object | Awards levels 2, 3, 4, 5 in order; each has a `condition` and `note` |
 | `story_flags[]` | object | `id`, `description`. The registry of every flag. Every flag must be set somewhere and read somewhere |
 | `key_items[]` | object | `id`, `name`, `description`, `owner_companion_id` (nullable). Every item must be granted somewhere |
-| `antagonists[]` | object | `id`, `name`, `theme`, `kind`, `stat_block_id`, `appearance`, `lore`, `abilities[]`, `wants`, `offers`. Abilities must be actions of the named stat block. `antag_hollow_cantor` must have exactly Resonant Whisper, Bell-Crack Pulse, Oath-Toll |
+| `antagonists[]` | object | `id`, `name`, `theme`, `kind`, `stat_block_id`, `appearance`, `lore`, `abilities[]`, `wants`, `offers`. Abilities must be actions of the named stat block. `antag_hollow_cantor` must have exactly Called Name, Shatter Note, Broken Promise |
 
 **Ending selection.** Endings are evaluated in `priority` order at the moment `cantor_defeated` or `sluice_opened` is set; the first whose `conditions` hold is chosen, otherwise `fallback_ending_id`. Each faction's `ending_effects` and the ending's `standing_adjustments` are then applied.
 
@@ -97,7 +98,7 @@ A map from stat block id to a definition.
 - `kind: "srd"`: the key is an SRD 5.2.1 stat block name on the validator's allow-list. Fields `cr` and `xp`; `xp` must match the CR.
 - `kind: "original"`: an original creature expressed with SRD mechanics. Fields: `name`, `theme` (must be `mind_demon`), `srd_chassis` (an SRD stat block that supplies AC, HP, Speed, saves, and CR), `creature_type`, `size`, `cr`, `xp`, `ability_scores` (`str dex con int wis cha`, 1..30), `senses`, `languages`, `immunities` (`damage[]`, `conditions[]`), `resistances[]`, `vulnerabilities[]`, `appearance`, optional `visual`, `traits[]`, `actions[]`, optional `bonus_actions[]`, optional `speed_note`.
 - Every action has `name`, `kind` (`attack`, `save`, `utility`), `text`, and depending on kind: `attack_bonus` + `reach_ft`/`range_ft`; or `save: {ability, dc}`; plus optional `damage[]` of `{dice, type}`, `conditions[]`, `recharge` (`"5-6"` style), `range_ft`, `emanation_ft`, `targets`.
-- Damage types, conditions, and save abilities must be SRD names. Between them the original stat blocks must provide Resonant Whisper, Bell-Crack Pulse, and Oath-Toll.
+- Damage types, conditions, and save abilities must be SRD names. Between them the original stat blocks must provide Called Name, Shatter Note, and Broken Promise.
 
 ### `loot_tables[]`
 
@@ -134,7 +135,7 @@ A map from stat block id to a definition.
 
 ## `companion_stories.json` (`file_type: companion_stories`)
 
-Exactly four companions: Bramwell (Human Fighter), Tamsin (Halfling Rogue), Maren (Dwarf Cleric), Oswin (Elf Wizard).
+Exactly four companions: Willem (Human Fighter), Peg (Halfling Rogue), Berta (Dwarf Cleric), Cedric (Elf Wizard).
 
 | Field | Type | Rule |
 |---|---|---|

@@ -24,8 +24,8 @@ This mod is **data-only**. The repository contains no art, audio, model, or font
 
 | Priority | Id | Kind | Description | Fallback |
 |---|---|---|---|---|
-| 1 | `ironford.art.hollow_cantor_mask_crown` | miniature | The Hollow Cantor: tall angular fiend, cracked porcelain-and-brass mask with no mouth-slit, hollow tuning-fork crown, ringing bronze ribcage of smooth rigid plates, gauntlet-jointed hands | `core.vfx.brass_resonance` |
-| 2 | `ironford.art.hollow_chorister_mask` | miniature | Hollow Chorister: smaller mask and crown in the Cantor's image, bronze ribcage, smooth rigid plates | `core.minis.animated_armor_brass_tint` |
+| 1 | `ironford.art.hollow_cantor_mask_crown` | miniature | The Choirman: tall angular fiend, cracked porcelain-and-brass mask with no mouth-slit, hollow tuning-fork crown, ringing bronze ribcage of smooth rigid plates, gauntlet-jointed hands | `core.vfx.brass_resonance` |
+| 2 | `ironford.art.hollow_chorister_mask` | miniature | Hollow Chorister: smaller mask and crown in the Choirman's image, bronze ribcage, smooth rigid plates | `core.minis.animated_armor_brass_tint` |
 | 3 | `ironford.art.brass_tollkeeper_bell_shoulders` | miniature | Brass Tollkeeper: squat fiend in dull brass with bell-shaped shoulders and a featureless mask | `core.minis.gargoyle_brass_tint` |
 | 4 | `ironford.art.willow_hen_wreck` | prop | Hero prop for the Willow Hen ferry wreck | `core.props.rowboat_wreck` |
 | 5 | `ironford.audio.choir_hum_loop` | audio | Layered bell-and-choir hum built from tuning forks and struck bronze | `core.audio.vault_hum` |

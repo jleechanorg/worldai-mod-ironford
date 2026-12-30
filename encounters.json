@@ -58,14 +58,14 @@
       "resistances": ["Psychic"],
       "vulnerabilities": ["Thunder"],
       "visual": {"asset_id": "ironford.art.hollow_chorister_mask", "fallback_asset_id": "core.minis.animated_armor_brass_tint", "note": "Optional art candidate awaiting approval; fallback is a core pack key."},
-      "appearance": "A lesser fiend in the Cantor's image: a small cracked porcelain-and-brass mask with no mouth-slit, a short hollow tuning-fork crown, and a bronze ribcage of smooth rigid plates that rings one note when it moves.",
+      "appearance": "A lesser fiend in the Choirman's image: a small cracked porcelain-and-brass mask with no mouth-slit, a short hollow tuning-fork crown, and a bronze ribcage of smooth rigid plates that rings one note when it moves.",
       "traits": [
         {"name": "Rigid Plates", "text": "The chorister's bronze body is entirely smooth rigid plate. It has no soft anatomy, does not eat, and does not sleep."},
         {"name": "One Stolen Voice", "text": "The chorister can repeat any sentence it has heard in the last hour, in the speaker's voice."}
       ],
       "actions": [
         {"name": "Chime Strike", "kind": "attack", "attack_bonus": 4, "reach_ft": 5, "damage": [{"dice": "1d8+2", "type": "Bludgeoning"}, {"dice": "1d4", "type": "Thunder"}], "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Bludgeoning damage plus 2 (1d4) Thunder damage."},
-        {"name": "Resonant Whisper", "kind": "save", "recharge": "5-6", "range_ft": 30, "save": {"ability": "Wisdom", "dc": 12}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "One creature within 30 feet that can hear the chorister makes a DC 12 Wisdom saving throw. Failure: 7 (2d6) Psychic damage, and the target has the Charmed condition until the end of the chorister's next turn. While Charmed this way, the target uses its movement on its turn to move toward the nearest sluice wheel, counterweight chain, or bronze pipe. Success: half damage only."}
+        {"name": "Called Name", "kind": "save", "recharge": "5-6", "range_ft": 30, "save": {"ability": "Wisdom", "dc": 12}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "One creature within 30 feet that can hear the chorister makes a DC 12 Wisdom saving throw. Failure: 7 (2d6) Psychic damage, and the target has the Charmed condition until the end of the chorister's next turn. While Charmed this way, the target uses its movement on its turn to move toward the nearest sluice wheel, counterweight chain, or bronze pipe. Success: half damage only."}
       ]
     },
     "brass_tollkeeper": {
@@ -92,12 +92,12 @@
       "actions": [
         {"name": "Multiattack", "kind": "utility", "text": "The Tollkeeper makes two Bell-Fist attacks."},
         {"name": "Bell-Fist", "kind": "attack", "attack_bonus": 5, "reach_ft": 5, "damage": [{"dice": "1d10+3", "type": "Bludgeoning"}], "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Bludgeoning damage."},
-        {"name": "Bell-Crack Pulse", "kind": "save", "recharge": "5-6", "emanation_ft": 15, "save": {"ability": "Constitution", "dc": 13}, "damage": [{"dice": "3d6", "type": "Thunder"}, {"dice": "1d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Tollkeeper strikes its own ribcage. Each creature in a 15-foot Emanation originating from the Tollkeeper, other than a mind demon, makes a DC 13 Constitution saving throw. Failure: 10 (3d6) Thunder damage plus 3 (1d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only. Unattended iron and brass objects in the area ring audibly."}
+        {"name": "Shatter Note", "kind": "save", "recharge": "5-6", "emanation_ft": 15, "save": {"ability": "Constitution", "dc": 13}, "damage": [{"dice": "3d6", "type": "Thunder"}, {"dice": "1d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Tollkeeper strikes its own ribcage. Each creature in a 15-foot Emanation originating from the Tollkeeper, other than a mind demon, makes a DC 13 Constitution saving throw. Failure: 10 (3d6) Thunder damage plus 3 (1d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only. Unattended iron and brass objects in the area ring audibly."}
       ]
     },
     "the_hollow_cantor": {
       "kind": "original",
-      "name": "The Hollow Cantor",
+      "name": "The Choirman",
       "theme": "mind_demon",
       "srd_chassis": "Helmed Horror",
       "creature_type": "Fiend",
@@ -110,23 +110,23 @@
       "immunities": {"damage": ["Poison"], "conditions": ["Charmed", "Exhaustion", "Frightened", "Poisoned"]},
       "resistances": ["Psychic"],
       "vulnerabilities": [],
-      "speed_note": "Speed 30 ft. The Cantor does not fly; the chassis fly speed is not used.",
+      "speed_note": "Speed 30 ft. The Choirman does not fly; the chassis fly speed is not used.",
       "appearance": "A tall, angular fiend. Its face is a cracked porcelain mask set in a brass frame, with no mouth-slit and two dark eye-holes. Above the mask rises a hollow tuning-fork crown of brass. Its chest is a ringing bronze ribcage of smooth rigid plates. Its hands are plated and jointed like gauntlets. Nothing on it is soft.",
       "visual": {"asset_id": "ironford.art.hollow_cantor_mask_crown", "fallback_asset_id": "core.vfx.brass_resonance", "note": "The named art candidate is optional and awaiting approval; the fallback is a core pack key."},
       "traits": [
-        {"name": "Rigid Plates", "text": "The Cantor's body is entirely smooth rigid plate with no soft anatomy."},
-        {"name": "Cracked Mask", "text": "If the Cantor takes 15 or more Thunder damage in a single turn, Resonant Whisper is spent and cannot recharge until the end of the Cantor's next turn."},
-        {"name": "Toll of the Deep", "text": "In an encounter with a rising_water hazard that has not been stopped, the water level rises by one step at the start of each of the Cantor's turns instead of on the hazard's own schedule."}
+        {"name": "Rigid Plates", "text": "The Choirman's body is entirely smooth rigid plate with no soft anatomy."},
+        {"name": "Cracked Mask", "text": "If the Choirman takes 15 or more Thunder damage in a single turn, Called Name is spent and cannot recharge until the end of the Choirman's next turn."},
+        {"name": "Toll of the Deep", "text": "In an encounter with a rising_water hazard that has not been stopped, the water level rises by one step at the start of each of the Choirman's turns instead of on the hazard's own schedule."}
       ],
       "actions": [
-        {"name": "Multiattack", "kind": "utility", "text": "The Cantor makes two Crown-Tine attacks, or one Crown-Tine attack and uses Oath-Toll."},
+        {"name": "Multiattack", "kind": "utility", "text": "The Choirman makes two Crown-Tine attacks, or one Crown-Tine attack and uses Broken Promise."},
         {"name": "Crown-Tine", "kind": "attack", "attack_bonus": 6, "reach_ft": 10, "damage": [{"dice": "2d8+4", "type": "Slashing"}, {"dice": "1d6", "type": "Psychic"}], "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 13 (2d8 + 4) Slashing damage plus 3 (1d6) Psychic damage."},
-        {"name": "Resonant Whisper", "kind": "save", "recharge": "4-6", "range_ft": 60, "targets": 3, "save": {"ability": "Wisdom", "dc": 14}, "damage": [{"dice": "3d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "Up to three creatures within 60 feet that can hear the Cantor each make a DC 14 Wisdom saving throw. Failure: 10 (3d6) Psychic damage, and the target has the Charmed condition until the end of the Cantor's next turn. While Charmed this way, the target uses its movement on its turn to move toward the brass gate wheel. Success: half damage only."},
-        {"name": "Bell-Crack Pulse", "kind": "save", "recharge": "5-6", "emanation_ft": 20, "save": {"ability": "Constitution", "dc": 14}, "damage": [{"dice": "4d6", "type": "Thunder"}, {"dice": "2d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Cantor strikes its ribcage with both hands. Each creature in a 20-foot Emanation originating from the Cantor, other than a mind demon, makes a DC 14 Constitution saving throw. Failure: 14 (4d6) Thunder damage plus 7 (2d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only."},
-        {"name": "Oath-Toll", "kind": "save", "range_ft": 60, "save": {"ability": "Charisma", "dc": 14}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": [], "text": "The Cantor chooses one creature within 60 feet that attacked, cast a spell at, or otherwise targeted the same creature on each of its last two turns. The target makes a DC 14 Charisma saving throw. Failure: 7 (2d6) Psychic damage, and the target has Disadvantage on attack rolls and ability checks against the creature it targeted on its last turn until the end of the Cantor's next turn. Success: no effect."}
+        {"name": "Called Name", "kind": "save", "recharge": "4-6", "range_ft": 60, "targets": 3, "save": {"ability": "Wisdom", "dc": 14}, "damage": [{"dice": "3d6", "type": "Psychic"}], "conditions": ["Charmed"], "text": "Up to three creatures within 60 feet that can hear the Choirman each make a DC 14 Wisdom saving throw. Failure: 10 (3d6) Psychic damage, and the target has the Charmed condition until the end of the Choirman's next turn. While Charmed this way, the target uses its movement on its turn to move toward the brass gate wheel. Success: half damage only."},
+        {"name": "Shatter Note", "kind": "save", "recharge": "5-6", "emanation_ft": 20, "save": {"ability": "Constitution", "dc": 14}, "damage": [{"dice": "4d6", "type": "Thunder"}, {"dice": "2d6", "type": "Psychic"}], "conditions": ["Deafened"], "text": "The Choirman strikes its ribcage with both hands. Each creature in a 20-foot Emanation originating from the Choirman, other than a mind demon, makes a DC 14 Constitution saving throw. Failure: 14 (4d6) Thunder damage plus 7 (2d6) Psychic damage, and the target has the Deafened condition until the end of its next turn. Success: half damage only."},
+        {"name": "Broken Promise", "kind": "save", "range_ft": 60, "save": {"ability": "Charisma", "dc": 14}, "damage": [{"dice": "2d6", "type": "Psychic"}], "conditions": [], "text": "The Choirman chooses one creature within 60 feet that attacked, cast a spell at, or otherwise targeted the same creature on each of its last two turns. The target makes a DC 14 Charisma saving throw. Failure: 7 (2d6) Psychic damage, and the target has Disadvantage on attack rolls and ability checks against the creature it targeted on its last turn until the end of the Choirman's next turn. Success: no effect."}
       ],
       "bonus_actions": [
-        {"name": "Toll the Choir", "kind": "utility", "text": "One Hollow Chorister within 30 feet of the Cantor regains its use of Resonant Whisper."}
+        {"name": "Toll the Choir", "kind": "utility", "text": "One Hollow Chorister within 30 feet of the Choirman regains its use of Called Name."}
       ]
     }
   },
@@ -165,7 +165,7 @@
       {"srd_item": "Spell Scroll", "variant": "Shatter (level 2)", "qty": 1, "chance": 1.0},
       {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0}
     ]},
-    {"id": "loot_timber_camp", "name": "Guild Timber Camp", "gold": {"dice": "5d6"}, "entries": [
+    {"id": "loot_timber_camp", "name": "Bank Timber Camp", "gold": {"dice": "5d6"}, "entries": [
       {"srd_item": "Chain Shirt", "qty": 1, "chance": 1.0},
       {"srd_item": "Longsword", "qty": 1, "chance": 1.0},
       {"srd_item": "Healer's Kit", "qty": 1, "chance": 1.0}
@@ -209,7 +209,7 @@
       {"srd_item": "Potion of Water Breathing", "qty": 2, "chance": 1.0},
       {"srd_item": "Armor, +1", "variant": "Chain Mail", "qty": 1, "chance": 1.0}
     ]},
-    {"id": "loot_cantor_dais", "name": "The Cantor's Dais", "gold": {"dice": "20d6"}, "entries": [
+    {"id": "loot_cantor_dais", "name": "The Choirman's Dais", "gold": {"dice": "20d6"}, "entries": [
       {"srd_item": "Bag of Holding", "qty": 1, "chance": 1.0},
       {"srd_item": "Weapon, +1", "variant": "Longsword", "qty": 1, "chance": 1.0},
       {"srd_item": "Potion of Greater Healing", "qty": 3, "chance": 1.0}
@@ -224,11 +224,11 @@
       {"srd_item": "Torch", "qty": 5, "chance": 1.0},
       {"srd_item": "Healer's Kit", "qty": 1, "chance": 1.0}
     ]},
-    {"id": "loot_kettle_cellar", "name": "Copper Kettle Cellar", "gold": {"dice": "2d6"}, "entries": [
+    {"id": "loot_kettle_cellar", "name": "Hilda's Tap Cellar", "gold": {"dice": "2d6"}, "entries": [
       {"srd_item": "Potion of Healing", "qty": 1, "chance": 1.0},
       {"srd_item": "Antitoxin", "qty": 2, "chance": 1.0}
     ]},
-    {"id": "loot_guild_strongroom", "name": "Guild Strongroom", "gold": {"dice": "15d6"}, "entries": [
+    {"id": "loot_guild_strongroom", "name": "Bank Strongroom", "gold": {"dice": "15d6"}, "entries": [
       {"srd_item": "Spell Scroll", "variant": "Misty Step (level 2)", "qty": 1, "chance": 1.0},
       {"srd_item": "Potion of Greater Healing", "qty": 1, "chance": 1.0}
     ]},
@@ -275,7 +275,7 @@
       "cover": ["half:driftwood_pile", "half:willow_scrub", "three_quarters:rowboat_wreck"],
       "elevation": ["low:gravel_bar", "mid:wreck_forecastle"],
       "map": {"width": 24, "height": 20, "biome_id": "river_gorge", "seed_offset": 101},
-      "setup": "Rook Adley's scavengers are stripping the Willow Hen while survivors are still coughing. Bramwell is holding the forecastle stair alone with a broken spear. Tamsin is hiding in the capsized purser's cabin with the ledger.",
+      "setup": "Rook Adley's scavengers are stripping the Willow Hen while survivors are still coughing. Willem is holding the forecastle stair alone with a broken spear. Peg is hiding in the capsized purser's cabin with the ledger.",
       "enemies": [
         {"stat_block": "Bandit", "count": 4, "role": "scavenger", "placement": "wreck_timbers"},
         {"stat_block": "Thug", "count": 1, "role": "leader", "placement": "wreck_forecastle", "npc_id": "npc_rook_adley"}
@@ -287,10 +287,10 @@
         "npc_id": "npc_rook_adley",
         "opening": "Adley lowers his cudgel an inch. 'Nobody here wanted a fight. We want the cargo. You want your people. Those don't have to be the same thing.'",
         "checks": [
-          {"skill": "Persuasion", "ability": "Charisma", "dc": 12, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Tamsin knows what the cargo is worth and what it is not."}]},
-          {"skill": "Intimidation", "ability": "Charisma", "dc": 13, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_bramwell"}, "dc_delta": -2, "note": "Bramwell is bleeding and not leaving."}]}
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 12, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Peg knows what the cargo is worth and what it is not."}]},
+          {"skill": "Intimidation", "ability": "Charisma", "dc": 13, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_bramwell"}, "dc_delta": -2, "note": "Willem is bleeding and not leaving."}]}
         ],
-        "success": {"text": "Adley takes the sodden cargo and leaves the survivors and the forecastle. He mentions, by way of goodbye, that the Red Oar Crew has been paying for news of the ferry.", "flags_set": ["scavengers_dealt_with"], "standing": [], "xp_awarded": true},
+        "success": {"text": "Adley takes the sodden cargo and leaves the survivors and the forecastle. He mentions, by way of goodbye, that the Barge Men have been paying for news of the ferry.", "flags_set": ["scavengers_dealt_with"], "standing": [], "xp_awarded": true},
         "failure": {"text": "'Then we do it the slow way.' Adley raises the cudgel.", "starts_combat": true}
       },
       "stealth": null,
@@ -321,7 +321,7 @@
       "hazards": [{"type": "current", "text": "The ford's central channel is shallow water and difficult terrain. A creature that starts its turn in the deep channel is pushed 5 feet downstream unless it succeeds on a DC 10 Strength (Athletics) check."}],
       "negotiation": {
         "npc_id": "npc_goblin_scout_nib",
-        "opening": "Nib shouts across the water in cracked Common: 'You got grain? Crew says watch the river for grain. Crew don't say fight for it.'",
+        "opening": "Nib shouts across the water in cracked Common: 'You got grain? Barge Men say watch the river for grain. Barge Men don't say fight for it.'",
         "checks": [
           {"skill": "Persuasion", "ability": "Charisma", "dc": 11, "modifiers": [{"condition": {"type": "item_held", "item_id": "item_escort_signet"}, "dc_delta": 2, "note": "Scouts recognise the river-guard mill-wheel and go quiet."}]},
           {"skill": "Deception", "ability": "Charisma", "dc": 13, "modifiers": []}
@@ -440,7 +440,7 @@
       "cover": ["half:brace_stack", "three_quarters:saw_pit", "full:yard_shed"],
       "elevation": ["mid:yard", "high:brace_stack_top", "low:saw_pit"],
       "map": {"width": 26, "height": 26, "biome_id": "cliff_town", "seed_offset": 203},
-      "setup": "Brass Guild agents come for the dam-keeper's shoring braces at the dark of the night. The spy Ninian Holloway directs from the shed; the apprentice engineer carries the tools; the toughs carry crowbars.",
+      "setup": "Bank of Ost agents come for the dam-keeper's shoring braces at the dark of the night. The spy Ninian Holloway directs from the shed; the apprentice engineer carries the tools; the toughs carry crowbars.",
       "enemies": [
         {"stat_block": "Spy", "count": 1, "role": "leader", "placement": "yard_shed", "npc_id": "npc_ninian_holloway"},
         {"stat_block": "Mage Apprentice", "count": 1, "role": "engineer", "placement": "saw_pit"},
@@ -452,12 +452,12 @@
       "hazards": [{"type": "darkness", "text": "The yard is Darkness except within 10 feet of a lit lantern. Shuttered lanterns can be opened as a Utilize action."}],
       "negotiation": {
         "npc_id": "npc_ninian_holloway",
-        "opening": "Holloway raises both hands when the lantern opens. 'I draw. I do not fight. Factor Crane told me the braces were Guild property. I can see now that he lied to me as well.'",
+        "opening": "Holloway raises both hands when the lantern opens. 'I draw. I do not fight. Factor Crane told me the braces were Bank property. I can see now that he lied to me as well.'",
         "checks": [
           {"skill": "Insight", "ability": "Wisdom", "dc": 13, "modifiers": [{"condition": {"type": "flag_set", "flag": "ledger_decoded"}, "dc_delta": -3, "note": "The ledger names Holloway as the one who paid the ferry's rudder man."}]},
           {"skill": "Intimidation", "ability": "Charisma", "dc": 14, "modifiers": []}
         ],
-        "success": {"text": "Holloway orders the crew to drop the crowbars and surrenders to the Watch. Taken alive, the saboteurs are evidence.", "flags_set": ["saboteurs_captured", "shoring_yard_secured"], "standing": [{"faction_id": "brass_guild", "delta": -10}], "xp_awarded": true},
+        "success": {"text": "Holloway orders the crew to drop the crowbars and surrenders to the Militia. Taken alive, the saboteurs are evidence.", "flags_set": ["saboteurs_captured", "shoring_yard_secured"], "standing": [{"faction_id": "brass_guild", "delta": -10}], "xp_awarded": true},
         "failure": {"text": "The apprentice's hands start to glow.", "starts_combat": true}
       },
       "stealth": {"group_check": {"skill": "Stealth", "ability": "Dexterity", "dc": 13}, "route": "the brace stacks, waiting with shuttered lanterns", "success": {"text": "The party is in position when the saboteurs arrive and acts first.", "flags_set": [], "xp_awarded": false}, "failure": {"text": "A lantern shutter squeaks and the toughs turn.", "starts_combat": true}},
@@ -470,7 +470,7 @@
     },
     {
       "id": "enc_mh_guild_timber_crew_standoff",
-      "name": "Guild Timber-Crew Standoff",
+      "name": "Bank Timber-Crew Standoff",
       "module_id": "mod_moss_hollow",
       "zone_id": "zone_moss_hollow",
       "spawn_point": "sp_timber_crew_camp",
@@ -480,7 +480,7 @@
       "cover": ["half:felled_log", "half:root_arch", "three_quarters:timber_sledge"],
       "elevation": ["mid:grove_floor", "high:weir_crest", "low:root_hollow"],
       "map": {"width": 28, "height": 24, "biome_id": "moss_grove", "seed_offset": 301},
-      "setup": "Foreman Jorah Stennet's crew has axes to the first weir root. Elder Rhoswen Alder stands on the root with her staff across it. Nobody has swung yet. The crew are hired labourers, and most of them know what the weir is.",
+      "setup": "Foreman Jorah Stennet's crew has axes to the first weir root. Elder Rhoswen Marsh stands on the root with her staff across it. Nobody has swung yet. The crew are hired labourers, and most of them know what the weir is.",
       "enemies": [
         {"stat_block": "Veteran", "count": 1, "role": "foreman", "placement": "root_mass", "npc_id": "npc_foreman_jorah_stennet"},
         {"stat_block": "Thug", "count": 2, "role": "guild_guard", "placement": "timber_sledge"},
@@ -494,7 +494,7 @@
         "npc_id": "npc_foreman_jorah_stennet",
         "opening": "Stennet does not lower the axe but he does stop. 'I have a charter and a crew that has not been paid since the ferry went down. Give me one of those two things and I walk.'",
         "checks": [
-          {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "dc_delta": -4, "note": "Stennet learns what his employer did at the shoring yard."}, {"condition": {"type": "companion_in_party", "companion_id": "comp_oswin"}, "dc_delta": -2, "note": "Oswin can show him where the weir would fail."}]},
+          {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "dc_delta": -4, "note": "Stennet learns what his employer did at the shoring yard."}, {"condition": {"type": "companion_in_party", "companion_id": "comp_oswin"}, "dc_delta": -2, "note": "Cedric can show him where the weir would fail."}]},
           {"skill": "Intimidation", "ability": "Charisma", "dc": 16, "modifiers": [{"condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "dc_delta": -3, "note": "The Wardens step out of the trees."}]}
         ],
         "success": {"text": "Stennet pulls his crew back to the town path. The labourers leave their axes. The roots stand.", "flags_set": ["hollow_truce_brokered", "quarry_road_open"], "standing": [{"faction_id": "millers_watch", "delta": 5}, {"faction_id": "brass_guild", "delta": -5}], "xp_awarded": true},
@@ -549,7 +549,7 @@
       "cover": ["half:sarcophagus", "three_quarters:cistern_wall", "full:pillar"],
       "elevation": ["high:stairs", "mid:crypt_floor", "low:cistern"],
       "map": {"width": 24, "height": 26, "biome_id": "moss_grove", "seed_offset": 303},
-      "setup": "The weir-wardens of forty years ago were buried under the grove shrine with their tools. The hum woke them. Oswin's key-chart is in an oilskin at the bottom of the cistern, exactly where he left it.",
+      "setup": "The weir-wardens of forty years ago were buried under the grove shrine with their tools. The hum woke them. Cedric's key-chart is in an oilskin at the bottom of the cistern, exactly where he left it.",
       "enemies": [
         {"stat_block": "Skeleton", "count": 4, "role": "warden", "placement": "crypt_floor"},
         {"stat_block": "Zombie", "count": 2, "role": "drowned", "placement": "cistern"},
@@ -594,7 +594,7 @@
         "opening": "Brannoc looks down from the gate walk. 'State business. If it is grain, say grain loud so the runners hear it.'",
         "checks": [
           {"skill": "Persuasion", "ability": "Charisma", "dc": 14, "modifiers": [{"condition": {"type": "item_held", "item_id": "item_winter_charter"}, "dc_delta": -5, "note": "A draft charter with the reeve's seal is the first paper Brannoc has seen in a year."}, {"condition": {"type": "flag_set", "flag": "ford_scouts_bribed"}, "dc_delta": -2, "note": "Nib vouches from the gate walk."}]},
-          {"skill": "Deception", "ability": "Charisma", "dc": 16, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Tamsin has a purser's manner and a purser's ledger."}]}
+          {"skill": "Deception", "ability": "Charisma", "dc": 16, "modifiers": [{"condition": {"type": "companion_in_party", "companion_id": "comp_tamsin"}, "dc_delta": -2, "note": "Peg has a purser's manner and a purser's ledger."}]}
         ],
         "success": {"text": "Brannoc sends a runner. Dunmore comes, then Vosk. The party enters the yard under truce. The terrace archers stand down. Marrok Iron-Tusk watches from the captain's gallery and does not stand down.", "flags_set": ["quarry_route_parley"], "standing": [{"faction_id": "red_oar_crew", "delta": 10}], "xp_awarded": true},
         "failure": {"text": "Brannoc blows a horn.", "starts_combat": true}
@@ -617,7 +617,7 @@
       "cover": ["half:grate_pillar", "three_quarters:guard_ledge"],
       "elevation": ["low:culvert_channel", "high:guard_ledge"],
       "map": {"width": 32, "height": 12, "biome_id": "limestone_quarry", "seed_offset": 402},
-      "setup": "Two Red Oar pirates dice on the dry ledge above the grate, a scout watches the channel, and the rats watch everyone. The grate key hangs on a nail behind the dice game.",
+      "setup": "Two Barge Men pirates dice on the dry ledge above the grate, a scout watches the channel, and the rats watch everyone. The grate key hangs on a nail behind the dice game.",
       "enemies": [
         {"stat_block": "Pirate", "count": 2, "role": "guard", "placement": "guard_ledge"},
         {"stat_block": "Scout", "count": 1, "role": "lookout", "placement": "guard_ledge"},
@@ -646,7 +646,7 @@
       "cover": ["half:quarry_block", "half:scaffold", "three_quarters:terrace_lip"],
       "elevation": ["low:quarry_floor", "mid:first_terrace", "mid:second_terrace", "high:terrace_top"],
       "map": {"width": 30, "height": 30, "biome_id": "limestone_quarry", "seed_offset": 403},
-      "setup": "Three terraces of cut limestone climb to the palisade. Goblin archers hold each lip, Red Oar pirates hold the top with Bryce Holm, and Skevv's survivors have joined them with a worg.",
+      "setup": "Three terraces of cut limestone climb to the palisade. Goblin archers hold each lip, Barge Men pirates hold the top with Bryce Holm, and Skevv's survivors have joined them with a worg.",
       "enemies": [
         {"stat_block": "Goblin Warrior", "count": 8, "role": "archer", "placement": "terrace_lips"},
         {"stat_block": "Pirate", "count": 2, "role": "wall_guard", "placement": "terrace_top"},
@@ -726,7 +726,7 @@
       "xp_total": 1650,
       "difficulty": "moderate",
       "rewards": {"gold": 0, "loot_table_id": "loot_counterweight_hall", "items": [], "flags_set": ["counterweight_hall_cleared"], "standing": []},
-      "notes": "Introduces the choir and Resonant Whisper. The Thunder vulnerability is the reward for anyone who kept the Shatter scroll."
+      "notes": "Introduces the choir and Called Name. The Thunder vulnerability is the reward for anyone who kept the Shatter scroll."
     },
     {
       "id": "enc_fv_rising_water_sluice",
@@ -761,23 +761,23 @@
           {"level": 1, "text": "Shin-deep. The arena floor is difficult terrain."},
           {"level": 2, "text": "Waist-deep. Ranged attacks from the floor have Disadvantage. Small creatures must swim."},
           {"level": 3, "text": "Chest-deep. Every creature on the floor must swim. A creature that ends its turn on the floor without a swim speed makes a DC 12 Strength (Athletics) check or begins to drown per the SRD suffocation rules."},
-          {"level": 4, "text": "Over the platforms. Only the wheel dais is dry. Chorister Resonant Whisper now pulls toward the water."}
+          {"level": 4, "text": "Over the platforms. Only the wheel dais is dry. Chorister Called Name now pulls toward the water."}
         ],
         "stop_condition": {"type": "interactable_used", "interactable_id": "int_fv_counterweight_wheel", "turns": 2},
         "stop_flag": "sluice_arena_drained"
       }],
       "interactables": [{"id": "int_fv_counterweight_wheel", "at": "wheel_dais", "action": "Utilize", "turns_required": 2, "text": "Turning the wheel for two consecutive turns drains the arena one level per round and stops the rise."}],
-      "weir_protection": {"structure_id": "struct_fv_lower_sluice", "breach_flag": "weir_upper_damaged", "protected_flag": "lower_sluice_braced", "text": "If Maren is in the party and holds the brace-pins and the quarry keystone, she can spend two Utilize actions adjacent to the lower sluice to set the braces, setting lower_sluice_braced and slowing the rise for this encounter and the finale."},
+      "weir_protection": {"structure_id": "struct_fv_lower_sluice", "breach_flag": "weir_upper_damaged", "protected_flag": "lower_sluice_braced", "text": "If Berta is in the party and holds the brace-pins and the quarry keystone, she can spend two Utilize actions adjacent to the lower sluice to set the braces, setting lower_sluice_braced and slowing the rise for this encounter and the finale."},
       "negotiation": null,
       "stealth": null,
       "xp_total": 1900,
       "difficulty": "moderate",
       "rewards": {"gold": 0, "loot_table_id": "loot_sluice_arena", "items": [], "flags_set": ["sluice_arena_drained"], "standing": []},
-      "notes": "The timed arena. Weir damage from earlier chapters makes the water rise every round. Maren's quest makes it rise every third round. Both can be true; the slower rate wins."
+      "notes": "The timed arena. Weir damage from earlier chapters makes the water rise every round. Berta's quest makes it rise every third round. Both can be true; the slower rate wins."
     },
     {
       "id": "enc_fv_hollow_cantor_finale",
-      "name": "The Hollow Cantor",
+      "name": "The Choirman",
       "module_id": "mod_flood_gate_vault",
       "zone_id": "zone_flood_gate_vault",
       "spawn_point": "sp_brass_gate_antechamber",
@@ -787,7 +787,7 @@
       "cover": ["half:pipe_bank", "three_quarters:gate_buttress", "full:dais_pillar"],
       "elevation": ["low:antechamber_floor", "mid:gate_step", "high:cantor_dais"],
       "map": {"width": 32, "height": 32, "biome_id": "brass_vault", "seed_offset": 503},
-      "setup": "The brass gate stands shut behind The Hollow Cantor on its dais. Every faction leader who still lives has followed the party down: Factor Crane for the salvage, Captain Vosk for the brass, Reeve Ashby for the town. The Cantor speaks to each in a voice they recognise and offers them the gate.",
+      "setup": "The brass gate stands shut behind The Choirman on its dais. Every faction leader who still lives has followed the party down: Factor Crane for the salvage, Captain Vosk for the brass, Reeve Ashby for the town. The Choirman speaks to each in a voice they recognise and offers them the gate.",
       "enemies": [
         {"stat_block": "the_hollow_cantor", "count": 1, "role": "boss", "placement": "cantor_dais", "npc_id": "npc_the_hollow_cantor"},
         {"stat_block": "brass_tollkeeper", "count": 2, "role": "chain_warden", "placement": "gate_step"},
@@ -799,8 +799,8 @@
       ],
       "waves": [],
       "conditional_waves": [
-        {"id": "cw_guild_turns", "condition": {"all": [{"type": "standing_at_most", "faction_id": "brass_guild", "value": -20}, {"type": "flag_unset", "flag": "saboteurs_captured"}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Mage Apprentice", "count": 1, "role": "guild_engineer", "placement": "antechamber_floor"}, {"stat_block": "Tough", "count": 2, "role": "guild_guard", "placement": "antechamber_floor"}], "xp": 650, "on_defeat_flags_set": [], "text": "Factor Crane accepts the Cantor's offer and his people turn on the party."},
-        {"id": "cw_vosk_turns", "condition": {"all": [{"type": "flag_unset", "flag": "quarry_truce_signed"}, {"type": "flag_unset", "flag": "vosk_defeated"}, {"type": "standing_at_most", "faction_id": "red_oar_crew", "value": -20}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Bandit Captain", "count": 1, "role": "red_oar_captain", "placement": "antechamber_floor", "npc_id": "npc_captain_idrenne_vosk"}, {"stat_block": "Pirate", "count": 2, "role": "red_oar", "placement": "antechamber_floor"}], "xp": 850, "on_defeat_flags_set": ["vosk_defeated"], "text": "Captain Vosk hears the Cantor name her drowned crew and goes for the gate wheel."}
+        {"id": "cw_guild_turns", "condition": {"all": [{"type": "standing_at_most", "faction_id": "brass_guild", "value": -20}, {"type": "flag_unset", "flag": "saboteurs_captured"}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Mage Apprentice", "count": 1, "role": "guild_engineer", "placement": "antechamber_floor"}, {"stat_block": "Tough", "count": 2, "role": "guild_guard", "placement": "antechamber_floor"}], "xp": 650, "on_defeat_flags_set": [], "text": "Factor Crane accepts the Choirman's offer and his people turn on the party."},
+        {"id": "cw_vosk_turns", "condition": {"all": [{"type": "flag_unset", "flag": "quarry_truce_signed"}, {"type": "flag_unset", "flag": "vosk_defeated"}, {"type": "standing_at_most", "faction_id": "red_oar_crew", "value": -20}]}, "trigger": {"type": "round", "round": 2}, "enemies": [{"stat_block": "Bandit Captain", "count": 1, "role": "red_oar_captain", "placement": "antechamber_floor", "npc_id": "npc_captain_idrenne_vosk"}, {"stat_block": "Pirate", "count": 2, "role": "red_oar", "placement": "antechamber_floor"}], "xp": 850, "on_defeat_flags_set": ["vosk_defeated"], "text": "Captain Vosk hears the Choirman name her drowned crew and goes for the gate wheel."}
       ],
       "hazards": [{
         "type": "rising_water",
@@ -822,28 +822,28 @@
       }],
       "interactables": [
         {"id": "int_fv_gate_wheel", "at": "gate_step", "action": "Utilize", "turns_required": 3, "requires_item_id": "item_brass_sluice_key", "flags_set": ["sluice_opened"], "ends_encounter": true, "text": "Three consecutive Utilize actions with the brass sluice key open the gate and set sluice_opened. Charmed creatures move toward this wheel."},
-        {"id": "int_fv_seal_lever", "at": "cantor_dais", "action": "Utilize", "turns_required": 1, "requires_flag": "cantor_defeated", "flags_set": ["vault_sealed"], "ends_encounter": false, "text": "Once the Cantor is down, one Utilize action on the dais lever seals the gate and sets vault_sealed. With Oswin's key-chart in the party the lever is found at once; without it, a DC 15 Intelligence (Investigation) check is needed first."}
+        {"id": "int_fv_seal_lever", "at": "cantor_dais", "action": "Utilize", "turns_required": 1, "requires_flag": "cantor_defeated", "flags_set": ["vault_sealed"], "ends_encounter": false, "text": "Once the Choirman is down, one Utilize action on the dais lever seals the gate and sets vault_sealed. With Cedric's key-chart in the party the lever is found at once; without it, a DC 15 Intelligence (Investigation) check is needed first."}
       ],
       "negotiation": {
         "npc_id": "npc_the_hollow_cantor",
-        "opening": "The Cantor speaks in the voice of someone each listener has lost. 'You have carried my toll this far. Open the gate and the river carries it the rest of the way. Refuse, and I will ask the others.'",
+        "opening": "The Choirman speaks in the voice of someone each listener has lost. 'You have carried my toll this far. Open the gate and the river carries it the rest of the way. Refuse, and I will ask the others.'",
         "checks": [
-          {"skill": "Insight", "ability": "Wisdom", "dc": 15, "modifiers": [{"condition": {"type": "flag_set", "flag": "crypt_cleansed"}, "dc_delta": -3, "note": "The party has already heard the drowned wardens repeat the Cantor's words."}]},
+          {"skill": "Insight", "ability": "Wisdom", "dc": 15, "modifiers": [{"condition": {"type": "flag_set", "flag": "crypt_cleansed"}, "dc_delta": -3, "note": "The party has already heard the drowned wardens repeat the Choirman's words."}]},
           {"skill": "Persuasion", "ability": "Charisma", "dc": 17, "modifiers": [{"condition": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "dc_delta": -3, "note": "Crane's leverage is gone and he knows it."}, {"condition": {"type": "flag_set", "flag": "hartwell_spared_vosk"}, "dc_delta": -3, "note": "Vosk owes the party a rope."}]}
         ],
-        "success": {"text": "The faction leaders hold. No conditional wave fires. The Cantor stops speaking and strikes its ribcage.", "flags_set": [], "standing": [], "xp_awarded": false},
-        "failure": {"text": "Someone in the antechamber answers the Cantor in their own voice.", "starts_combat": true}
+        "success": {"text": "The faction leaders hold. No conditional wave fires. The Choirman stops speaking and strikes its ribcage.", "flags_set": [], "standing": [], "xp_awarded": false},
+        "failure": {"text": "Someone in the antechamber answers the Choirman in their own voice.", "starts_combat": true}
       },
       "stealth": null,
       "boss": {"phases": [
-        {"at_hp_fraction": 1.0, "text": "The Cantor stays on the dais and uses Resonant Whisper and Oath-Toll while the Tollkeepers hold the gate step."},
-        {"at_hp_fraction": 0.66, "text": "The Cantor steps down. Bell-Crack Pulse enters its rotation. If the water has not been stopped it rises on the Cantor's turns."},
-        {"at_hp_fraction": 0.33, "text": "The Cantor's mask splits further. Toll the Choir every turn. Every chorister still alive repeats the same sentence at once."}
+        {"at_hp_fraction": 1.0, "text": "The Choirman stays on the dais and uses Called Name and Broken Promise while the Tollkeepers hold the gate step."},
+        {"at_hp_fraction": 0.66, "text": "The Choirman steps down. Shatter Note enters its rotation. If the water has not been stopped it rises on the Choirman's turns."},
+        {"at_hp_fraction": 0.33, "text": "The Choirman's mask splits further. Toll the Choir every turn. Every chorister still alive repeats the same sentence at once."}
       ]},
       "xp_total": 3200,
       "difficulty": "moderate",
       "rewards": {"gold": 0, "loot_table_id": "loot_cantor_dais", "items": ["item_cantor_crown_shard"], "flags_set": ["cantor_defeated"], "standing": []},
-      "notes": "The finale. Conditional waves push it to high difficulty if the party has alienated a faction and not neutralised its leader. Opening the gate during the fight ends the encounter immediately with sluice_opened; the Cantor does not pursue."
+      "notes": "The finale. Conditional waves push it to high difficulty if the party has alienated a faction and not neutralised its leader. Opening the gate during the fight ends the encounter immediately with sluice_opened; the Choirman does not pursue."
     }
   ]
 }

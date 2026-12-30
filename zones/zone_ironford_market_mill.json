@@ -2,7 +2,7 @@
   "schema_version": 1,
   "file_type": "zone",
   "id": "zone_ironford_market_mill",
-  "name": "Ironford Market & Mill",
+  "name": "Alder Market & Mill",
   "module_id": "mod_ironford_market_mill",
   "biome_id": "cliff_town",
   "themes": [],
@@ -33,18 +33,18 @@
   "props": [
     {"asset_id": "core.props.market_stall", "x": 19, "y": 30, "label": "Fishmonger's stall"},
     {"asset_id": "core.props.market_stall", "x": 22, "y": 31, "label": "Rope-seller's stall"},
-    {"asset_id": "core.props.notice_board", "x": 20, "y": 28, "label": "Watch notice board"},
+    {"asset_id": "core.props.notice_board", "x": 20, "y": 28, "label": "Militia notice board"},
     {"asset_id": "core.props.anvil", "x": 28, "y": 27, "label": "Garrick Thorne's anvil"},
-    {"asset_id": "core.props.mill_wheel", "x": 36, "y": 42, "label": "The Ironford mill wheel"},
+    {"asset_id": "core.props.mill_wheel", "x": 36, "y": 42, "label": "The Alder mill wheel"},
     {"asset_id": "core.props.bridge_rail", "x": 36, "y": 39, "label": "Mill bridge rail"},
     {"asset_id": "core.props.shrine_altar", "x": 10, "y": 35, "label": "Low-Water Shrine altar and bell"},
     {"asset_id": "core.props.timber_stack", "x": 14, "y": 9, "label": "Shoring braces, stacked"},
-    {"asset_id": "core.props.lantern_post", "x": 16, "y": 25, "label": "Copper Kettle lantern"}
+    {"asset_id": "core.props.lantern_post", "x": 16, "y": 25, "label": "Hilda's Tap lantern"}
   ],
   "npcs": [
-    {"id": "npc_reeve_corwen_ashby", "name": "Reeve Corwen Ashby", "role": "reeve of Ironford, head of the Millers' Watch", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Veteran", "at": "sp_dam_keepers_hall", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+    {"id": "npc_reeve_corwen_ashby", "name": "Reeve Corwen Ashby", "role": "reeve of Alder, head of the Town Militia", "faction_id": "millers_watch", "companion_id": null, "stat_block": "Veteran", "at": "sp_dam_keepers_hall", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
       {"id": "ashby_01", "condition": null, "text": "I have forty millers with spears, a bridge I can't cross, and a factor from downriver who pays for his ale in gold. Tell me which of those you're here about."},
-      {"id": "ashby_02", "condition": {"type": "flag_set", "flag": "mill_bridge_open"}, "text": "The bridge is open. I'll not ask how. The Watch purse is lighter by forty and I'd call it a bargain."},
+      {"id": "ashby_02", "condition": {"type": "flag_set", "flag": "mill_bridge_open"}, "text": "The bridge is open. I'll not ask how. The Militia purse is lighter by forty and I'd call it a bargain."},
       {"id": "ashby_03", "condition": {"type": "standing_at_least", "faction_id": "millers_watch", "value": 20}, "text": "You want to walk into Vosk's gate with paper instead of steel. Fine. Here is a draft charter. It is worth exactly what she thinks it is worth, so make her think."},
       {"id": "ashby_04", "condition": {"type": "flag_set", "flag": "guild_ledger_exposed"}, "text": "Read it again. The part with the initials. I want the whole hall to hear the initials."}
     ]},
@@ -58,16 +58,16 @@
       {"id": "garrick_02", "condition": {"type": "flag_set", "flag": "brace_pins_commissioned"}, "text": "Six pins for the priestess. Plain, square, forearm long. The charcoal's in. Give me till the bell."},
       {"id": "garrick_03", "condition": {"type": "flag_set", "flag": "brass_hum_heard"}, "text": "My nails walk off the bench at night. Toward the river. I've started keeping them in a wooden box and I feel a fool about it."}
     ]},
-    {"id": "npc_wendeline_pryce", "name": "Wendeline Pryce", "role": "keeper of The Copper Kettle", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_copper_kettle_door", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
-      {"id": "wendeline_01", "condition": null, "text": "Beds are two silver, the stew is one, and the Guild factor's tab is none of your business until you've paid your own."},
+    {"id": "npc_wendeline_pryce", "name": "Hilda Pryce", "role": "keeper of Hilda's Tap", "faction_id": null, "companion_id": null, "stat_block": "Commoner", "at": "sp_copper_kettle_door", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "wendeline_01", "condition": null, "text": "Beds are two silver, the stew is one, and the Bank factor's tab is none of your business until you've paid your own."},
       {"id": "wendeline_02", "condition": {"type": "flag_set", "flag": "tamsin_recruited"}, "text": "Ink-wash? I was a scrivener's girl before I was a tavern-keeper. Give me the ledger and an hour and a kettle, and stop looking at me like that."}
     ]},
-    {"id": "npc_factor_aldous_crane", "name": "Factor Aldous Crane", "role": "Brass Guild factor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Noble", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
-      {"id": "crane_01", "condition": null, "text": "The Guild holds a charter to the vault that predates this reeve, his father, and the mill. I am not here to argue it. I am here to execute it, and I pay the people who help me do so."},
+    {"id": "npc_factor_aldous_crane", "name": "Factor Aldous Crane", "role": "Bank of Ost factor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Noble", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+      {"id": "crane_01", "condition": null, "text": "The Bank holds a charter to the vault that predates this reeve, his father, and the mill. I am not here to argue it. I am here to execute it, and I pay the people who help me do so."},
       {"id": "crane_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "A ledger. Water-damaged, I'm told. I'd pay two hundred in gold to spare the town a misunderstanding."},
-      {"id": "crane_03", "condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "text": "Master Holloway acted without instruction. The Guild regrets it. The Guild regrets a great many things that it did not instruct."}
+      {"id": "crane_03", "condition": {"type": "flag_set", "flag": "saboteurs_captured"}, "text": "Master Holloway acted without instruction. The Bank regrets it. The Bank regrets a great many things that it did not instruct."}
     ]},
-    {"id": "npc_ninian_holloway", "name": "Ninian Holloway", "role": "Brass Guild clerk and surveyor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Spy", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
+    {"id": "npc_ninian_holloway", "name": "Ninian Holloway", "role": "Bank of Ost clerk and surveyor", "faction_id": "brass_guild", "companion_id": null, "stat_block": "Spy", "at": "sp_guild_counting_house", "portrait_asset_id": "core.portraits.human_commoner_set", "dialogue_beats": [
       {"id": "holloway_01", "condition": null, "text": "I draw the maps. I keep the books. I do not decide what goes in them."},
       {"id": "holloway_02", "condition": {"type": "flag_set", "flag": "ledger_decoded"}, "text": "Three silver. He told me it was for a delay. A delay, so the crate would miss the quarry road patrol. I did not know what a loosened pin does to a rudder in spring water. I know now."}
     ]},
@@ -75,14 +75,14 @@
       {"id": "ysolt_01", "condition": null, "text": "The Keeper of Low Water asks one thing: that the river be let to fall. Someone under the gorge is asking it to rise. Both are praying. Only one of them is being answered."},
       {"id": "ysolt_02", "condition": {"type": "flag_set", "flag": "maren_recruited"}, "text": "You've taken her. Good. I couldn't stop her and I'm glad she won't be alone. Bring her back with both hands."}
     ]},
-    {"id": "npc_maren", "name": "Maren", "role": "mason-priestess", "faction_id": "millers_watch", "companion_id": "comp_maren", "stat_block": "Priest", "at": "sp_shrine_steps", "portrait_asset_id": "core.portraits.dwarf_cleric_03", "dialogue_beats": [
+    {"id": "npc_maren", "name": "Berta", "role": "mason-priestess", "faction_id": "millers_watch", "companion_id": "comp_maren", "stat_block": "Priest", "at": "sp_shrine_steps", "portrait_asset_id": "core.portraits.dwarf_cleric_03", "dialogue_beats": [
       {"id": "maren_zone_01", "condition": {"type": "flag_unset", "flag": "maren_recruited"}, "text": "If you've come to pray, the bell is behind you. If you've come to help, the drawing is in front of you. Look at the crack."}
     ]},
-    {"id": "npc_toll_taker_bryce_holm", "name": "Bryce Holm", "role": "Red Oar toll captain", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_mill_bridge_west", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
+    {"id": "npc_toll_taker_bryce_holm", "name": "Bryce Holm", "role": "Barge Men toll captain", "faction_id": "red_oar_crew", "companion_id": null, "stat_block": "Bandit Captain", "at": "sp_mill_bridge_west", "portrait_asset_id": "core.portraits.bandit_set", "dialogue_beats": [
       {"id": "holm_01", "condition": {"type": "flag_unset", "flag": "mill_bridge_open"}, "text": "Silver a head. Tenth of goods. Horses count as goods. So do priests."}
     ]},
-    {"id": "npc_notice_board", "name": "Watch Notice Board", "role": "notice board", "faction_id": "millers_watch", "companion_id": null, "stat_block": null, "at": "sp_market_square", "portrait_asset_id": null, "dialogue_beats": [
-      {"id": "board_01", "condition": null, "text": "Three contracts are nailed up under the Watch mill-wheel: the mill bridge, the timber road, and a night's watch at the shoring yard."}
+    {"id": "npc_notice_board", "name": "Militia Notice Board", "role": "notice board", "faction_id": "millers_watch", "companion_id": null, "stat_block": null, "at": "sp_market_square", "portrait_asset_id": null, "dialogue_beats": [
+      {"id": "board_01", "condition": null, "text": "Three contracts are nailed up under the Militia mill-wheel: the mill bridge, the timber road, and a night's watch at the shoring yard."}
     ]}
   ],
   "triggers": [
